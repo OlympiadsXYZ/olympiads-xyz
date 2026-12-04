@@ -1,0 +1,207 @@
+// Links to separate event materials for a published paper. These files are
+// available to readers; they did not form part of its transcription receipt.
+const resourcesByPaper = {
+  'igeo-2006-mmtquestions-doc': {
+    questionFile: 'География/iGeo/2006/MMT/2006MMTquestions.doc',
+    originalCaveat:
+      'Most questions refer to photographs, maps, tables and a movie shown on PowerPoint slides during the test; the slides are not in the archive. Only the Google Earth image of question 11 and the three climate graphs of question 28 are printed in the question paper.',
+    remainingNote:
+      'The slide PDF includes the photographs, maps, and tables for the multimedia test. For question 30 it shows a still image. The 20-second movie is unavailable.',
+    resources: [
+      {
+        label: 'Multimedia test slides (PDF)',
+        archiveKey: 'География/iGeo/2006/MMT/2006MMTpictures.pdf',
+      },
+    ],
+  },
+  'igeo-2006-theory-questions-doc': {
+    questionFile: 'География/iGeo/2006/WRT/2006IGEOQuestions.doc',
+    originalCaveat:
+      'The Sources booklet and the worksheets (1–4) referred to in the questions and in the marking scheme are not part of this archive file.',
+    resources: [
+      {
+        label: 'Sources booklet',
+        archiveKey: 'География/iGeo/2006/WRT/2006IGEOSources.doc',
+      },
+      {
+        label: 'Worksheet 1 – Satellite image',
+        archiveKey: 'География/iGeo/2006/WRT/2006Worksheet1Satelliteimage.doc',
+      },
+      {
+        label: 'Worksheet 2 – Africa',
+        archiveKey: 'География/iGeo/2006/WRT/2006Worksheet2Africa.doc',
+      },
+      {
+        label: 'Worksheet 3 – Volcano Merapi',
+        archiveKey: 'География/iGeo/2006/WRT/2006Worksheet3MerapiVolcano.doc',
+      },
+      {
+        label: 'Worksheet 4 – Fresh water in the Middle East',
+        archiveKey:
+          'География/iGeo/2006/WRT/2006Worksheet4FreshWaterintheMiddleEast.doc',
+      },
+    ],
+  },
+  'igeo-2008-theory-assignments': {
+    questionFile: 'География/iGeo/2008/WRT/2008Assignments.pdf',
+    originalCaveat:
+      'The questions refer to a separate sources booklet (maps, figures, photographs, tables) and to worksheets 1 and 2; these are not in the archive, so the source material is not reproduced here.',
+    resources: [
+      {
+        label: 'Written Response Test sources (iGeo)',
+        url: 'https://geoolympiad.org/wp-content/uploads/2025/04/2008iGeo_Sources_WRT.pdf',
+      },
+      {
+        label: 'Worksheet 1 – International tourism',
+        archiveKey: 'География/iGeo/2008/WRT/2008Worksheet1.pdf',
+      },
+      {
+        label: 'Worksheet 2 – Climate and climate change',
+        archiveKey: 'География/iGeo/2008/WRT/2008Worksheet2.pdf',
+      },
+    ],
+  },
+  'igeo-2010-theory-wrt-question': {
+    questionFile: 'География/iGeo/2010/WRT/2010iGeo_WRT_question.pdf',
+    answerNotes: {
+      'igeo-2010-theory-wrt-question-p6': {
+        original:
+          'Values as printed in the marking scheme; the Source 1 discharge table is not in the archive.',
+        replacement: 'Values as printed in the marking scheme.',
+      },
+    },
+    originalCaveat:
+      'The questions refer to a separate Sources booklet (the Section I article, the Section II discharge table, the Section III population pyramids and tables, the Section IV and V photos and satellite image, the Section VI photos). That booklet is not in the archive, so several questions cannot be answered from this page alone.',
+    resources: [
+      {
+        label: 'Written Response Test sources',
+        archiveKey: 'География/iGeo/2010/WRT/2010iGeo_WRT_sources.pdf',
+      },
+    ],
+  },
+  'ipho-1999-experiment-exp': {
+    questionFile: 'Физика/Състезания/IPhO/1991_2000/1999/Experiment/exp.pdf',
+    originalCaveat:
+      'И двете архивни копия съдържат 7 страници условие и 7 страници официално решение. На първата страница на условието е посочен комплект от 11 страници, включващ бланките за отговор. Четирите бланки липсват в двете английски архивни копия. Официалният италиански вариант съдържа четирите бланки за същия експеримент. Те са номерирани 1–4 и се намират на страници 8–12 от преобразувания в PDF италиански източник; страница 13 повтаря само заглавната част на последната бланка. Всичките осем задачи и наличното решение са запазени в една обща задача. В таблицата към задачи 5–6 оригиналът отпечатва единица N·µm, а фигура 8 използва N·mm; и двете означения са запазени. Числените резултати в решението са от предварителен пробен опит и са дадени само като ориентир.',
+    get remainingNote() {
+      return this.originalCaveat;
+    },
+    resources: [
+      {
+        label: 'Бланки за отговор на португалски (PDF, стр. 8–11)',
+        url: 'https://olimpiadas.spf.pt/docs/1999/pratica_ipho.pdf#page=8',
+      },
+      {
+        label: 'Бланки за отговор на италиански (SPESTU_I.rtf в ZIP)',
+        url: 'https://www.olifis.it/problemi/xxxipho2.zip',
+      },
+    ],
+  },
+  'igeo-2012-theory-wrtqanda': {
+    questionFile: 'География/iGeo/2012/WRT/2012WRTQandA.pdf',
+    originalCaveat:
+      "The Source Booklet (Sources A1–F1) referred to in the questions is not part of this paper's files; only the copies of Source B1 Maps A and B and Sources E1 and E3 printed in the answer booklet are reproduced.",
+    remainingNote:
+      'Only Source B1 Maps A and B and Sources E1 and E3 also appear in the answer booklet.',
+    resources: [
+      {
+        label: 'Written Response Test source booklet (A1–F1)',
+        archiveKey: 'География/iGeo/2012/WRT/2012WRTSources.pdf',
+      },
+    ],
+  },
+  'igeo-2016-experiment-fw2test': {
+    questionFile: 'География/iGeo/2016/FWE/2016FW2test.pdf',
+    originalCaveat:
+      'The archive holds no marking scheme for this Part 2 test: the solutions file filed with it is the marking scheme of Field Work Exercise 1 – Part 1, a different set of tasks. The resource booklet and the sketch map (Fig. 1) referred to in the tasks are not part of this file.',
+    remainingNote:
+      "The Part 2 marking scheme and the separate sketch map for the annotation task remain unavailable. The archive's marking scheme is for Fieldwork Exercise 1.",
+    unrelatedKey: 'География/iGeo/2016/FWE/2016FW1marking.pdf',
+    resources: [
+      {
+        label: 'Fieldwork Exercise 2 resource booklet',
+        archiveKey: 'География/iGeo/2016/FWE/2016FW2resourcebooklet.pdf',
+      },
+    ],
+  },
+  'igeo-2017-experiment-fieldwork-2': {
+    questionFile: 'География/iGeo/2017/FWE/2/FIELDWORK 2.pdf',
+    originalCaveat:
+      'The tasks refer to Table 1 and Maps 4, 5 and 6 of a separate Resource Booklet, which is not part of this document.',
+    resources: [
+      {
+        label: 'Fieldwork Exercise 2 resource booklet (Maps 4–6 and Table 1)',
+        archiveKey: 'География/iGeo/2017/FWE/2/FIELDWORK Resource booklet.pdf',
+      },
+    ],
+  },
+  'ioaa-2021-observational-nabl-solar-physics': {
+    questionFile:
+      'Астрономия/Състезания/IOAA/2021/Observational/Observational Solar Physics Problems.pdf',
+    originalCaveat:
+      'The four-page final question and its printed scores are used above. The supplied solution also contains an earlier question version, reproduced at the end of the solution. Its timestamp list differs from the numerical table; its 42.4-hour intermediate time and 49.7-hour total, and conflicting reweighting of sections 1.2/1.3, are retained as printed. The full2021 archive inventory has no separate solar-round general-instructions file or standalone emergency image set mentioned in the committee note; all six figures printed in the question/key, including seven selected frames, are included. The printed task requires the external Helioviewer data service.',
+    remainingNote:
+      'The problem uses the final four-page question and its printed scores. The solution includes an earlier version of the question. Its timestamps differ from its numerical table. It gives an intermediate time of 42.4 hours, a total of 49.7 hours, and conflicting weights for sections 1.2 and 1.3. The question and solution include six figures, with seven selected frames. The committee’s separate emergency image set remains unavailable. The task requires the external Helioviewer data service.',
+    resources: [
+      {
+        label:
+          'Solar observation exam instructions and reference tables (IOAA)',
+        url: 'https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Oservational%20Exam%20Solar%20Physics%20Instructions%202021%20IOAA.pdf',
+      },
+    ],
+  },
+  'igeo-2018-theory-wrt-question': {
+    questionFile: 'География/iGeo/2018/WRT/WRT_QUESTION_2018iGeo.pdf',
+    originalCaveat:
+      'The Resource Booklet (Figures A1, B1–B3, C1–C4, E1–E4, F1–F3 and Table A1) referred to in the questions is not part of this archive file.',
+    resources: [
+      {
+        label: 'Written Response Test resource booklet',
+        archiveKey: 'География/iGeo/2018/WRT/WRT_RESOURCE BOOK_2018iGeo.pdf',
+      },
+    ],
+  },
+  'igeo-2019-theory-wrt-qa-booklet': {
+    questionFile: 'География/iGeo/2019/WRT/2019WRT_QA_Booklet.pdf',
+    originalCaveat:
+      'The Resource Booklet (Figures A1–F2, Tables C1 and E1 and the Section C instructions) referred to in the questions is not part of this archive file.',
+    resources: [
+      {
+        label: 'Written Response Test resource booklet',
+        archiveKey: 'География/iGeo/2019/WRT/2019WRT_Resource_Booklet.pdf',
+      },
+    ],
+  },
+  'igeo-2021-experiment-fwe-i-tasks': {
+    questionFile: 'География/iGeo/2021/FWE/iGEO_2021_FWE-I Tasks.pdf',
+    originalCaveat:
+      'The archive holds no official solutions or marking scheme for this Fieldwork Exercise; the printed Map of the FWE-I area and the Response Sheet referred to in the tasks are not part of this file.',
+    remainingNote:
+      'The Part I marking scheme and official solutions remain unavailable.',
+    resources: [
+      {
+        label: 'Fieldwork Part I area map',
+        archiveKey: 'География/iGeo/2021/FWE/iGEO_2021_FWE_I Map.pdf',
+      },
+      {
+        label:
+          'Fieldwork Part I response sheet (includes the Site 5 map extract)',
+        archiveKey:
+          'География/iGeo/2021/FWE/iGEO_2021_FWE_I Response Sheet.pdf',
+      },
+    ],
+  },
+};
+
+export function resourceNoteFor(paper) {
+  const note = resourcesByPaper[paper.id];
+  // If the source or its original qualification changes, show the new caveat.
+  if (
+    note &&
+    note.questionFile === paper.source?.archiveKey &&
+    note.originalCaveat === paper.caveat
+  ) {
+    return note;
+  }
+  return null;
+}

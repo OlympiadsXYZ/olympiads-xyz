@@ -873,8 +873,14 @@ function stripNulBytesFromHtml(dir) {
       } else if (entry.isFile() && entry.name.endsWith('.html')) {
         scanned++;
         const buf = fs.readFileSync(p);
-        if (buf.includes(0)) {
-          fs.writeFileSync(p, Buffer.from(buf.filter(b => b !== 0)));
+        const firstNul = buf.indexOf(0);
+        if (firstNul !== -1) {
+          let write = firstNul;
+          for (let read = firstNul + 1; read < buf.length; read++) {
+            const byte = buf[read];
+            if (byte !== 0) buf[write++] = byte;
+          }
+          fs.writeFileSync(p, buf.subarray(0, write));
           repaired++;
         }
       }

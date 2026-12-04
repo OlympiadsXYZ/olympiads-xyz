@@ -41,10 +41,12 @@ import {
   paperSuffix,
 } from './lib/navigation.mjs';
 import { loadTreeModule } from './lib/load-tree.mjs';
+import { readProblemGrades, problemGrade } from './lib/problem-grades.mjs';
 import { readConsolidations } from './lib/problem-consolidations.mjs';
 import { outsideFencedCode, splitFencedCode } from './lib/fenced-code.mjs';
 import { readProblemMedia, problemMediaLines } from './lib/problem-media.mjs';
 import { sourceDocumentFor } from './lib/problem-source-document.mjs';
+import { resourceNoteFor } from './lib/paper-resources.mjs';
 import { readProblemCompanions } from './lib/problem-companions.mjs';
 
 const rootArg = process.argv.indexOf('--root');
@@ -1301,6 +1303,7 @@ const MONTHS_BG = [
 // content/round-labels.json (canonical round label, grade names) and content/question-numbers.json (the printed
 // question number where the stored one differs). Loaded in main(); empty overlays mean raw round and stored number.
 let nav = { labels: {}, numbers: {} };
+let problemGrades = new Map();
 // "9" -> "9. клас", "9-10 клас" -> "9–10 клас"; group codes get their names (a competition's own ones first)
 const gradeLabel = (grade, subject, competition) =>
   navGradeLabel(grade, subject, competition, nav.labels);
@@ -1318,11 +1321,15 @@ function dateBg(iso) {
 }
 
 // "НОА 2026, II кръг (областен), 9–10 клас" — what the page heading leads with.
-function paperDescriptor(paper) {
+function paperDescriptor(paper, problem) {
   return [
     `${tree().competitionShortName(paper.competition)} ${paper.year}`,
     pageRound(paper) || null,
-    gradeLabel(paper.grade, paper.subject, paper.competition),
+    gradeLabel(
+      problemGrade(paper, problem, problemGrades),
+      paper.subject,
+      paper.competition
+    ),
     paperSuffix(paper, nav.labels),
     paperQualifiers.get(paper.id),
   ]
@@ -1942,6 +1949,7 @@ export function solutionOriginalFor(paper, problem, overlay = {}) {
   const selected = sourceDocumentFor(paper, problem, 'solutions', overlay);
   const original = selected.source;
   if (!original?.archiveKey) return null;
+  if (resourceNoteFor(paper)?.unrelatedKey === original.archiveKey) return null;
   const sol = problem.solution;
   const sectionContent = sections =>
     (sections || []).some(
@@ -1983,7 +1991,7 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
   const lines = [];
   lines.push('---');
   lines.push(`id: ${problem.id}`);
-  lines.push(`source: ${yamlStr(paperDescriptor(paper))}`);
+  lines.push(`source: ${yamlStr(paperDescriptor(paper, problem))}`);
   lines.push(
     `title: ${yamlStr(
       titleWithoutPoints(problemName(problem), problem.points)
@@ -2044,10 +2052,14 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
   if (lead.length) lines.push(`*${keepUnits(lead.join(' · '))}*`, '');
   // Only an exact, validated companion may suppress its stale missing-question note.
   // The original canonical caveat and its receipt remain unchanged.
+  const resourceNote = resourceNoteFor(paper);
   const caveat =
     companion?.role === 'slide' && companion.suppressCaveat
       ? ''
-      : caveatNoteText(paper.caveat, !!problem.solution?.incomplete);
+      : caveatNoteText(
+          resourceNote ? resourceNote.remainingNote : paper.caveat,
+          !!problem.solution?.incomplete
+        );
   if (caveat) {
     lines.push(
       '<Warning title="Бележка към темата">',
@@ -2055,6 +2067,15 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
       '</Warning>',
       ''
     );
+  }
+  if (resourceNote) {
+    lines.push('**Материали към темата**', '');
+    for (const { label, archiveKey, url } of resourceNote.resources) {
+      lines.push(
+        `- [${label}](${url ?? archiveUrl(paper.subject, archiveKey)})`
+      );
+    }
+    lines.push('');
   }
   lines.push(...documentNoteLines(paper, 'before-problem'));
   lines.push(`## Условие`);
@@ -2319,7 +2340,7 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
   ]
     .map(p => ({
       label: displayPartLabel(p.label),
-      shown: renderAnswer(p.answer),
+      shown: renderAnswer(p.answer, resourceNote?.answerNotes?.[problem.id]),
     }))
     .filter(p => p.shown);
   if (answers.length) {
@@ -2467,7 +2488,11 @@ export function problemInfo(paper, problem) {
     'problems',
     sourcePages
   ).source;
-  const grade = gradeLabel(paper.grade, paper.subject, paper.competition);
+  const grade = gradeLabel(
+    problemGrade(paper, problem, problemGrades),
+    paper.subject,
+    paper.competition
+  );
   const solutionOriginal = solutionOriginalFor(paper, problem, sourcePages);
   const classification = classificationSearch(problem.classification);
   const topics =
@@ -2494,7 +2519,7 @@ export function problemInfo(paper, problem) {
           ),
         }
       : {}),
-    source: problemSource(paper),
+    source: problemSource(paper, problem),
     difficulty: problem.difficulty ?? 'N/A',
     isStarred: (problem.importance ?? 0) >= 3,
     tags: [
@@ -2525,11 +2550,15 @@ export function problemInfo(paper, problem) {
 // shows it by its Bulgarian short name, problemSourceLabel) and the year, then the same round and grade labels as the
 // page heading — "NOF 2006, IV кръг (национален), 9. клас", never the raw codes ("NOF 2006 IV", "ESF 2000 ST",
 // "VSERUSIYSKA 2019 …", "… Практически alpha").
-export function problemSource(paper) {
+export function problemSource(paper, problem) {
   return [
     `${tree().paperCompetition(paper)} ${paper.year}`,
     pageRound(paper) || null,
-    gradeLabel(paper.grade, paper.subject, paper.competition),
+    gradeLabel(
+      problemGrade(paper, problem, problemGrades),
+      paper.subject,
+      paper.competition
+    ),
     paperSuffix(paper, nav.labels),
   ]
     .filter(Boolean)
@@ -2683,7 +2712,7 @@ const showsValue = (latex, v) =>
         .replace(/0+$/, '')
         .slice(0, 2) || '0'
     );
-function renderAnswer(answer) {
+function renderAnswer(answer, correction) {
   const unit = answer.unit
     ? ' ' + plainScripts(mdText(String(answer.unit)))
     : '';
@@ -2716,11 +2745,15 @@ function renderAnswer(answer) {
     value = mdText(String(choice));
   }
   // Scientific explanations accompany the answer. Run notes remain filtered.
-  const scientificNote = visitorNoteText(answer.note);
+  const sourceNote =
+    correction && correction.original === answer.note
+      ? correction.replacement
+      : answer.note;
+  const scientificNote = visitorNoteText(sourceNote);
   const note = scientificNote
     ? plainScripts(
         mdText(
-          scientificNote === answer.note
+          scientificNote === sourceNote
             ? answerNotes[scientificNote] ?? scientificNote
             : scientificNote
         )
@@ -2752,6 +2785,7 @@ function main() {
     topics: [],
   });
   nav = loadNavigation(ROOT);
+  problemGrades = readProblemGrades(ROOT, records);
   answerNotes = readJson(
     path.join(ROOT, 'content/answer-note-formatting.json'),
     { notes: {} }

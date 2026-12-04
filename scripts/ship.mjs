@@ -114,12 +114,16 @@ for (const [cmd, args] of gates) {
 }
 // Currency of the generated pages: while the loop workers keep promoting, papers land between the generate step
 // and this check ("stale artifacts"); regenerate and check again a few times before calling it a failure.
+let summary;
 for (let attempt = 1; ; attempt++) {
   // stage before the check: a paper promoted after this add stays out of the commit, so the committed set of papers
   // and generated pages is the one the check saw (CI regenerates from the commit and refuses a mismatch)
   git(['add', 'content', 'solutions']);
   const r = run('node', ['scripts/problems-to-site.mjs', '--check']);
-  if (r.status === 0) break;
+  if (r.status === 0) {
+    summary = r.stdout.match(/\d+ papers; \d+ eligible problems/)?.[0] ?? '';
+    break;
+  }
   if (attempt >= 4) {
     log(
       `gate failed: node scripts/problems-to-site.mjs --check\n${[
@@ -152,10 +156,6 @@ for (let attempt = 1; ; attempt++) {
     process.exit(2);
   }
 }
-const summary = (run('node', [
-  'scripts/problems-to-site.mjs',
-  '--check',
-]).stdout.match(/\d+ papers; \d+ eligible problems/) || [''])[0];
 log(`gates green (${summary})`);
 if (dry) {
   log('dry run: not committing');
@@ -168,8 +168,9 @@ const ledger = JSON.parse(
   )
 );
 const kinds = {};
-for (const v of Object.values(ledger.papers || ledger))
+for (const v of Object.values(ledger.papers || ledger)) {
   kinds[v.kind] = (kinds[v.kind] || 0) + 1;
+}
 git(['add', 'content', 'solutions']);
 const staged = git(['diff', '--cached', '--name-only', '-z'])
   .stdout.split('\0')
