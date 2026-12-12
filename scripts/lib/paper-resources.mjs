@@ -1,6 +1,55 @@
 // Links to separate event materials for a published paper. These files are
 // available to readers; they did not form part of its transcription receipt.
 const resourcesByPaper = {
+  'igeo-2010-mmt-question': {
+    questionFile: 'География/iGeo/2010/MMT/2010iGeo_MMT_question.pdf',
+    originalCaveat:
+      'The official answer sheet supplies letters only. The six movie-dependent questions retain original stills, icons and printed references; native movie files and soundtracks are unavailable in the original archive packet and have not been read. Historical source wording and official codes are retained without re-solving.',
+    problemIds: ['igeo-2010-mmt-question-p35', 'igeo-2010-mmt-question-p39'],
+    remainingNote:
+      'The official answer sheet supplies letters only. The six movie-dependent questions retain original stills, icons and printed references; native movie files and soundtracks are unavailable in the original archive packet and have not been read. Historical source wording and official codes are retained without re-solving. The linked footage matches the archived still. The exact competition edit and audio remain unavailable.',
+    resources: [
+      {
+        problemId: 'igeo-2010-mmt-question-p35',
+        label: 'Animation from NASA’s Scientific Visualization Studio',
+        url: 'https://svs.gsfc.nasa.gov/3658/',
+      },
+      {
+        problemId: 'igeo-2010-mmt-question-p39',
+        label: 'Maierato footage (CNR–IRPI archive, FLV download)',
+        url: 'https://geomorphology.irpi.cnr.it/videos-photos/videos/maierato-landslide/at_download/file',
+      },
+    ],
+  },
+  'igeo-2016-mmtest': {
+    questionFile: 'География/iGeo/2016/MMT/2016MMtest.pdf',
+    originalCaveat:
+      'Native red highlights supply the answer letters, without worked explanations. Four movie-dependent questions retain full original slides/posters/icons; movie sequences and soundtracks are absent from the obtained archive packet and have not been read. Q38 choices C/D and red C are recovered from exact original PDF objects beneath its source-authored map overlap; the complete unmodified page is preserved.',
+    problemIds: ['igeo-2016-mmtest-p9'],
+    remainingNote:
+      'Native red highlights supply the answer letters, without worked explanations. Four movie-dependent questions retain full original slides/posters/icons; movie sequences and soundtracks are absent from the obtained archive packet and have not been read. Q38 choices C/D and red C are recovered from exact original PDF objects beneath its source-authored map overlap; the complete unmodified page is preserved. The linked footage matches the archived still. The exact competition edit and audio remain unavailable.',
+    resources: [
+      {
+        problemId: 'igeo-2016-mmtest-p9',
+        label: 'Andrés Tarté’s chart animation (YouTube)',
+        url: 'https://www.youtube.com/watch?v=WX89TlVyMh8',
+      },
+    ],
+  },
+  'ioaa-2014-observational-nabl-skychart': {
+    questionFile:
+      'Астрономия/Състезания/IOAA/2014/Observational/Sky Chart/Observational_skychart.docx',
+    originalCaveat:
+      'The separate examination sky-map sheet and referenced Table 1 are absent from the archived question and key documents. The uncropped embedded example image is preserved as original source material, but is not identified as the missing examination map. The key supplies marking criteria but no completed marked sky maps.',
+    remainingNote:
+      'The question includes an uncropped example of how to mark the sky map. The separate examination map remains unavailable. The key gives the scoring criteria. Completed marked maps remain unavailable.',
+    resources: [
+      {
+        label: 'Table 1 – Constellation abbreviations (IOAA 2014)',
+        url: 'https://web.archive.org/web/20140817021037id_/http://www.ioaa2014.ro/wp-content/uploads/2014/08/Table-1.pdf',
+      },
+    ],
+  },
   'igeo-2006-mmtquestions-doc': {
     questionFile: 'География/iGeo/2006/MMT/2006MMTquestions.doc',
     originalCaveat:
@@ -191,16 +240,41 @@ const resourcesByPaper = {
       },
     ],
   },
+  'ioaa-2025-data-analysis-questions': {
+    questionFile:
+      'Астрономия/Състезания/IOAA/2025/Data Analysis/Data-Analysis-Questions.pdf',
+    problemIds: [
+      'ioaa-2025-data-analysis-questions-pd01',
+      'ioaa-2025-data-analysis-questions-pd02',
+    ],
+    originalCaveat:
+      'The obtained Summary Answersheet contains D02 only. Referenced D01 response forms were unavailable; all D01 data graphs printed in the question and solution booklets are retained.',
+    remainingNote:
+      'The archived four-page summary answersheet covers D02. The organizer booklet contains response forms for both questions. All D01 graphs printed in the question and solution booklets are retained.',
+    resources: [
+      {
+        label: 'Official summary answersheet (D01, pages 1–6; D02, pages 7–10)',
+        url: 'https://ioaa2025.in/wp-content/uploads/2025/11/Data-Analysis-Summary-Answersheet.pdf',
+      },
+    ],
+  },
 };
 
-export function resourceNoteFor(paper) {
+export function resourceNoteFor(paper, problemId) {
   const note = resourcesByPaper[paper.id];
   // If the source or its original qualification changes, show the new caveat.
   if (
     note &&
     note.questionFile === paper.source?.archiveKey &&
-    note.originalCaveat === paper.caveat
+    note.originalCaveat === paper.caveat &&
+    (!note.problemIds || note.problemIds.includes(problemId))
   ) {
+    if (note.resources.some(resource => resource.problemId)) {
+      const resources = note.resources.filter(
+        resource => resource.problemId === problemId
+      );
+      return resources.length ? { ...note, resources } : null;
+    }
     return note;
   }
   return null;

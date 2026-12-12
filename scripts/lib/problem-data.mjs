@@ -147,15 +147,20 @@ export function publicationState(record, ledger) {
 // lands on magnetism even though a shorter "electromagnetism" alias exists.
 export function controlledTopics(proposed, taxonomy) {
   const found = new Set();
-  // A legacy canonical topic can already be the site's exact displayed label.
-  // Fall back to that label only when it names one unique existing category.
-  const labelIds = new Map();
+  // Displayed labels and reviewed lexical variants are exact-only fallbacks.
+  // They never grant descendant or subject-prefix matches. Shared normalized
+  // spellings are ambiguous; existing ID/alias rules remain authoritative.
+  const exactIds = new Map();
   for (const entry of taxonomy.topics) {
-    const label =
-      typeof entry.label === 'string' ? entry.label.toLowerCase().trim() : '';
-    if (!label) continue;
-    if (!labelIds.has(label)) labelIds.set(label, entry.id);
-    else if (labelIds.get(label) !== entry.id) labelIds.set(label, null);
+    for (const value of [
+      entry.label,
+      ...(Array.isArray(entry.exactAliases) ? entry.exactAliases : []),
+    ]) {
+      const exact = typeof value === 'string' ? value.toLowerCase().trim() : '';
+      if (!exact) continue;
+      if (!exactIds.has(exact)) exactIds.set(exact, entry.id);
+      else if (exactIds.get(exact) !== entry.id) exactIds.set(exact, null);
+    }
   }
   const matches = (topic, key) => topic === key || topic.startsWith(key + '/');
   for (const raw of proposed || []) {
@@ -179,7 +184,7 @@ export function controlledTopics(proposed, taxonomy) {
       }
     }
     if (best) found.add(best.id);
-    else if (labelIds.get(topic)) found.add(labelIds.get(topic));
+    else if (exactIds.get(topic)) found.add(exactIds.get(topic));
   }
   return [...found].sort();
 }

@@ -2052,7 +2052,7 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
   if (lead.length) lines.push(`*${keepUnits(lead.join(' · '))}*`, '');
   // Only an exact, validated companion may suppress its stale missing-question note.
   // The original canonical caveat and its receipt remain unchanged.
-  const resourceNote = resourceNoteFor(paper);
+  const resourceNote = resourceNoteFor(paper, problem.id);
   const caveat =
     companion?.role === 'slide' && companion.suppressCaveat
       ? ''
@@ -2069,7 +2069,10 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
     );
   }
   if (resourceNote) {
-    lines.push('**Материали към темата**', '');
+    const title = resourceNote.resources.some(resource => resource.problemId)
+      ? 'Материал към задачата'
+      : 'Материали към темата';
+    lines.push(`**${title}**`, '');
     for (const { label, archiveKey, url } of resourceNote.resources) {
       lines.push(
         `- [${label}](${url ?? archiveUrl(paper.subject, archiveKey)})`
