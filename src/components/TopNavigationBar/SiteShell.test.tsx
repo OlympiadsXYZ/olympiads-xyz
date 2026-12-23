@@ -167,6 +167,11 @@ test('home: the original hero (subtitle, get-started button), the FAQ, one foote
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const IndexPage = require('../../pages/index').default;
   const { container } = render(<IndexPage />);
+  expect(container).not.toHaveTextContent(/Над [\d\s]+ задачи от олимпиади/);
+  const nav = container.querySelector('nav') as HTMLElement;
+  for (const link of within(nav).getAllByRole('link', { name: 'Задачи' })) {
+    expect(link).toHaveAttribute('href', '/problems/');
+  }
   const main = container.querySelector('main') as HTMLElement;
   expect(main).toHaveTextContent('Безплатна колекция от подбрани');
   expect(

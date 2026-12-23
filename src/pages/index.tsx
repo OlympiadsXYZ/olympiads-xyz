@@ -98,7 +98,7 @@ export default function IndexPage(): JSX.Element {
       {/*  &larr; Back to usaco.org*/}
       {/*</a>*/}
       <div className="bg-black">
-        <TopNavigationBar hideLanguageSwitcher={false} hidePromoBar={false} />
+        <TopNavigationBar />
       </div>
       <main>
 
