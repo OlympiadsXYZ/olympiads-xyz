@@ -2932,7 +2932,11 @@ function main() {
     if (selected || prior.moduleTables.includes(path.relative(ROOT, file))) {
       data.archivePractice = (selected || [])
         .filter(item => generated.has(item.problemId))
-        .map(item => generated.get(item.problemId));
+        .map(item => ({
+          ...generated.get(item.problemId),
+          ...(item.practiceLabel && { practiceLabel: item.practiceLabel }),
+          ...(item.practiceStarred && { practiceStarred: true }),
+        }));
       moduleTables.push(path.relative(ROOT, file));
       planned.set(path.relative(ROOT, file), jsonText(data));
     }

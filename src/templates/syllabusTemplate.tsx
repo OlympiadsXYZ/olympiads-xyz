@@ -90,20 +90,16 @@ const HeroTextColor: { [key in SectionID]: string } = {
 // open the hero and took half a phone screen, even on sections with none).
 const topicsWarning = (
   <>
-    Темите тук не покриват изцяло раздела: задачите може да съдържат теми,
-    които не са включени тук или са от друг раздел. Стараем се да бъдем
-    максимално изчерпателни, но това не винаги е възможно.
+    Темите тук не покриват изцяло раздела: задачите може да съдържат теми, които
+    не са включени тук или са от друг раздел. Стараем се да бъдем максимално
+    изчерпателни, но това не винаги е възможно.
   </>
 );
 const SECTION_DESCRIPTION: { [key in SectionID]: React.ReactNode } = {
-  general: (
-    <>
-      Не е нужно да правите всичко тук. Това е само въведение в олимпиадите и състезанията, плюс няколко съвета как да ползвате уебсайта.
-      <br/>
-      Чувствайте се свободни да пропуснете нещата тук, които не ви интересуват.
-    </>
-  ),
-  mechanics: 'Кинематика, динамика, енергия, гравитация, трептения и твърдо тяло.',
+  general:
+    'Как да използвате сайта, как да подбирате задачи и как да работите с математически модели и експериментални данни.',
+  mechanics:
+    'Кинематика, динамика, енергия, гравитация, трептения и твърдо тяло.',
   thermodynamics: 'Топлинни явления, идеален газ, статистическа физика.',
   electromagnetism: 'Електростатика, вериги, магнетизъм и индукция.',
   optics: 'Геометрична и вълнова оптика, лещи, огледала и оптични уреди.',
@@ -141,20 +137,15 @@ export default function Template(props) {
   const { level, levelReady, setLevel } = useLevel();
 
   const allChapters = getModulesForDivision(allModules, division);
-  // No published module at any level (thermodynamics, optics, …): the page
-  // shows the planned chapters and links to the subject's problems and
-  // archive instead of level pills and zero progress cards.
+  // Empty sections can still show a plan and a link to the archive.
   const sectionHasModules = allChapters.some(
     chapter => chapter.items.length > 0
   );
   // Levels this section actually differentiates on (docs/Structure.md).
-  // No tagged chapters (astronomy, general) => level-independent section.
   const taggedLevels = LEVELS.filter(option =>
     allChapters.some(chapter => chapter.levels?.includes(option))
   );
-  // Levels with at least one published module here. Most chapters are the
-  // planned syllabus with no modules yet: mechanics has modules only under
-  // «Специална тема», so the default 9–10 showed an empty page with 0 modules.
+  // Only offer levels that have published material in this section.
   const levelsWithModules = taggedLevels.filter(option =>
     allChapters.some(
       chapter => chapter.levels?.includes(option) && chapter.items.length > 0
@@ -199,7 +190,11 @@ export default function Template(props) {
   );
   const moduleProgressInfo = useModulesProgressInfo(moduleIDs);
   const problemIDs = [
-    ...new Set(data.problems.nodes.map(x => x.uniqueId) as string[]),
+    ...new Set(
+      data.problems.nodes
+        .filter(x => moduleIDs.includes(x.module?.frontmatter.id ?? ''))
+        .map(x => x.uniqueId) as string[]
+    ),
   ];
   const problemsProgressInfo = useProblemsProgressInfo(problemIDs);
 
@@ -207,9 +202,15 @@ export default function Template(props) {
     const categoryModuleIDs = category.items.map(
       module => module.frontmatter.id
     );
-    const categoryProblemIDs = data.problems.nodes
-      .filter(x => categoryModuleIDs.includes(x.module?.frontmatter.id ?? ''))
-      .map(x => x.uniqueId);
+    const categoryProblemIDs = [
+      ...new Set(
+        data.problems.nodes
+          .filter(x =>
+            categoryModuleIDs.includes(x.module?.frontmatter.id ?? '')
+          )
+          .map(x => x.uniqueId)
+      ),
+    ];
     const problemsProgressInfo = useProblemsProgressInfo(categoryProblemIDs);
     return (
       categoryProblemIDs.length > 1 && (
@@ -236,16 +237,15 @@ export default function Template(props) {
               <h1 className="mb-6 px-4 text-3xl sm:text-5xl tracking-tight leading-10 font-black text-white sm:leading-none md:text-6xl text-center break-words">
                 {SECTION_LABELS[division]}
               </h1>
-              <p
-                className={`${HeroTextColor[division]} text-center mb-6 px-4`}
-              >
+              <p className={`${HeroTextColor[division]} text-center mb-6 px-4`}>
                 {SECTION_DESCRIPTION[division]}
               </p>
-              {division !== 'general' && levelsWithModules.length > 0 && (
+              {levelsWithModules.length > 0 && (
                 <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-12 px-4">
                   {taggedLevels.map(option => (
                     <button
                       key={option}
+                      aria-pressed={levelReady && option === displayLevel}
                       onClick={() => pickLevel(option)}
                       className={`px-3 py-1 rounded-full text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-white/60 ${
                         levelReady && option === displayLevel
@@ -275,9 +275,9 @@ export default function Template(props) {
                       Модулите в този раздел предстоят
                     </h2>
                     <p className="mt-2 text-sm text-gray-600 dark:text-dark-med-emphasis">
-                      Подготвяме уроците по плана по-долу. Междувременно
-                      можете да решавате задачи от олимпиади и състезания и
-                      да разглеждате оригиналните материали в архива.
+                      Подготвяме уроците по плана по-долу. Междувременно можете
+                      да решавате задачи от олимпиади и състезания и да
+                      разглеждате оригиналните материали в архива.
                     </p>
                     {subject && (
                       <div className="mt-4 flex flex-wrap gap-3">
@@ -361,64 +361,61 @@ export default function Template(props) {
   // Renders one category row. Called as a plain function (not JSX) so its
   // hooks belong to the page component; runs for every chapter regardless of
   // the level filter, keeping hook order stable when the level changes.
-  function renderChapter(
-    category: (typeof allChapters)[0],
-    visible: boolean
-  ) {
+  function renderChapter(category: (typeof allChapters)[0], visible: boolean) {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const progressBar = useProgressBarForCategory(category);
     if (!visible) return null;
     return (
-              <SectionContainer>
-                <div className="flex-1 md:text-right pr-12 group">
-                  <h2 className="text-2xl font-semibold leading-6 py-3 text-gray-500 dark:text-dark-med-emphasis group-hover:text-gray-800 dark:group-hover:text-dark-high-emphasis transition">
-                    {category.name}
-                  </h2>
-                  {!sectionHasModules && category.levels && (
-                    <p className="text-sm font-medium text-gray-500 dark:text-dark-med-emphasis">
-                      {category.levels.map(x => LEVEL_LABELS[x]).join(', ')}
-                    </p>
-                  )}
-                  <div className="leading-6 py-3 text-gray-500 dark:text-dark-med-emphasis group-hover:text-gray-800 dark:group-hover:text-dark-high-emphasis transition">
-                    {progressBar}
-                  </div>
-                  <p className="md:max-w-sm md:ml-auto text-gray-500 dark:text-gray-500 dark:group-hover:text-dark-med-emphasis group-hover:text-gray-600 transition">
-                    {category.description}
-                  </p>
-                </div>
-                {/* a chapter without modules: its note under the chapter's text on phones, not indented */}
-                <div
-                  className={`flex-1 ${
-                    category.items.length === 0 ? 'md:pl-12' : 'pl-12'
-                  }`}
-                >
-                  {category.items.length === 0 && (
-                    <p className="py-3 text-sm italic text-gray-500 dark:text-gray-500">
-                      Модулите в тази глава предстоят.
-                    </p>
-                  )}
-                  {category.items.map(item => (
-                    <ModuleLink
-                      key={item.frontmatter.id}
-                      link={
-                        new ModuleLinkInfo(
-                          item.frontmatter.id,
-                          moduleIDToSectionMap[item.frontmatter.id],
-                          item.frontmatter.title,
-                          item.frontmatter.description,
-                          item.frontmatter.frequency as ModuleFrequency,
-                          item.isIncomplete,
-                          null,
-                          null,
-                          null,
-                          item.fields?.gitAuthorTime,
-                          []
-                        )
-                      }
-                    />
-                  ))}
-                </div>
-              </SectionContainer>
+      <SectionContainer>
+        <div className="flex-1 md:text-right pr-12 group">
+          <h2 className="text-2xl font-semibold leading-6 py-3 text-gray-500 dark:text-dark-med-emphasis group-hover:text-gray-800 dark:group-hover:text-dark-high-emphasis transition">
+            {category.name}
+          </h2>
+          {!sectionHasModules && category.levels && (
+            <p className="text-sm font-medium text-gray-500 dark:text-dark-med-emphasis">
+              {category.levels.map(x => LEVEL_LABELS[x]).join(', ')}
+            </p>
+          )}
+          <div className="leading-6 py-3 text-gray-500 dark:text-dark-med-emphasis group-hover:text-gray-800 dark:group-hover:text-dark-high-emphasis transition">
+            {progressBar}
+          </div>
+          <p className="md:max-w-sm md:ml-auto text-gray-500 dark:text-gray-500 dark:group-hover:text-dark-med-emphasis group-hover:text-gray-600 transition">
+            {category.description}
+          </p>
+        </div>
+        {/* a chapter without modules: its note under the chapter's text on phones, not indented */}
+        <div
+          className={`flex-1 ${
+            category.items.length === 0 ? 'md:pl-12' : 'pl-12'
+          }`}
+        >
+          {category.items.length === 0 && (
+            <p className="py-3 text-sm italic text-gray-500 dark:text-gray-500">
+              Модулите в тази глава предстоят.
+            </p>
+          )}
+          {category.items.map(item => (
+            <ModuleLink
+              key={item.frontmatter.id}
+              link={
+                new ModuleLinkInfo(
+                  item.frontmatter.id,
+                  moduleIDToSectionMap[item.frontmatter.id],
+                  item.frontmatter.title,
+                  item.frontmatter.description,
+                  item.frontmatter.frequency as ModuleFrequency,
+                  item.isIncomplete,
+                  null,
+                  null,
+                  null,
+                  item.fields?.gitAuthorTime,
+                  []
+                )
+              }
+            />
+          ))}
+        </div>
+      </SectionContainer>
     );
   }
 }

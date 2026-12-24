@@ -1,6 +1,7 @@
 import { Link } from 'gatsby';
 import * as React from 'react';
-import MODULE_ORDERING from '../../../content/ordering';
+import { chaptersForLevel, moduleLevel } from '../../../content/ordering';
+import { useLevel } from '../../context/LevelContext';
 import { useMarkdownLayout } from '../../context/MarkdownLayoutContext';
 import { ProblemSolutionContext } from '../../context/ProblemSolutionContext';
 import { MarkdownLayoutSidebarModuleLinkInfo } from '../../models/module';
@@ -91,17 +92,21 @@ const NavBar = ({ alignNavButtonsRight = true }) => {
   // null on module pages
   const problemSolution = React.useContext(ProblemSolutionContext);
 
+  const { level } = useLevel();
   const sortedModuleLinks = React.useMemo(() => {
     if (markdownLayoutInfo instanceof SolutionInfo) return undefined;
     const links: MarkdownLayoutSidebarModuleLinkInfo[] = [];
-    for (const group of MODULE_ORDERING[markdownLayoutInfo.section]) {
+    for (const group of chaptersForLevel(
+      markdownLayoutInfo.section,
+      moduleLevel(markdownLayoutInfo.id) ?? level
+    )) {
       for (const id of group.items) {
         const link = sidebarLinks.find(x => x.id === id);
         if (link) links.push(link);
       }
     }
     return links;
-  }, [sidebarLinks]);
+  }, [sidebarLinks, markdownLayoutInfo, level]);
   const moduleIdx = React.useMemo(
     () => sortedModuleLinks?.findIndex(x => x.id === markdownLayoutInfo.id),
     [markdownLayoutInfo, sortedModuleLinks]

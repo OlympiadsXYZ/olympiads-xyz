@@ -99,6 +99,11 @@ test('stats count published problems, their papers and the visible archive', () 
     archiveCompetitionFiles: 3,
     archiveCompetitions: 3,
   });
+  // Curated a-p1 left extraProblems. The manifest also includes a-p2,
+  // while the manually entered b-p1 is present only in extraProblems.
+  write('content/problem-generated.json', { problemIds: ['a-p1', 'a-p2'] });
+  write('content/extraProblems.json', { EXTRA_PROBLEMS: [{ uniqueId: 'a-p2' }, { uniqueId: 'b-p1' }] });
+  assert.deepEqual(computeSiteStats(root), stats);
   fs.rmSync(root, { recursive: true, force: true });
 });
 

@@ -3,7 +3,11 @@ import { useContext, useState } from 'react';
 import MODULE_ORDERING, {
   Chapter,
   SECTION_LABELS,
+  LEVEL_LABELS,
+  chaptersForLevel,
+  moduleLevel,
 } from '../../../../content/ordering';
+import { useLevel } from '../../../context/LevelContext';
 import MarkdownLayoutContext from '../../../context/MarkdownLayoutContext';
 import { MarkdownLayoutSidebarModuleLinkInfo } from '../../../models/module';
 import { SolutionInfo } from '../../../models/solution';
@@ -41,10 +45,10 @@ export const SidebarNav = () => {
 
   const [activeSection, setActiveSection] = useState(oriSection);
 
-  // Only chapters with published modules: most chapters are the planned syllabus (the section page lists them as
-  // coming), and here they were accordions with nothing inside — mechanics showed "Кинематика" twice.
+  const { level } = useLevel();
+  const readingLevel = moduleLevel(markdownLayoutInfo.id) ?? level;
   const links: NavLinkGroup[] = React.useMemo(() => {
-    return MODULE_ORDERING[activeSection]
+    return chaptersForLevel(activeSection, readingLevel)
       .filter((category: Chapter) => category.items.length > 0)
       .map((category: Chapter) => ({
         label: category.name,
@@ -52,17 +56,20 @@ export const SidebarNav = () => {
           moduleID => sidebarLinks.find(link => link.id === moduleID)! // lol O(n^2)?
         ),
       }));
-  }, [activeSection, sidebarLinks]);
+  }, [activeSection, sidebarLinks, readingLevel]);
 
   return (
     <nav className="flex-grow bg-white dark:bg-dark-surface flex flex-col h-0">
       <div className="flex-shrink-0 border-b border-gray-200 dark:border-gray-800">
-        <div className="flex justify-center my-4">
+        <div className="flex justify-center mt-4 mb-1">
           <SectionsDropdown
             currentSection={activeSection}
             sidebarNav={true}
             onSelect={s => setActiveSection(s as any)}
           />
+        </div>
+        <div className="text-center text-xs font-medium mb-3 text-gray-500 dark:text-gray-400">
+          {LEVEL_LABELS[readingLevel]}
         </div>
       </div>
       <div className="flex-1 h-0 overflow-y-auto">

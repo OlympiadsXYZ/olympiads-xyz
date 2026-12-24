@@ -138,11 +138,16 @@ exports.onCreateNode = async api => {
       if (tableId === 'MODULE_ID') return;
       try {
         parsedContent[tableId].forEach((metadata: ProblemMetadata) => {
+          // Exercise numbers and recommendations belong to a reading list,
+          // never to the shared problem record or its search result.
+          const canonical = { ...metadata };
+          delete canonical.practiceLabel;
+          delete canonical.practiceStarred;
           checkInvalidUsacoMetadata(metadata);
           if (stream) stream.write(metadata.uniqueId + '\n');
           transformObject(
             {
-              ...getProblemInfo(metadata, freshOrdering),
+              ...getProblemInfo(canonical, freshOrdering),
               module: moduleId,
             },
             createNodeId(
@@ -168,6 +173,8 @@ exports.onCreateNode = async api => {
           problems: parsedContent[listId].map(x => {
             return {
               ...getProblemInfo(x, freshOrdering),
+              ...(x.practiceLabel && { name: x.practiceLabel }),
+              ...(x.practiceStarred && { isStarred: true }),
             };
           }),
         }));
@@ -643,6 +650,9 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       // One archive PDF is one exam paper holding several problems, and one
       // handout page holds several too — many unique IDs per URL is correct.
       !node.url.includes('/Handouts/') &&
+      !/^https:\/\/(knzhou\.github\.io\/handouts|nbpho\.ee|www\.ioc\.ee|asi\.edu\.au)\/.*\.pdf#page=\d+$/.test(
+        node.url
+      ) &&
       !node.url.includes('/archive/')
     ) {
       throw new Error(

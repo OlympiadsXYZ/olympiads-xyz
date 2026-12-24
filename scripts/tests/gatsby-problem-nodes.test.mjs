@@ -255,10 +255,19 @@ test('the six rejected production IDs reach solution pages and keep the search i
   const extra = JSON.parse(
     fs.readFileSync(path.join(repo, 'content/extraProblems.json'), 'utf8')
   );
-  const metadata = Object.values(extra)
-    .filter(Array.isArray)
-    .flat()
+  // Curation moves metadata from extraProblems into one or more module tables.
+  const { moduleTables } = JSON.parse(
+    fs.readFileSync(path.join(repo, 'content/problem-generated.json'), 'utf8')
+  );
+  const rows = [
+    extra,
+    ...moduleTables.map(file =>
+      JSON.parse(fs.readFileSync(path.join(repo, file), 'utf8'))
+    ),
+  ]
+    .flatMap(data => Object.values(data).filter(Array.isArray).flat())
     .filter(row => expected.includes(row.uniqueId));
+  const metadata = [...new Map(rows.map(row => [row.uniqueId, row])).values()];
   assert.deepEqual(
     metadata.map(row => row.uniqueId).sort(),
     [...expected].sort()
@@ -389,4 +398,27 @@ test('the six rejected production IDs reach solution pages and keep the search i
     assert.equal(result.assessmentLabel, row.assessmentLabel);
     assert.equal(result.solution.kind, 'internal');
   }
+});
+
+test('a handout can label and recommend a problem without renaming the shared record', async () => {
+  const { hooks } = loadHooks();
+  const source = classifiedRecord();
+  const result = await sourceProblems(
+    hooks,
+    [{ ...source, practiceLabel: '21. Траектория', practiceStarred: true }],
+    { moduleId: 'st-kin-tricks', relativePath: 'fixture.problems.json' }
+  );
+  const [shared] = result.problems;
+  const [listed] = result.nodes.find(
+    n => n.internal.type === 'ModuleProblemLists'
+  ).problemLists[0].problems;
+  assert.equal(shared.name, source.name);
+  assert.equal(shared.isStarred, false);
+  assert.equal(Object.hasOwn(shared, 'practiceLabel'), false);
+  assert.equal(Object.hasOwn(shared, 'practiceStarred'), false);
+  assert.equal(listed.uniqueId, shared.uniqueId);
+  assert.equal(listed.name, '21. Траектория');
+  assert.equal(listed.isStarred, true);
+  assert.equal(listed.url, shared.url);
+  assert.deepEqual(listed.solution, shared.solution);
 });

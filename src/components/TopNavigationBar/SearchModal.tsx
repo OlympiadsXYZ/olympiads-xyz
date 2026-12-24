@@ -4,6 +4,7 @@ import React, { Fragment, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import MODULE_ORDERING, {
   SECTION_LABELS,
+  LEVEL_LABELS,
   SectionID,
 } from '../../../content/ordering';
 import type { SearchModule } from './SearchModalInterface';
@@ -49,7 +50,13 @@ function useSearchModules(): SearchModule[] {
     Object.values(MODULE_ORDERING).forEach(section =>
       section.forEach(chapter =>
         chapter.items.forEach(id => {
-          chapters[id] = [...new Set([...(chapters[id] ?? []), chapter.name])];
+          chapters[id] = [
+            ...new Set([
+              ...(chapters[id] ?? []),
+              chapter.name,
+              ...(chapter.levels ?? []).map(l => LEVEL_LABELS[l]),
+            ]),
+          ];
         })
       )
     );

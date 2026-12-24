@@ -2,6 +2,7 @@ import * as React from 'react';
 import Asterisk from '../Tooltip/Asterisk';
 import TextTooltip from '../Tooltip/TextTooltip';
 import FocusProblem from './FocusProblem';
+import HandoutLab from './HandoutLab';
 import HTMLComponents from './HTMLComponents';
 import { IncompleteSection } from './IncompleteSection';
 import Info from './Info';
@@ -47,6 +48,7 @@ const MATHSPAN = props => {
 };
 
 export const components = {
+  HandoutLab,
   Spoiler,
   ProblemSection,
   ProblemVideo,

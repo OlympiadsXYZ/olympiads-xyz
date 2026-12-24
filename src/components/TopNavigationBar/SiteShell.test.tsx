@@ -10,6 +10,15 @@ import Banner, { BANNER_ID } from './Banner';
 import TopNavigationBar from './TopNavigationBar';
 import Layout from '../layout';
 import SectionsDropdown from '../SectionsDropdown';
+import {
+  LEVEL_LABELS,
+  SECTION_LABELS,
+  SECTIONS,
+  LEVELS,
+  chaptersForLevel,
+} from '../../../content/ordering';
+import { LevelProvider } from '../../context/LevelContext';
+import LevelSwitcher from '../LevelSwitcher';
 
 const mockStats = {
   problems: 9033,
@@ -56,10 +65,6 @@ jest.mock('../../hooks/useUpdateStreakEffect', () => ({
 }));
 jest.mock('../ContactUsSlideover/ContactUsSlideover', () => () => null);
 jest.mock('./SearchModal', () => ({ SearchModal: () => null }));
-jest.mock('../LevelSwitcher', () => {
-  const MockLevelSwitcher = () => <span>9–10 клас</span>;
-  return MockLevelSwitcher;
-});
 jest.mock('gatsby-plugin-image', () => ({ StaticImage: () => null }));
 jest.mock('../../components/seo', () => () => null);
 
@@ -100,7 +105,16 @@ test('Раздели lists only sections with a published module', () => {
   render(<SectionsDropdown />);
   fireEvent.click(screen.getByRole('button', { name: /Раздели/ }));
   const items = screen.getAllByRole('menuitem').map(x => x.textContent);
-  expect(items).toEqual(['Предговор', 'Механика']);
+  expect(items).toEqual(SECTIONS.map(id => SECTION_LABELS[id]));
+  for (const section of SECTIONS) {
+    for (const level of LEVELS) {
+      expect(
+        chaptersForLevel(section, level).some(
+          c => c.levels?.includes(level) && c.items.length > 0
+        )
+      ).toBe(true);
+    }
+  }
 });
 
 test('top bar: logo goes home, no language switcher, theme toggle, grouped phone menu', () => {
@@ -123,13 +137,16 @@ test('top bar: logo goes home, no language switcher, theme toggle, grouped phone
     ['Задачи', '/problems/'],
     ['Архив', '/archive/'],
   ]);
-  // captioned groups, the empty sections left out
   expect(groups[1]).toHaveTextContent(/^Раздели/);
-  expect(groups[1]).toHaveTextContent('Механика');
-  for (const empty of ['Електромагнетизъм', 'Оптика', 'Термодинамика']) {
-    expect(menu).not.toHaveTextContent(empty);
+  for (const section of SECTIONS) {
+    expect(
+      within(groups[1]).getByText(SECTION_LABELS[section])
+    ).toBeInTheDocument();
   }
-  expect(within(groups[1]).queryByText('Астрономия')).toBeNull();
+  expect(within(groups[1]).queryByText(LEVEL_LABELS['9-10'])).toBeNull();
+  expect(
+    screen.getAllByRole('button', { name: /Ниво за всички раздели/ })
+  ).toHaveLength(1);
   expect(groups[2]).toHaveTextContent(/^Архив по предмет/);
   expect(within(groups[2]).getByText('Астрономия')).toBeInTheDocument();
 });
@@ -197,5 +214,26 @@ test('404: the problems, the archive and search', () => {
   expect(main).toHaveTextContent('Над 9000 задачи от олимпиади');
   expect(
     within(main).getByRole('button', { name: 'Търси в сайта' })
+  ).toBeInTheDocument();
+});
+
+test('the chosen level is marked and survives navigation', () => {
+  const view = (
+    <LevelProvider>
+      <LevelSwitcher />
+    </LevelProvider>
+  );
+  const first = render(view);
+  fireEvent.click(screen.getByRole('button', { name: /9–10 клас/ }));
+  expect(screen.getByRole('menuitem', { name: '9–10 клас' })).toHaveAttribute(
+    'aria-current',
+    'true'
+  );
+  fireEvent.click(screen.getByRole('menuitem', { name: '11–12 клас' }));
+  expect(window.localStorage.getItem('olympiads:level')).toBe('11-12');
+  first.unmount();
+  render(view);
+  expect(
+    screen.getByRole('button', { name: /11–12 клас/ })
   ).toBeInTheDocument();
 });

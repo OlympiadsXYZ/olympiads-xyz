@@ -142,14 +142,32 @@ test('every legacy PDF in published learning modules resolves to an exact catalo
         continue;
       const file = path.join(directory, entry.name);
       if (entry.isDirectory()) walk(file);
-      else if (file.endsWith('.mdx')) files.push(file);
+      else if (file.endsWith('.mdx') || file.endsWith('.problems.json'))
+        files.push(file);
     }
   };
   walk(path.join(repo, 'content'));
   walk(path.join(repo, 'solutions/1_General'));
   let checked = 0;
+  let articles = 0;
+  const handouts = new Set();
   for (const file of files) {
-    const source = fs.readFileSync(file, 'utf8');
+    // Practice tables store absolute same-site URLs. Check those archive
+    // object keys too, not only references embedded in the lesson prose.
+    const source = fs
+      .readFileSync(file, 'utf8')
+      .replaceAll('https://www.olympiads.xyz/archive/', '/archive/');
+    if (file.endsWith('.mdx')) {
+      for (const [, code, page] of source.matchAll(
+        /https:\/\/knzhou\.github\.io\/handouts\/(\w+)\.pdf(?:#page=(\d+))?/g
+      )) {
+        assert.ok(
+          Number(page) > 0,
+          file + ' should point to a specific handout page'
+        );
+        if (!code.endsWith('Sol')) handouts.add(code);
+      }
+    }
     // This captures both Markdown links and Resource.url attributes; parentheses
     // in real book filenames are part of the object key.
     for (const match of source.matchAll(
@@ -164,10 +182,13 @@ test('every legacy PDF in published learning modules resolves to an exact catalo
         .join('/');
       assert.ok(keys.has(key), `${file}: missing exact archive key ${key}`);
       checked++;
+      if (file.endsWith('.mdx')) articles++;
     }
   }
+  // The current editions of the handouts are linked on the author's site.
+  assert.ok(handouts.size >= 43, 'Missing handout references');
   assert.ok(
-    checked >= 30,
+    checked >= 30 && articles >= 24 && checked > articles,
     `Expected the learning-module PDF corpus, found ${checked}`
   );
 });

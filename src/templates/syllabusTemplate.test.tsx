@@ -3,6 +3,15 @@ import * as React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Template from './syllabusTemplate';
+import ordering, {
+  Level,
+  SectionID,
+  chaptersForLevel,
+  moduleLevel,
+  LEVEL_LABELS,
+  LEVELS,
+  SECTIONS,
+} from '../../content/ordering';
 
 // Section pages without a full Gatsby build: the page shell, progress data
 // and translations are stubbed; the ordering (content/ordering.ts) is real.
@@ -22,17 +31,21 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 jest.mock('../i18n', () => ({}));
-jest.mock('../components/layout', () =>
-  function Layout({ children }) {
-    return <>{children}</>;
-  }
+jest.mock(
+  '../components/layout',
+  () =>
+    function Layout({ children }) {
+      return <>{children}</>;
+    }
 );
 jest.mock('../components/seo', () => () => null);
 jest.mock('../components/TopNavigationBar/TopNavigationBar', () => () => null);
-jest.mock('../components/Dashboard/ModuleLink', () =>
-  function ModuleLink({ link }) {
-    return <div data-testid="module-link">{link.title}</div>;
-  }
+jest.mock(
+  '../components/Dashboard/ModuleLink',
+  () =>
+    function ModuleLink({ link }) {
+      return <div data-testid="module-link">{link.title}</div>;
+    }
 );
 jest.mock('../components/Dashboard/DashboardProgress', () => ({
   __esModule: true,
@@ -44,23 +57,23 @@ jest.mock('../utils/getProgressInfo', () => ({
   useProblemsProgressInfo: () => ({}),
 }));
 
-const kinematics = ['st-kin-odes', 'st-kin-tricks', 'st-kin-2d', 'st-kin-optimal'];
-
-function renderSection(division: string, level = '9-10') {
+function renderSection(division: SectionID, level: Level = '9-10') {
   mockLevel.level = level;
-  const modules =
-    division === 'mechanics'
-      ? kinematics.map(id => ({
-          id,
-          frontmatter: { id, title: id, description: '', frequency: null },
-          isIncomplete: false,
-          fields: { gitAuthorTime: null },
-        }))
-      : [];
-  const problems =
-    division === 'mechanics'
-      ? [{ uniqueId: 'p1', name: 'p1', module: { frontmatter: { id: 'st-kin-odes' } } }]
-      : [];
+  const modules = ordering[division]
+    .flatMap(c => c.items)
+    .map(id => ({
+      id,
+      frontmatter: { id, title: id, description: '', frequency: null },
+      isIncomplete: false,
+      fields: { gitAuthorTime: null },
+    }));
+  const problems = modules.flatMap(({ id }) =>
+    [id, 'shared'].map(uniqueId => ({
+      uniqueId,
+      name: uniqueId,
+      module: { frontmatter: { id } },
+    }))
+  );
   return render(
     <Template
       data={{ modules: { nodes: modules }, problems: { nodes: problems } }}
@@ -72,59 +85,36 @@ function renderSection(division: string, level = '9-10') {
   );
 }
 
-test('a section with no modules links to its problems and archive instead of zero progress cards', () => {
-  renderSection('thermodynamics');
-  expect(screen.getByText('Модулите в този раздел предстоят')).toBeInTheDocument();
-  expect(screen.getByText('Задачи по физика (3402)')).toHaveAttribute(
-    'href',
-    '/problems/?subject=physics'
-  );
-  expect(screen.getByText('Архив по физика')).toHaveAttribute(
-    'href',
-    '/archive/physics/'
-  );
-  expect(screen.queryByTestId('progress')).toBeNull();
-  // no false "показваме 7–8 клас" and no level pills
-  expect(screen.queryByText(/показваме/)).toBeNull();
-  expect(screen.queryByRole('button')).toBeNull();
-  // the whole plan, each chapter with its level
-  expect(screen.getByText('Основни понятия')).toBeInTheDocument();
-  expect(screen.getByText('Олимпиадна термодинамика')).toBeInTheDocument();
-  expect(screen.getAllByText('7–8 клас').length).toBeGreaterThan(0);
-  expect(screen.queryByText(/не покриват изцяло/)).toBeNull();
-});
-
-test('astronomy links to the astronomy problems and archive', () => {
-  renderSection('astronomy');
-  expect(screen.getByText('Задачи по астрономия (3664)')).toHaveAttribute(
-    'href',
-    '/problems/?subject=astronomy'
-  );
-  expect(screen.getByText('Архив по астрономия')).toHaveAttribute(
-    'href',
-    '/archive/astronomy/'
+describe.each(SECTIONS)('%s', division => {
+  test.each(LEVELS)(
+    'has a complete syllabus for %s and counts only visible problems',
+    level => {
+      const { container } = renderSection(division, level);
+      const ids = chaptersForLevel(division, level).flatMap(c => c.items);
+      expect(container.querySelectorAll('h1')).toHaveLength(1);
+      expect(screen.queryByText(/показваме/)).toBeNull();
+      expect(
+        screen.getAllByTestId('module-link').map(n => n.textContent)
+      ).toEqual(ids);
+      expect(screen.getAllByTestId('progress').map(n => n.textContent)).toEqual(
+        [ids.length + ' общо', ids.length + 1 + ' общо']
+      );
+      expect(
+        screen.getByRole('button', { name: LEVEL_LABELS[level] })
+      ).toHaveAttribute('aria-pressed', 'true');
+      for (const id of ids) expect(moduleLevel(id) ?? level).toEqual(level);
+      expect(new Set(ids).size).toEqual(ids.length);
+    }
   );
 });
 
-test('mechanics falls back to the level that has modules and says so', () => {
-  renderSection('mechanics', '9-10');
-  expect(
-    screen.getByText(/За 9–10 клас в този раздел още няма модули/)
-  ).toHaveTextContent('показваме Специална тема');
-  expect(screen.getAllByTestId('module-link')).toHaveLength(4);
-  expect(screen.getAllByTestId('progress')).toHaveLength(2);
-  expect(screen.getByRole('button', { name: '9–10 клас' })).toBeInTheDocument();
-  expect(screen.queryByText('Модулите в този раздел предстоят')).toBeNull();
-  expect(screen.getByText(/не покриват изцяло/)).toBeInTheDocument();
-});
-
-test('mechanics at the level with modules shows no fallback notice', () => {
-  renderSection('mechanics', 'olymp');
-  expect(screen.queryByText(/показваме/)).toBeNull();
-  expect(screen.getAllByTestId('module-link')).toHaveLength(4);
-});
-
-test('the page has one h1', () => {
-  const { container } = renderSection('thermodynamics');
-  expect(container.querySelectorAll('h1')).toHaveLength(1);
+test('direct links to introductory pages and advanced kinematics retain their scope', () => {
+  expect(moduleLevel('general-intro')).toBeUndefined();
+  expect(moduleLevel('st-kin-odes')).toBe('olymp');
+  expect(chaptersForLevel('mechanics', 'olymp')[0].items).toEqual([
+    'st-kin-odes',
+    'st-kin-tricks',
+    'st-kin-2d',
+    'st-kin-optimal',
+  ]);
 });

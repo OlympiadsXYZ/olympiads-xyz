@@ -13,17 +13,9 @@ export const recentUsaco = ['Bronze', 'Silver', 'Gold', 'Platinum'];
 // abbreviation -> [URL, description or full name, instructions to view solutions]
 // TODO: add more sources
 export const probSources = {
-  APhO: [
-    '',
-    'Азиатска олимпиада по физика',
-    'Asian Physics Olympiad',
-  ],
+  APhO: ['', 'Азиатска олимпиада по физика', 'Asian Physics Olympiad'],
 
-  EuPhO: [
-    '',
-    'Европейска олимпиада по физика',
-    'European Physics Olympiad',
-  ],
+  EuPhO: ['', 'Европейска олимпиада по физика', 'European Physics Olympiad'],
   NBPhO: [
     '',
     'Северно-Балтийска олимпиада по физика',
@@ -33,42 +25,29 @@ export const probSources = {
     '',
     'Международна олимпиада по физика',
     'International Physics Olympiad',
-    
   ],
-  'НОФ': [
+  НОФ: [
     '',
     'Национална олимпиада по физика',
-    'Bulgarian National Olympiad in Physics'
+    'Bulgarian National Olympiad in Physics',
   ],
-  'НОФ-1': [
-    '',
-    'Общински кръг на НОФ',
-    'Municipal Round of NOF'
-  ],
-  'НОФ-2': [
-    '',
-    'Областен кръг на НОФ',
-    'Regional Round of NOF'
-  ],
-  'НОФ-3': [
-    '',
-    'Национален кръг на НОФ',
-    'National Round of NOF'
-  ],
+  'НОФ-1': ['', 'Общински кръг на НОФ', 'Municipal Round of NOF'],
+  'НОФ-2': ['', 'Областен кръг на НОФ', 'Regional Round of NOF'],
+  'НОФ-3': ['', 'Национален кръг на НОФ', 'National Round of NOF'],
   'НОФ-4': [
     '',
     'Подбор на националния отбор',
-    'Selection of the National Team'
+    'Selection of the National Team',
   ],
-  'Есенни': [
+  Есенни: [
     '',
     'Национално есенно състезание по физика',
-    'Bulgarian National Fall Competition in Physics'
+    'Bulgarian National Fall Competition in Physics',
   ],
-  'Пролетни': [
+  Пролетни: [
     '',
     'Национално пролетно състезание по физика',
-    'Bulgarian National Spring Competition in Physics'
+    'Bulgarian National Spring Competition in Physics',
   ],
   Bronze: [
     'http://www.usaco.org/index.php?page=viewproblem2&cpid=',
@@ -161,9 +140,9 @@ export const olympiads = {
   EuPhO: ['', 'European Physics Olympiad'],
   NBPhO: ['', 'Nord-Baltic Physics Olympiad'],
   IPhO: ['', 'International Physics Olympiad'],
-  'НОФ': ['', 'Bulgarian National Olympiad in Physics'],
-  'Есенни': ['', 'Bulgarian National Fall Competition in Physics'],
-  'Пролетни': ['', 'Bulgarian National Spring Competition in Physics'],
+  НОФ: ['', 'Bulgarian National Olympiad in Physics'],
+  Есенни: ['', 'Bulgarian National Fall Competition in Physics'],
+  Пролетни: ['', 'Bulgarian National Spring Competition in Physics'],
   RMPh: ['', 'Romanian Master of Physics'],
   CCC: ['DMOJ', 'Canadian Computing Competition'],
   CCO: ['DMOJ', 'Canadian Computing Olympiad'],
@@ -258,6 +237,8 @@ export type AlgoliaProblemInfo = Omit<ProblemInfo, 'uniqueId'> & {
 };
 
 export type ProblemMetadata = Omit<ProblemInfo, 'solution'> & {
+  practiceLabel?: string;
+  practiceStarred?: boolean;
   solutionMetadata: ProblemSolutionMetadata;
 };
 
@@ -381,7 +362,6 @@ const getTrailingCodeFromProblemURL = (url: string): number => {
   return parseInt(match[1]);
 };
 
-
 export const getProblemInfo = (
   metadata: ProblemMetadata,
   ordering?: any
@@ -439,7 +419,11 @@ export const getProblemInfo = (
     sol = {
       kind: 'link',
       url: solutionMetadata.url,
-      label: 'Външно решение',
+      label: solutionMetadata.url.startsWith(
+        'https://knzhou.github.io/handouts/'
+      )
+        ? 'Бележки и решения'
+        : 'Външно решение',
     };
   } else if (solutionMetadata.kind === 'CPH') {
     const getSec = (dictKey, book, sec) => {
@@ -492,9 +476,9 @@ export const getProblemInfo = (
     sol = {
       kind: 'link',
       label: 'В модула',
-      url: `/${
-        ordering.moduleIDToSectionMap[solutionMetadata.moduleId]
-      }/${solutionMetadata.moduleId}#problem-${info.uniqueId}`,
+      url: `/${ordering.moduleIDToSectionMap[solutionMetadata.moduleId]}/${
+        solutionMetadata.moduleId
+      }#problem-${info.uniqueId}`,
     };
   } else if (solutionMetadata.kind === 'sketch') {
     sol = {
@@ -560,12 +544,11 @@ export function generateProblemUniqueId(
       let hash = 0;
       for (let i = 0; i < url.length; i++) {
         const char = url.charCodeAt(i);
-            hash = ((hash << 5) - hash) + char;
-            hash = hash & hash; // Convert to 32-bit integer
-          }
-        return Math.abs(hash).toString(36); // Convert to base36 for shorter string
-     };
-
+        hash = (hash << 5) - hash + char;
+        hash = hash & hash; // Convert to 32-bit integer
+      }
+      return Math.abs(hash).toString(36); // Convert to base36 for shorter string
+    };
 
     if (source === 'Baltic OI') {
       return `baltic-${camelCase(name)}`;

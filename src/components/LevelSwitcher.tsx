@@ -2,38 +2,47 @@
 // класова група once and every section shows the categories for that level
 // (docs/Structure.md). Selecting a level never navigates.
 import { Menu, Transition } from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/solid';
+import {
+  AcademicCapIcon,
+  CheckIcon,
+  ChevronDownIcon,
+} from '@heroicons/react/solid';
 import classNames from 'classnames';
 import * as React from 'react';
 import { LEVEL_LABELS, LEVELS } from '../../content/ordering';
 import { useLevel } from '../context/LevelContext';
 
-export default function LevelSwitcher({
-  noDarkMode = false,
-}: {
-  noDarkMode?: boolean;
-}): JSX.Element {
+export default function LevelSwitcher(): JSX.Element {
   const { level, levelReady, setLevel } = useLevel();
+  const label = levelReady ? LEVEL_LABELS[level] : 'Ниво';
 
   return (
-    <Menu as="div">
+    <Menu as="div" className="relative">
       {({ open }) => (
-        <div className="relative h-full">
+        <>
           <Menu.Button
-            className={`group ${
-              open ? 'text-gray-900' : 'text-gray-500'
-            } inline-flex items-center h-full space-x-2 text-base leading-6 font-medium hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 ${
-              !noDarkMode && 'dark:text-dark-high-emphasis'
-            }`}
+            title="Ниво за всички раздели"
+            aria-label={`Ниво за всички раздели, ${label}`}
+            className={classNames(
+              'inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-lg border px-2 sm:px-2.5 py-1.5 text-sm font-medium leading-5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900',
+              open
+                ? 'border-indigo-300 bg-indigo-50 text-indigo-800 dark:border-indigo-500 dark:bg-indigo-950 dark:text-indigo-100'
+                : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700'
+            )}
           >
-            <span>{levelReady ? LEVEL_LABELS[level] : 'Ниво'}</span>
+            <AcademicCapIcon
+              className="hidden sm:block h-4 w-4 text-indigo-500 dark:text-indigo-300"
+              aria-hidden="true"
+            />
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">
+              {levelReady && level === 'olymp' ? 'Спец. тема' : label}
+            </span>
             <ChevronDownIcon
-              className={`${
-                open ? 'text-gray-500' : 'text-gray-400'
-              } h-5 w-5 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150 ${
-                !noDarkMode &&
-                'dark:text-dark-med-emphasis dark:group-hover:text-dark-med-emphasis dark:group-focus:text-dark-med-emphasis'
-              }`}
+              className={classNames(
+                'h-4 w-4 text-gray-400 transition-transform',
+                open && 'rotate-180'
+              )}
               aria-hidden="true"
             />
           </Menu.Button>
@@ -49,13 +58,18 @@ export default function LevelSwitcher({
           >
             <Menu.Items
               static
-              className="origin-top-right absolute z-30 right-0 mt-2 w-56 rounded-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 shadow-lg focus:outline-none"
+              className="origin-top-left sm:origin-top-right absolute z-30 left-0 sm:left-auto sm:right-0 mt-2 w-52 rounded-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 shadow-lg focus:outline-none"
             >
+              <div className="px-4 pt-3 pb-2 text-xs font-medium text-gray-500 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700">
+                Ниво за всички раздели
+              </div>
               <div className="py-1">
                 {LEVELS.map(option => (
                   <Menu.Item key={option}>
                     {({ active }) => (
                       <button
+                        type="button"
+                        aria-current={option === level ? 'true' : undefined}
                         onClick={() => setLevel(option)}
                         className={classNames(
                           'w-full text-left flex items-center px-4 py-2 text-base font-medium leading-6 focus:outline-none',
@@ -66,7 +80,10 @@ export default function LevelSwitcher({
                       >
                         {LEVEL_LABELS[option]}
                         {option === level && (
-                          <span className="ml-auto text-blue-500">✓</span>
+                          <CheckIcon
+                            className="ml-auto h-4 w-4 text-indigo-600 dark:text-indigo-300"
+                            aria-hidden="true"
+                          />
                         )}
                       </button>
                     )}
@@ -75,7 +92,7 @@ export default function LevelSwitcher({
               </div>
             </Menu.Items>
           </Transition>
-        </div>
+        </>
       )}
     </Menu>
   );

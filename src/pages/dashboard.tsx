@@ -1,6 +1,7 @@
 import { graphql, Link, PageProps } from 'gatsby';
 import * as React from 'react';
 import {
+  chaptersForLevel,
   moduleIDToSectionMap,
   moduleIDToURLMap,
   SECTION_LABELS,
@@ -16,6 +17,7 @@ import Layout from '../components/layout';
 import divToProbs from '../components/markdown/ProblemsList/DivisionList/div_to_probs.json';
 import SEO from '../components/seo';
 import TopNavigationBar from '../components/TopNavigationBar/TopNavigationBar';
+import { useLevel } from '../context/LevelContext';
 import { useSignIn } from '../context/SignInContext';
 import { useLastVisitInfo } from '../context/UserDataContext/properties/lastVisit';
 import {
@@ -145,8 +147,10 @@ export default function DashboardPage(props: PageProps) {
 
   const lastViewedSection =
     moduleIDToSectionMap[lastViewedModuleID] || 'general';
-  const moduleProgressIDs = Object.keys(moduleIDToName).filter(
-    x => moduleIDToSectionMap[x] === lastViewedSection
+  const { level } = useLevel();
+  const moduleProgressIDs = React.useMemo(
+    () => chaptersForLevel(lastViewedSection, level).flatMap(ch => ch.items),
+    [lastViewedSection, level]
   );
   const allModulesProgressInfo = useModulesProgressInfo(moduleProgressIDs);
 
@@ -154,10 +158,10 @@ export default function DashboardPage(props: PageProps) {
     return Object.keys(problemIDMap).filter(problemID =>
       problemIDMap[problemID].modules.some(
         (module: { url: string; moduleId: string }) =>
-          moduleIDToSectionMap[module.moduleId] === lastViewedSection
+          moduleProgressIDs.includes(module.moduleId)
       )
     );
-  }, [problemIDMap, lastViewedSection]);
+  }, [problemIDMap, moduleProgressIDs]);
   const allProblemsProgressInfo = useProblemsProgressInfo(problemStatisticsIDs);
 
   const parsedAnnouncements: AnnouncementInfo[] = React.useMemo(() => {

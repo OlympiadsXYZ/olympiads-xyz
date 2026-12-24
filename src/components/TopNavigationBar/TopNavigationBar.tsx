@@ -172,7 +172,9 @@ export default function TopNavigationBar({
                   <Logo />
                 </div>
               </Link>
-              <div className={`hidden lg:ml-8 lg:flex space-x-8`}>
+              <div
+                className={`hidden lg:ml-6 xl:ml-8 lg:flex space-x-4 xl:space-x-8`}
+              >
                 <SectionsDropdown currentSection={currentSection} />
                 <Link
                   to="/problems/"
@@ -271,18 +273,18 @@ export default function TopNavigationBar({
                   </Popover>
                 </Popover.Group>
                 {/* End Archive Dropdown*/}
-
-                {/* Level Switcher (класова група) — site-wide, like the language switcher */}
-                <LevelSwitcher />
-                {/* Language Switcher: renders nothing while LANGUAGE_SWITCHER_ENABLED is off */}
-                {!hideLanguageSwitcher && <LanguageSwitcher />}
               </div>
             </div>
             <div
-              className={`flex-1 flex items-center justify-end px-2 lg:px-0 lg:ml-6`}
+              className={`flex-1 flex items-center justify-end sm:px-2 lg:px-0 lg:ml-3`}
             >
+              <div className="flex items-center mr-1 sm:mr-3">
+                {!hideLanguageSwitcher && <LanguageSwitcher />}
+                <LevelSwitcher />
+              </div>
               <button
                 type="button"
+                aria-label={t('top-nav_search')}
                 className="inline-flex items-center px-2 py-1 border border-transparent rounded-md text-gray-500 hover:text-gray-700 dark:text-dark-high-emphasis focus:outline-none focus:ring-2 focus:ring-blue-500"
                 onClick={() => setIsSearchOpen(true)}
               >
@@ -291,16 +293,22 @@ export default function TopNavigationBar({
                   aria-hidden="true"
                 />
 
-                <span className="ml-2 font-medium">{t('top-nav_search')}</span>
+                <span className="hidden sm:inline lg:hidden xl:inline ml-2 font-medium">
+                  {t('top-nav_search')}
+                </span>
               </button>
               {/* one-click theme toggle; «Системна» stays in /settings */}
               <button
                 type="button"
                 aria-label={
-                  isDarkMode ? t('top-nav_theme-light') : t('top-nav_theme-dark')
+                  isDarkMode
+                    ? t('top-nav_theme-light')
+                    : t('top-nav_theme-dark')
                 }
                 title={
-                  isDarkMode ? t('top-nav_theme-light') : t('top-nav_theme-dark')
+                  isDarkMode
+                    ? t('top-nav_theme-light')
+                    : t('top-nav_theme-dark')
                 }
                 onClick={() => setTheme(isDarkMode ? 'light' : 'dark')}
                 className="ml-1 p-1.5 rounded-full text-gray-400 hover:text-gray-600 dark:text-gray-300 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
@@ -471,15 +479,7 @@ export default function TopNavigationBar({
             </div>
             <div className="py-5 px-4">
               <p className={mobileCaptionClasses}>{t('sections')}</p>
-              <div className="mt-3 group -m-3 p-3 flex items-center rounded-md">
-                <span className="text-base font-medium text-gray-700 dark:text-gray-300">
-                  Ниво:
-                </span>
-                <div className="ml-3">
-                  <LevelSwitcher />
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-y-4 gap-x-8">
+              <div className="mt-4 grid grid-cols-1 min-[410px]:grid-cols-2 gap-y-4 gap-x-4">
                 {visibleSections.map(section => (
                   <Link
                     key={section}

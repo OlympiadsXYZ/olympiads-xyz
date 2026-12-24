@@ -1,6 +1,10 @@
 import { Link } from 'gatsby';
 import * as React from 'react';
-import { SECTION_LABELS } from '../../../content/ordering';
+import {
+  SECTION_LABELS,
+  LEVEL_LABELS,
+  moduleLevel,
+} from '../../../content/ordering';
 import { useMarkdownLayout } from '../../context/MarkdownLayoutContext';
 import { SolutionInfo } from '../../models/solution';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +14,7 @@ const Breadcrumbs = () => {
   const moduleLayoutInfo = useMarkdownLayout();
   const module = moduleLayoutInfo.markdownLayoutInfo;
   if (module instanceof SolutionInfo) return null;
+  const grade = moduleLevel(module.id);
   return (
     <nav className="flex flex-wrap items-center text-sm leading-loose font-medium text-gray-500 dark:text-dark-med-emphasis">
       <Link
@@ -35,6 +40,7 @@ const Breadcrumbs = () => {
       >
         {SECTION_LABELS[module.section]}
       </Link>
+      {grade && <span className="ml-1">· {LEVEL_LABELS[grade]}</span>}
       <svg
         className="flex-shrink-0 mx-2 h-5 w-5 text-gray-400"
         viewBox="0 0 20 20"
@@ -46,7 +52,7 @@ const Breadcrumbs = () => {
           clipRule="evenodd"
         />
       </svg>
-      <span className="whitespace-nowrap">{module.title}</span>
+      <span className="break-words">{module.title}</span>
     </nav>
   );
 };

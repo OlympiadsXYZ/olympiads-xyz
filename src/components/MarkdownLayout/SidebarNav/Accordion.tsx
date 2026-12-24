@@ -19,7 +19,7 @@ const Container = styled.div<{ isActive: boolean }>`
   `}
 `;
 
-const Label = styled.div`
+const Label = styled.button`
   &:hover {
     //background-color: #f7faff
     ${tw`bg-blue-50`}
@@ -31,7 +31,7 @@ const Label = styled.div`
 
 export default function Accordion({ label, isActive, children }) {
   const [expanded, setExpanded] = useStickyState(
-    true,
+    Boolean(isActive),
     'guide:sidebarnav:isexpanded:' + label
   );
   useEffect(() => {
@@ -43,7 +43,9 @@ export default function Accordion({ label, isActive, children }) {
       isActive={isActive}
     >
       <Label
-        className="font-semibold cursor-pointer relative flex items-center px-4 py-3 text-sm leading-5 transition ease-in-out duration-150 "
+        type="button"
+        aria-expanded={expanded}
+        className="w-full text-left font-semibold cursor-pointer relative flex items-center px-4 py-3 text-sm leading-5 transition ease-in-out duration-150 "
         onClick={() => setExpanded(!expanded)}
       >
         <span className="flex-1 text-gray-800 dark:text-dark-high-emphasis">

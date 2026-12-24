@@ -2,8 +2,8 @@
 // (gatsby-node sourceNodes creates one SiteStats node from them; the UI reads
 // it through src/hooks/useSiteStats.ts). Counted from the files the build
 // publishes, never hard-coded:
-//   - problems: content/extraProblems.json, the generator's list of published
-//     olympiad problems (scripts/problems-to-site.mjs),
+//   - problems: content/problem-generated.json, the generator's list of published
+//     olympiad problems, plus manual entries in content/extraProblems.json,
 //   - official solutions and papers: the paper files in content/problems whose
 //     problems are published; a problem has an official solution when its
 //     solution has text or sections (what the problem page shows under
@@ -54,14 +54,21 @@ function readJson<T>(file: string): T | null {
 }
 
 function publishedProblemIds(repoRoot: string): Set<string> {
+  // A curated problem moves out of extraProblems into one or more module
+  // tables. The publication manifest still lists each canonical id once.
+  const manifest = path.join(repoRoot, 'content', 'problem-generated.json');
+  const ids = fs.existsSync(manifest)
+    ? readJson<{ problemIds?: string[] }>(manifest)?.problemIds
+    : [];
+  const published = new Set<string>(Array.isArray(ids) ? ids : []);
+  // Hand-entered entries can exist alongside generated ones.
   const file = path.join(repoRoot, 'content', 'extraProblems.json');
-  if (!fs.existsSync(file)) return new Set();
+  if (!fs.existsSync(file)) return published;
   const data = readJson<{ EXTRA_PROBLEMS?: { uniqueId?: string }[] }>(file);
-  return new Set(
-    (data?.EXTRA_PROBLEMS ?? [])
-      .map(p => p?.uniqueId)
-      .filter((id): id is string => !!id)
-  );
+  for (const problem of data?.EXTRA_PROBLEMS ?? []) {
+    if (problem.uniqueId) published.add(problem.uniqueId);
+  }
+  return published;
 }
 
 function paperFiles(repoRoot: string): string[] {
@@ -83,12 +90,17 @@ function paperFiles(repoRoot: string): string[] {
 
 export const hasOfficialSolution = (
   solution:
-    | { statement?: string | null; sections?: unknown[] | null; attribution?: 'official' | 'archive' }
+    | {
+        statement?: string | null;
+        sections?: unknown[] | null;
+        attribution?: 'official' | 'archive';
+      }
     | null
     | undefined
 ): boolean =>
   !!(
-    solution && solution.attribution !== 'archive' &&
+    solution &&
+    solution.attribution !== 'archive' &&
     ((typeof solution.statement === 'string' && solution.statement.trim()) ||
       (Array.isArray(solution.sections) && solution.sections.length > 0))
   );
