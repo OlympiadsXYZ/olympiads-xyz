@@ -112,9 +112,24 @@ test('Раздели lists only sections with a published module', () => {
         chaptersForLevel(section, level).some(
           c => c.levels?.includes(level) && c.items.length > 0
         )
-      ).toBe(true);
+      ).toBe(section !== 'modern-physics' || level !== '7-8');
     }
   }
+});
+
+test('grade 7–8 shows circuits, light and sound and omits modern physics', () => {
+  window.localStorage.setItem('olympiads:level', '7-8');
+  render(
+    <LevelProvider>
+      <SectionsDropdown />
+    </LevelProvider>
+  );
+  fireEvent.click(screen.getByRole('button', { name: /Раздели/ }));
+  const items = screen.getAllByRole('menuitem').map(x => x.textContent);
+  expect(items).toContain('Електрически вериги');
+  expect(items).toContain('Светлина и звук');
+  expect(items).not.toContain('Модерна физика');
+  expect(items.join(' ')).not.toMatch(/магнетизъм/i);
 });
 
 test('top bar: logo goes home, no language switcher, theme toggle, grouped phone menu', () => {

@@ -6,7 +6,7 @@ import {
   Level,
   LEVELS,
   LEVEL_LABELS,
-  SECTION_LABELS,
+  sectionLabel,
   SECTION_SEO_DESCRIPTION,
   SECTION_SEO_TITLES,
   SectionID,
@@ -151,25 +151,12 @@ export default function Template(props) {
       chapter => chapter.levels?.includes(option) && chapter.items.length > 0
     )
   );
-  // Never show an empty section: if the global level has no modules here,
-  // display the first level that does (global level stays unchanged). A level
-  // picked on this page is shown as picked, modules or not, until the global
-  // level changes elsewhere. With no modules at any level there is nothing to
-  // fall back to: the global level stays (it used to claim "показваме 7–8
-  // клас" for a level that had no modules either).
-  const [pickedLevel, setPickedLevel] = React.useState<Level | null>(null);
-  const displayLevel =
-    pickedLevel !== null && pickedLevel === level
-      ? level
-      : taggedLevels.length === 0 ||
-        levelsWithModules.length === 0 ||
-        levelsWithModules.includes(level)
-      ? level
-      : levelsWithModules[0];
-  const pickLevel = (option: Level) => {
-    setPickedLevel(option);
-    setLevel(option);
-  };
+  const displayLevel = levelReady ? level : undefined;
+  const unavailable =
+    levelReady &&
+    levelsWithModules.length > 0 &&
+    !levelsWithModules.includes(level);
+  const pickLevel = setLevel;
   // a chapter without `levels` is visible everywhere; before hydration
   // show everything (SSR stability). A section without modules shows its
   // whole plan, each chapter labelled with its levels.
@@ -177,7 +164,7 @@ export default function Template(props) {
     !sectionHasModules ||
     !levelReady ||
     !chapter.levels ||
-    chapter.levels.includes(displayLevel);
+    chapter.levels.includes(level);
   const subject = SECTION_SUBJECT[division as SectionID];
   const subjectProblemCount = subject
     ? problemCountBySubject[subject.id] ?? 0
@@ -235,14 +222,30 @@ export default function Template(props) {
           <div className={`${HeroBGColor[division]} py-12 sm:py-16`}>
             <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
               <h1 className="mb-6 px-4 text-3xl sm:text-5xl tracking-tight leading-10 font-black text-white sm:leading-none md:text-6xl text-center break-words">
-                {SECTION_LABELS[division]}
+                {sectionLabel(division, displayLevel)}
               </h1>
               <p className={`${HeroTextColor[division]} text-center mb-6 px-4`}>
-                {SECTION_DESCRIPTION[division]}
+                {displayLevel === '7-8'
+                  ? (
+                      {
+                        thermodynamics:
+                          'Температура, топлообмен и фазови преходи.',
+                        electromagnetism:
+                          'Ток, напрежение, съпротивление, мощност и измервания.',
+                        optics: 'Звук, сенки, огледала, пречупване и лещи.',
+                        mechanics:
+                          'Движение, сили, прости механизми, работа и налягане.',
+                        astronomy:
+                          'Небесна сфера, фази на Луната, планети и наблюдения.',
+                      } as Partial<Record<SectionID, string>>
+                    )[division as SectionID] ?? SECTION_DESCRIPTION[division]
+                  : displayLevel === '9-10' && division === 'modern-physics'
+                  ? 'Електрони, йони, фотони и топлинно излъчване.'
+                  : SECTION_DESCRIPTION[division]}
               </p>
               {levelsWithModules.length > 0 && (
                 <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-12 px-4">
-                  {taggedLevels.map(option => (
+                  {levelsWithModules.map(option => (
                     <button
                       key={option}
                       aria-pressed={levelReady && option === displayLevel}
@@ -258,16 +261,18 @@ export default function Template(props) {
                   ))}
                 </div>
               )}
-              {levelReady &&
-                levelsWithModules.length > 0 &&
-                displayLevel !== level && (
-                  <p
-                    className={`${HeroTextColor[division]} text-center text-sm -mt-4 sm:-mt-8 mb-8 px-4`}
-                  >
-                    За {LEVEL_LABELS[level]} в този раздел още няма модули —
-                    показваме {LEVEL_LABELS[displayLevel]}.
-                  </p>
-                )}
+              {unavailable && (
+                <p
+                  className={`${HeroTextColor[division]} text-center text-sm -mt-4 sm:-mt-8 mb-8 px-4`}
+                >
+                  Този раздел се изучава от {LEVEL_LABELS[levelsWithModules[0]]}
+                  . За {LEVEL_LABELS[level]} можеш да продължиш със{' '}
+                  <Link className="underline" to="/optics/">
+                    светлина и звук
+                  </Link>
+                  .
+                </p>
+              )}
               {!sectionHasModules ? (
                 <div className="max-w-2xl mx-4 sm:mx-auto bg-white dark:bg-gray-900 shadow rounded-lg">
                   <div className="px-4 py-5 sm:p-6">
@@ -348,7 +353,7 @@ export default function Template(props) {
               </React.Fragment>
             ))}
           </DottedLineContainer>
-          {sectionHasModules && division !== 'general' && (
+          {sectionHasModules && !unavailable && division !== 'general' && (
             <p className="max-w-2xl mx-auto px-4 pb-12 text-center text-xs text-gray-500 dark:text-gray-400">
               {topicsWarning}
             </p>

@@ -3,7 +3,8 @@ import { graphql, useStaticQuery } from 'gatsby';
 import React, { Fragment, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import MODULE_ORDERING, {
-  SECTION_LABELS,
+  sectionLabel,
+  moduleLevel,
   LEVEL_LABELS,
   SectionID,
 } from '../../../content/ordering';
@@ -63,13 +64,15 @@ function useSearchModules(): SearchModule[] {
     return (data?.allXdm?.nodes ?? []).flatMap(({ frontmatter, fields }) => {
       const division = fields?.division as SectionID | null | undefined;
       if (!frontmatter?.id || !frontmatter.title || !division) return [];
+      const level = moduleLevel(frontmatter.id);
+      const area = sectionLabel(division, level) ?? division;
       return [
         {
           id: frontmatter.id,
           title: frontmatter.title,
           description: frontmatter.description ?? '',
           url: `/${division}/${frontmatter.id}`,
-          section: SECTION_LABELS[division] ?? division,
+          section: level ? area + ' · ' + LEVEL_LABELS[level] : area,
           chapters: chapters[frontmatter.id] ?? [],
         },
       ];

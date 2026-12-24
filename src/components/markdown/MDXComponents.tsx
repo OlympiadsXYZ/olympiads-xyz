@@ -1,6 +1,8 @@
+import CourseFigure from './CourseFigure';
 import * as React from 'react';
 import Asterisk from '../Tooltip/Asterisk';
 import TextTooltip from '../Tooltip/TextTooltip';
+import { Example, Idea } from './Example';
 import FocusProblem from './FocusProblem';
 import HandoutLab from './HandoutLab';
 import HTMLComponents from './HTMLComponents';
@@ -48,7 +50,10 @@ const MATHSPAN = props => {
 };
 
 export const components = {
+  CourseFigure,
   HandoutLab,
+  Example,
+  Idea,
   Spoiler,
   ProblemSection,
   ProblemVideo,

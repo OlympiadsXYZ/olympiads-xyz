@@ -1,7 +1,7 @@
 import { Link } from 'gatsby';
 import * as React from 'react';
 import {
-  SECTION_LABELS,
+  sectionLabel,
   LEVEL_LABELS,
   moduleLevel,
 } from '../../../content/ordering';
@@ -38,7 +38,7 @@ const Breadcrumbs = () => {
         to={`/${module.section}/`}
         className="hover:text-gray-700 dark:hover:text-dark-high-emphasis transition"
       >
-        {SECTION_LABELS[module.section]}
+        {sectionLabel(module.section, grade)}
       </Link>
       {grade && <span className="ml-1">· {LEVEL_LABELS[grade]}</span>}
       <svg

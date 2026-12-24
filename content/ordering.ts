@@ -185,6 +185,11 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       items: ['mech-78-energy', 'mech-78-power'],
     },
     {
+      name: 'Плътност и състав',
+      items: ['modern-78-layers', 'modern-78-counting'],
+      levels: ['7-8'],
+    },
+    {
       name: 'Течности и налягане',
       levels: ['7-8'],
       items: ['mech-78-pressure', 'mech-78-float'],
@@ -455,6 +460,11 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
       items: ['em-78-power', 'em-78-energy', 'em-78-blackbox'],
     },
     {
+      name: 'Заряд и потребители',
+      items: ['modern-78-charge', 'modern-78-led'],
+      levels: ['7-8'],
+    },
+    {
       name: 'Електрични заряди и поле',
       levels: ['9-10'],
       items: ['em-910-force', 'em-910-work'],
@@ -600,16 +610,21 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
     },
   ],
   optics: [
-    { name: 'Звук и светлина', levels: ['7-8'], items: ['optics-78-signals'] },
+    { name: 'Вълни и сенки', levels: ['7-8'], items: ['optics-78-signals'] },
     {
-      name: 'Светлина',
+      name: 'Отражение и пречупване',
       levels: ['7-8'],
       items: ['optics-78-edges', 'optics-78-mirrors', 'optics-78-water'],
     },
     {
-      name: 'Оптични системи',
+      name: 'Лещи и образи',
       levels: ['7-8'],
       items: ['optics-78-construction', 'optics-78-scale', 'optics-78-chain'],
+    },
+    {
+      name: 'Разпространение на сигнали',
+      items: ['modern-78-echo', 'modern-78-clock'],
+      levels: ['7-8'],
     },
     {
       name: 'Механични вълни',
@@ -686,22 +701,12 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
   ],
   'modern-physics': [
     {
-      name: 'От лист хартия до отделен атом',
-      levels: ['7-8'],
-      items: ['modern-78-layers', 'modern-78-counting', 'modern-78-charge'],
-    },
-    {
-      name: 'Светлината носи енергия и информация',
-      levels: ['7-8'],
-      items: ['modern-78-led', 'modern-78-echo', 'modern-78-clock'],
-    },
-    {
-      name: 'Как измерваме свойствата на частиците',
+      name: 'Заредени частици',
       levels: ['9-10'],
       items: ['modern-910-drop', 'modern-910-ionization', 'modern-910-mass'],
     },
     {
-      name: 'Светлина, електрони и температура',
+      name: 'Фотони и топлинно излъчване',
       levels: ['9-10'],
       items: [
         'modern-910-photons',
@@ -813,62 +818,48 @@ const MODULE_ORDERING: { [key in SectionID]: Chapter[] } = {
   ],
   astronomy: [
     {
-      name: 'Координатни системи и време',
+      name: 'Небе и време',
       levels: ['7-8'],
       items: ['astro-78-sky', 'astro-78-clocks'],
     },
     {
-      name: 'Небесна механика',
+      name: 'Луната и планетите',
       levels: ['7-8'],
       items: ['astro-78-phases', 'astro-78-orbits'],
     },
-    { name: 'Телескопи', levels: ['7-8'], items: ['astro-78-images'] },
     {
-      name: 'Физика на планети и звезди',
+      name: 'Телескопи и звездна светлина',
       levels: ['7-8'],
-      items: ['astro-78-stars'],
+      items: ['astro-78-images', 'astro-78-stars', 'astro-78-light'],
     },
-    { name: 'Звездни наблюдения', levels: ['7-8'], items: ['astro-78-light'] },
     {
-      name: 'Галактическа астрономия',
+      name: 'Млечният път и други галактики',
       levels: ['7-8'],
-      items: ['astro-78-milky-way'],
+      items: ['astro-78-milky-way', 'astro-78-galaxies'],
     },
     {
-      name: 'Извънгалактическа астрономия',
-      levels: ['7-8'],
-      items: ['astro-78-galaxies'],
-    },
-    {
-      name: 'Координатни системи и време',
+      name: 'Небесна сфера и орбити',
       levels: ['9-10'],
-      items: ['astro-910-meridian'],
+      items: [
+        'astro-910-meridian',
+        'astro-910-gravity',
+        'astro-910-elongation',
+      ],
     },
     {
-      name: 'Небесна механика',
+      name: 'Наблюдения на планети и звезди',
       levels: ['9-10'],
-      items: ['astro-910-gravity', 'astro-910-elongation'],
-    },
-    { name: 'Телескопи', levels: ['9-10'], items: ['astro-910-telescope'] },
-    {
-      name: 'Физика на планети и звезди',
-      levels: ['9-10'],
-      items: ['astro-910-climate', 'astro-910-transit'],
-    },
-    {
-      name: 'Звездни наблюдения',
-      levels: ['9-10'],
-      items: ['astro-910-magnitudes'],
+      items: [
+        'astro-910-telescope',
+        'astro-910-climate',
+        'astro-910-transit',
+        'astro-910-magnitudes',
+      ],
     },
     {
-      name: 'Галактическа астрономия',
+      name: 'Звездни движения и разстояния',
       levels: ['9-10'],
-      items: ['astro-910-motion'],
-    },
-    {
-      name: 'Извънгалактическа астрономия',
-      levels: ['9-10'],
-      items: ['astro-910-distance'],
+      items: ['astro-910-motion', 'astro-910-distance'],
     },
     {
       name: 'Координатни системи и време',
@@ -948,6 +939,24 @@ export const SECTION_LABELS: { [key in SectionID]: string } = {
   'modern-physics': 'Модерна физика',
   astronomy: 'Астрономия',
 } as const;
+
+// One stable section URL can have a more specific name in the introductory curriculum.
+const gradeNames: Partial<Record<Level, Partial<Record<SectionID, string>>>> = {
+  '7-8': {
+    thermodynamics: 'Топлинни явления',
+    electromagnetism: 'Електрически вериги',
+    optics: 'Светлина и звук',
+  },
+  '9-10': {
+    optics: 'Вълни и оптика',
+    'modern-physics': 'Атомна физика и излъчване',
+  },
+};
+
+export function sectionLabel(section: SectionID, level?: Level): string {
+  return (level && gradeNames[level]?.[section]) || SECTION_LABELS[section];
+}
+
 export const SECTION_SEO_DESCRIPTION: { [key in SectionID]: string } = {
   general:
     'Обща информация за какво представлява този сайт, как да го ползвате и какво са олимпиадите и състезанията по природни науки.',
@@ -982,7 +991,9 @@ export const chaptersForLevel = (section: SectionID, level: Level): Chapter[] =>
 
 // Sections that have any content at a given level (drives nav visibility)
 export const sectionsForLevel = (level: Level): SectionID[] =>
-  SECTIONS.filter(section => chaptersForLevel(section, level).length > 0);
+  SECTIONS.filter(section =>
+    chaptersForLevel(section, level).some(ch => ch.items.length > 0)
+  );
 
 const moduleIDToSectionMap: { [key: string]: SectionID } = {};
 

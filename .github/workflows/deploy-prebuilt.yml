@@ -66,7 +66,7 @@ jobs:
           df -h /mnt && sudo fallocate -l 32G /mnt/extra.swap && sudo chmod 600 /mnt/extra.swap
           sudo mkswap /mnt/extra.swap && sudo swapon /mnt/extra.swap && free -m
       - name: Build (archive on)
-        timeout-minutes: 40
+        timeout-minutes: 65
         env:
           GATSBY_ARCHIVE_ENABLED: 'true'
           GATSBY_ARCHIVE_BASE_URL: https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev

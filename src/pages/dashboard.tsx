@@ -4,7 +4,8 @@ import {
   chaptersForLevel,
   moduleIDToSectionMap,
   moduleIDToURLMap,
-  SECTION_LABELS,
+  sectionLabel,
+  moduleLevel,
 } from '../../content/ordering';
 import ActiveItems, { ActiveItem } from '../components/Dashboard/ActiveItems';
 import Activity from '../components/Dashboard/Activity';
@@ -113,7 +114,7 @@ export default function DashboardPage(props: PageProps) {
           moduleIDToSectionMap.hasOwnProperty(x)
       )
       .map(x => ({
-        label: `${SECTION_LABELS[moduleIDToSectionMap[x]]}: ${
+        label: `${sectionLabel(moduleIDToSectionMap[x], moduleLevel(x))}: ${
           moduleIDToName[x]
         }`,
         url: moduleIDToURLMap[x],
@@ -145,9 +146,12 @@ export default function DashboardPage(props: PageProps) {
       }));
   }, [userProgressOnProblems, showIgnored]);
 
-  const lastViewedSection =
-    moduleIDToSectionMap[lastViewedModuleID] || 'general';
   const { level } = useLevel();
+  const previousSection = moduleIDToSectionMap[lastViewedModuleID];
+  const lastViewedSection =
+    previousSection && chaptersForLevel(previousSection, level).length
+      ? previousSection
+      : 'general';
   const moduleProgressIDs = React.useMemo(
     () => chaptersForLevel(lastViewedSection, level).flatMap(ch => ch.items),
     [lastViewedSection, level]
@@ -267,7 +271,8 @@ export default function DashboardPage(props: PageProps) {
                 <Card>
                   <div className="px-4 py-5 sm:p-6">
                     <h2 className="text-lg leading-6 font-medium text-gray-900 dark:text-dark-high-emphasis">
-                      {t('dashboard_module-progress')} - {SECTION_LABELS[lastViewedSection]}
+                      {t('dashboard_module-progress')} -{' '}
+                      {sectionLabel(lastViewedSection, level)}
                     </h2>
                     <div className="mt-6">
                       <DashboardProgress
@@ -282,7 +287,8 @@ export default function DashboardPage(props: PageProps) {
                 <Card>
                   <div className="px-4 py-5 sm:p-6">
                     <h2 className="text-lg leading-6 font-medium text-gray-900 dark:text-dark-high-emphasis">
-                      {t('dashboard_problems-progress')} - {SECTION_LABELS[lastViewedSection]}
+                      {t('dashboard_problems-progress')} -{' '}
+                      {sectionLabel(lastViewedSection, level)}
                     </h2>
                     <div className="mt-6">
                       <DashboardProgress

@@ -13,6 +13,7 @@ import customRehypeKatex from '../mdx-plugins/rehype-math';
 import rehypeSnippets from '../mdx-plugins/rehype-snippets';
 import remarkToC from '../mdx-plugins/remark-toc';
 import getGatsbyImage from './wrapped-gatsby-img-plugin';
+import { expandContestExamples } from './contest-example';
 import { xdm } from './xdm';
 import { mdxComments } from '../mdx-plugins/fenced-code';
 
@@ -39,50 +40,53 @@ export async function createXdmNode({ id, node, content }, api) {
   });
 
   try {
-    compiledResult = await xdm.compile(mdxComments(content), {
-      remarkPlugins: [
-        gfm,
-        remarkMath,
-        remarkFrontmatter,
-        remarkMdxFrontmatter,
-        [remarkExtractAST, { mdast }],
-        remarkExternalLinks,
-        [remarkToC, { tableOfContents }],
-        remarkSlug,
-        [
-          remarkAutolinkHeadings,
-          {
-            linkProperties: {
-              ariaHidden: 'true',
-              tabIndex: -1,
-              className: 'anchor before',
+    compiledResult = await xdm.compile(
+      mdxComments(expandContestExamples(content)),
+      {
+        remarkPlugins: [
+          gfm,
+          remarkMath,
+          remarkFrontmatter,
+          remarkMdxFrontmatter,
+          [remarkExtractAST, { mdast }],
+          remarkExternalLinks,
+          [remarkToC, { tableOfContents }],
+          remarkSlug,
+          [
+            remarkAutolinkHeadings,
+            {
+              linkProperties: {
+                ariaHidden: 'true',
+                tabIndex: -1,
+                className: 'anchor before',
+              },
+              content: {
+                type: 'mdxJsxFlowElement',
+                name: 'HeaderLink',
+              },
             },
-            content: {
-              type: 'mdxJsxFlowElement',
-              name: 'HeaderLink',
+          ],
+          gatsbyImage,
+        ],
+        rehypePlugins: [
+          [
+            rehypeRaw,
+            {
+              passThrough: [
+                'mdxjsEsm',
+                'mdxFlowExpression',
+                'mdxTextExpression',
+                'mdxJsxFlowElement',
+                'mdxJsxTextElement',
+              ],
             },
-          },
+          ],
+          customRehypeKatex,
+          rehypeSnippets,
         ],
-        gatsbyImage,
-      ],
-      rehypePlugins: [
-        [
-          rehypeRaw,
-          {
-            passThrough: [
-              'mdxjsEsm',
-              'mdxFlowExpression',
-              'mdxTextExpression',
-              'mdxJsxFlowElement',
-              'mdxJsxTextElement',
-            ],
-          },
-        ],
-        customRehypeKatex,
-        rehypeSnippets,
-      ],
-      outputFormat: 'function-body',
-    });
+        outputFormat: 'function-body',
+      }
+    );
     compiledResult = String(compiledResult);
   } catch (e) {
     // add the path of the file to simplify debugging error messages

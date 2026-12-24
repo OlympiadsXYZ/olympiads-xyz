@@ -47,7 +47,8 @@ import LanguageSwitcher, {
   LANGUAGE_SWITCHER_ENABLED,
 } from '../../components/LanguageSwitcher';
 import LevelSwitcher from '../../components/LevelSwitcher';
-import { SECTION_LABELS } from '../../../content/ordering';
+import { sectionLabel } from '../../../content/ordering';
+import { useLevel } from '../../context/LevelContext';
 import { useDarkMode } from '../../context/DarkModeContext';
 import { useSetThemeSetting } from '../../context/UserDataContext/properties/simpleProperties';
 import { MdLanguage } from 'react-icons/md';
@@ -76,6 +77,7 @@ export default function TopNavigationBar({
 
   const { t } = useTranslation();
   const visibleSections = useNavSections();
+  const { level, levelReady } = useLevel();
   const isDarkMode = useDarkMode();
   const setTheme = useSetThemeSetting();
 
@@ -487,7 +489,7 @@ export default function TopNavigationBar({
                     className="group -m-3 p-3 flex items-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     <span className="text-base font-medium text-gray-700 dark:text-gray-300">
-                      {SECTION_LABELS[section]}
+                      {sectionLabel(section, levelReady ? level : undefined)}
                     </span>
                   </Link>
                 ))}

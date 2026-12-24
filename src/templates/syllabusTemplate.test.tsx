@@ -85,8 +85,22 @@ function renderSection(division: SectionID, level: Level = '9-10') {
   );
 }
 
+test('direct link to an unavailable section leaves the grade unchanged', () => {
+  renderSection('modern-physics', '7-8');
+  expect(screen.queryAllByTestId('module-link')).toHaveLength(0);
+  expect(
+    screen.queryByRole('button', { name: LEVEL_LABELS['7-8'] })
+  ).toBeNull();
+  expect(screen.getByRole('link', { name: 'светлина и звук' })).toHaveAttribute(
+    'href',
+    '/optics/'
+  );
+});
+
 describe.each(SECTIONS)('%s', division => {
-  test.each(LEVELS)(
+  test.each(
+    LEVELS.filter(level => division !== 'modern-physics' || level !== '7-8')
+  )(
     'has a complete syllabus for %s and counts only visible problems',
     level => {
       const { container } = renderSection(division, level);

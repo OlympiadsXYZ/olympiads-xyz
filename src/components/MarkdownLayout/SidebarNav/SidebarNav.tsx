@@ -64,6 +64,7 @@ export const SidebarNav = () => {
         <div className="flex justify-center mt-4 mb-1">
           <SectionsDropdown
             currentSection={activeSection}
+            readingLevel={readingLevel}
             sidebarNav={true}
             onSelect={s => setActiveSection(s as any)}
           />

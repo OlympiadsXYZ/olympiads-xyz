@@ -693,9 +693,18 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       },
     });
 
-    // const freshOrdering = importFresh<any>(
-    //   path.join(__dirname, './content/ordering.ts')
-    // );
+    // Keep earlier shared links to the six introductory units after the
+    // move into mechanics, circuits and optics. Both paths share progress.
+    if (
+      node.frontmatter.id.startsWith('modern-78-') &&
+      node.fields.division !== 'modern-physics'
+    ) {
+      createPage({
+        path: '/modern-physics/' + node.frontmatter.id,
+        component: moduleTemplate,
+        context: { id: node.frontmatter.id },
+      });
+    }
     if (node.frontmatter.prerequisites)
       for (const prereq of node.frontmatter.prerequisites) {
         if (!(prereq in freshOrdering.moduleIDToSectionMap)) {

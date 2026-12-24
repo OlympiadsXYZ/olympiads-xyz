@@ -12,36 +12,43 @@ import { Link } from 'gatsby';
 import * as React from 'react';
 import MODULE_ORDERING, {
   SECTIONS,
-  SECTION_LABELS,
+  sectionLabel,
+  Level,
   SectionID,
   chaptersForLevel,
 } from '../../content/ordering';
 import { useLevel } from '../context/LevelContext';
 import { useTranslation } from 'react-i18next';
 
-// Sections with at least one module in some chapter, whatever its level: the
-// section page falls back to a level that has modules (syllabusTemplate).
+// Before hydration the persisted grade is unknown.
 export const SECTIONS_WITH_MODULES: SectionID[] = SECTIONS.filter(section =>
   MODULE_ORDERING[section].some(chapter => chapter.items.length > 0)
 );
 
 /** The sections the menus list (Раздели dropdown, phone menu). */
-export function useNavSections(): SectionID[] {
+export function useNavSections(readingLevel?: Level): SectionID[] {
   const { level, levelReady } = useLevel();
   return SECTIONS_WITH_MODULES.filter(
     // before hydration show every section with modules to keep SSR markup stable
-    section => !levelReady || chaptersForLevel(section, level).length > 0
+    section =>
+      (!levelReady && !readingLevel) ||
+      chaptersForLevel(section, readingLevel ?? level).some(
+        ch => ch.items.length > 0
+      )
   );
 }
 
 export default function SectionsDropdown({
   currentSection = null as string | null,
   sidebarNav = false,
+  readingLevel = undefined as Level | undefined,
   onSelect = null as ((section: string) => void) | null,
   noDarkMode = false,
 }): JSX.Element {
   const { t } = useTranslation();
-  const visibleSections = useNavSections();
+  const visibleSections = useNavSections(readingLevel);
+  const { level, levelReady } = useLevel();
+  const activeLevel = readingLevel ?? (levelReady ? level : undefined);
   return (
     <Menu as="div">
       {({ open }) => (
@@ -55,7 +62,9 @@ export default function SectionsDropdown({
               }`}
             >
               <span>
-                {currentSection ? SECTION_LABELS[currentSection] : t('sections')}
+                {currentSection
+                  ? sectionLabel(currentSection as SectionID, activeLevel)
+                  : t('sections')}
               </span>
               <ChevronDownIcon
                 className={`${
@@ -77,7 +86,9 @@ export default function SectionsDropdown({
               }`}
             >
               <span className="mt-0.5">
-                {currentSection ? SECTION_LABELS[currentSection] : t('sections')}
+                {currentSection
+                  ? sectionLabel(currentSection as SectionID, activeLevel)
+                  : t('sections')}
               </span>
               <ChevronDownIcon
                 className={`${
@@ -120,60 +131,60 @@ export default function SectionsDropdown({
                       </div>
                     )}
                     {section === currentSection ? (
-                    <Menu.Item disabled>
-                      <span className="block px-4 py-2 text-base font-medium leading-6 text-gray-400 dark:text-dark-med-emphasis relative">
-                        {SECTION_LABELS[section]}
+                      <Menu.Item disabled>
+                        <span className="block px-4 py-2 text-base font-medium leading-6 text-gray-400 dark:text-dark-med-emphasis relative">
+                          {sectionLabel(section, activeLevel)}
 
-                        <span className="text-gray-300 dark:text-dark-med-emphasis absolute inset-y-0 right-0 flex items-center pr-4">
-                          <svg
-                            className="h-5 w-5"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
+                          <span className="text-gray-300 dark:text-dark-med-emphasis absolute inset-y-0 right-0 flex items-center pr-4">
+                            <svg
+                              className="h-5 w-5"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                          </span>
                         </span>
-                      </span>
-                    </Menu.Item>
-                  ) : sidebarNav ? (
-                    <Menu.Item>
-                      {({ active }) => (
-                        <button
-                          onClick={() => {
-                            if (onSelect) onSelect(section);
-                          }}
-                          className={classNames(
-                            'w-full text-left block px-4 py-2 text-base font-medium leading-6 focus:outline-none',
-                            active
-                              ? 'bg-gray-100 text-gray-900 dark:text-gray-100 dark:bg-gray-700'
-                              : 'text-gray-700 dark:text-gray-100'
-                          )}
-                        >
-                          {SECTION_LABELS[section]}
-                        </button>
-                      )}
-                    </Menu.Item>
-                  ) : (
-                    <Menu.Item>
-                      {({ active }) => (
-                        <Link
-                          to={`/${section}/`}
-                          className={classNames(
-                            'block px-4 py-2 text-base font-medium leading-6 focus:outline-none',
-                            active
-                              ? 'bg-gray-100 text-gray-900 dark:text-gray-100 dark:bg-gray-700'
-                              : 'text-gray-700 dark:text-gray-100'
-                          )}
-                        >
-                          {SECTION_LABELS[section]}
-                        </Link>
-                      )}
-                    </Menu.Item>
-                  )}
+                      </Menu.Item>
+                    ) : sidebarNav ? (
+                      <Menu.Item>
+                        {({ active }) => (
+                          <button
+                            onClick={() => {
+                              if (onSelect) onSelect(section);
+                            }}
+                            className={classNames(
+                              'w-full text-left block px-4 py-2 text-base font-medium leading-6 focus:outline-none',
+                              active
+                                ? 'bg-gray-100 text-gray-900 dark:text-gray-100 dark:bg-gray-700'
+                                : 'text-gray-700 dark:text-gray-100'
+                            )}
+                          >
+                            {sectionLabel(section, activeLevel)}
+                          </button>
+                        )}
+                      </Menu.Item>
+                    ) : (
+                      <Menu.Item>
+                        {({ active }) => (
+                          <Link
+                            to={`/${section}/`}
+                            className={classNames(
+                              'block px-4 py-2 text-base font-medium leading-6 focus:outline-none',
+                              active
+                                ? 'bg-gray-100 text-gray-900 dark:text-gray-100 dark:bg-gray-700'
+                                : 'text-gray-700 dark:text-gray-100'
+                            )}
+                          >
+                            {sectionLabel(section, activeLevel)}
+                          </Link>
+                        )}
+                      </Menu.Item>
+                    )}
                   </React.Fragment>
                 ))}
               </div>

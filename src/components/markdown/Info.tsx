@@ -27,7 +27,7 @@ const Info: React.FC<InfoProps> = ({ children, title }) => (
           />
         </svg>
       </div>
-      <div className="ml-3 flex-1">
+      <div className="min-w-0 ml-3 flex-1">
         <h3 className="text-sm leading-5 font-medium text-blue-800 my-0 dark:text-blue-100">
           {title}
         </h3>
