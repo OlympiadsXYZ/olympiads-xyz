@@ -27,8 +27,8 @@ export default function Template(props): JSX.Element {
       try {
         const anchor = document.getElementById(hash.substring(1));
         if (!anchor) throw new Error(`The anchor "${hash}" doesn't exist`);
-        const offset = anchor.getBoundingClientRect().top + window.scrollY;
-        window.scroll({ top: offset, left: 0 });
+        // Respect scroll-margin-top so the mobile toolbar stays above the target.
+        anchor.scrollIntoView({ block: 'start', inline: 'nearest' });
       } catch (e) {
         console.error(e);
       }
