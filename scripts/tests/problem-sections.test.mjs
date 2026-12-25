@@ -148,6 +148,107 @@ test('native section bracket placeholders render each figure once at its printed
   }
   await compile(mdx, { remarkPlugins: [gfm, math] });
 });
+
+test('legacy astronomy markers place each current crop once at its own position', async () => {
+  for (const [id, markers, crops] of [
+    ['iao-2003-practical-7-bg-p7', ['p7-time-difference'], ['p7-fig1']],
+    ['iao-2003-practical-7-ru-p7', ['p7-time-difference'], ['p7-fig1']],
+    [
+      'iao-2003-practical-8-bg-p8',
+      ['p8-slit', 'p8-spectrum'],
+      ['p8-fig1', 'p8-fig2'],
+    ],
+    [
+      'iao-2003-practical-8-ru-p8',
+      ['p8-slit', 'p8-spectrum'],
+      ['p8-fig1', 'p8-fig2'],
+    ],
+    ['nao-2019-iv-theory-st-p1', ['p2-meteor'], ['p1-fig1']],
+    [
+      'nao-2019-iv-practical-st-p2',
+      ['p2-sky1', 'p2-sky2'],
+      ['p2-fig1', 'p2-fig2'],
+    ],
+  ]) {
+    const statement = [
+      'Before.',
+      ...markers.map(m => `[[figure:${m}]]`),
+      'After.',
+    ].join('\n\n');
+    const p = {
+      id,
+      number: Number(id.split('-p').at(-1)),
+      figures: crops.map(fig).reverse(),
+      statement,
+    };
+    if (id.endsWith('-p8')) {
+      p.statement = 'Introduction.';
+      p.sections = [{ id: 'obs', title: 'Observations', statement }];
+    }
+    const mdx = problemMdx(paper, p, { quality: 'legacy' }, 'test.json');
+    assert.doesNotMatch(mdx, /\[\[figure/);
+    let at = mdx.indexOf('Before.');
+    assert.ok(at >= 0);
+    for (const crop of crops) {
+      const src = `src="https://example.org/${crop}.png"`;
+      assert.equal(mdx.split(src).length - 1, 1, id);
+      assert.ok(mdx.indexOf(src) > at, id);
+      at = mdx.indexOf(src);
+    }
+    assert.ok(at < mdx.indexOf('After.'), id);
+    await compile(mdx, { remarkPlugins: [gfm, math] });
+  }
+});
+
+test('legacy names never guess another crop or displace an exact match', async () => {
+  const { resolveFigurePlaceholders: show } = await import(
+    '../problems-to-site.mjs'
+  );
+  const id = 'nao-2019-iv-practical-st-p2';
+  const marker = '[[figure:p2-sky1]]';
+  const real = fig('p2-fig1');
+  const current = fig('p2-sky1');
+  const p = { id, figures: [real] };
+  assert.equal(show(marker, { ...p, id: 'other-p2' }), marker);
+  assert.equal(
+    show(marker, p, () => null),
+    marker
+  );
+  assert.equal(show('[Figure: p2-sky1]', p), '[Figure: p2-sky1]');
+  assert.equal(show('[[figure:unknown]]', p), '[[figure:unknown]]');
+  assert.equal(
+    show(marker, { id, figures: [real, current] }),
+    `![${current.alt}](${current.url})`
+  );
+});
+
+test('Bulgarian double brackets resolve inside the solution spoiler only', async () => {
+  const p = {
+    id: 'test-2026-p1',
+    number: 1,
+    statement: 'Question.',
+    solution: {
+      statement:
+        'Before.\n\n[[фигура p1-sol-fig2]]\n\n[[фигура: p1-sol-fig1]]\n\nAfter.',
+      figures: [fig('p1-sol-fig1'), fig('p1-sol-fig2')],
+    },
+  };
+  const mdx = problemMdx(paper, p, { quality: 'legacy' }, 'test.json');
+  assert.doesNotMatch(mdx, /\[\[фигура/);
+  const spoiler = mdx.indexOf('<Spoiler');
+  assert.ok(spoiler >= 0);
+  let at = mdx.indexOf('Before.');
+  assert.ok(at > spoiler);
+  for (const n of [2, 1]) {
+    const src = `src="https://example.org/p1-sol-fig${n}.png"`;
+    assert.equal(mdx.split(src).length - 1, 1);
+    assert.ok(mdx.indexOf(src) > at);
+    at = mdx.indexOf(src);
+  }
+  assert.ok(at < mdx.indexOf('After.'));
+  await compile(mdx, { remarkPlugins: [gfm, math] });
+});
+
 test('old frozen and id-based URLs both reach the canonical solution section', () => {
   const aliases = problemAliases(problem, {
     'test-2026-p1': '/problems/acoustic-levitation',

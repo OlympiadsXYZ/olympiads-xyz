@@ -48,6 +48,7 @@ import { readProblemMedia, problemMediaLines } from './lib/problem-media.mjs';
 import { sourceDocumentFor } from './lib/problem-source-document.mjs';
 import { resourceNoteFor } from './lib/paper-resources.mjs';
 import { readProblemCompanions } from './lib/problem-companions.mjs';
+import { readEditorialNotes } from './lib/editorial-answer-notes.mjs';
 
 const rootArg = process.argv.indexOf('--root');
 const ROOT =
@@ -687,6 +688,21 @@ function demoteHeadings(md) {
       )
     : md;
 }
+// Older astronomy transcriptions use local names that predate the final
+// figure IDs. Each mapping belongs to one problem and an explicit marker.
+// The resolver still checks whether this side of the spoiler owns the crop.
+const legacyFigureIds = new Map([
+  ['iao-2003-practical-7-bg-p7:p7-time-difference', 'p7-fig1'],
+  ['iao-2003-practical-7-ru-p7:p7-time-difference', 'p7-fig1'],
+  ['iao-2003-practical-8-bg-p8:p8-slit', 'p8-fig1'],
+  ['iao-2003-practical-8-bg-p8:p8-spectrum', 'p8-fig2'],
+  ['iao-2003-practical-8-ru-p8:p8-slit', 'p8-fig1'],
+  ['iao-2003-practical-8-ru-p8:p8-spectrum', 'p8-fig2'],
+  ['nao-2019-iv-theory-st-p1:p2-meteor', 'p1-fig1'],
+  ['nao-2019-iv-practical-st-p2:p2-sky1', 'p2-fig1'],
+  ['nao-2019-iv-practical-st-p2:p2-sky2', 'p2-fig2'],
+]);
+
 // Placeholders a reader left where a figure is printed: "![alt](p2-sol-fig1)", "![alt](#p1-sol-fig2)",
 // "[[figure p2-sol-fig1]]", "[Figure: p1-sol-fig1]". The site read the image ones as relative URLs: 45 broken images on
 // 9 pages, the real figure shown elsewhere (rmph-2011-experiment-exp p2, apho-2023-theory-t1). Each now shows its
@@ -713,18 +729,23 @@ export function resolveFigurePlaceholders(
       }
     )
     .replace(
-      /\[\[figure:?\s*(p\d+(?:-sol)?-fig\d+[a-z]?)\s*\]\]|\[(?:figure|фигура)\s*:\s*(p\d+(?:-sol)?-fig\d+[a-z]?)\s*\]/giu,
+      /\[\[(?:figure|фигура):?\s*(p\d+(?:-sol)?-fig\d+[a-z]?)\s*\]\]|\[(?:figure|фигура)\s*:\s*(p\d+(?:-sol)?-fig\d+[a-z]?)\s*\]/giu,
       (m, a, b) => {
         const fig = resolve(a || b);
         return fig ? image('', fig) : m;
       }
     )
     .replace(
-      /\[\[(?:figure\s*:?\s*|fig\s*:\s*)([A-Za-z0-9][A-Za-z0-9_-]*)\s*\]\]|(?<!\[)\[(?:figure|фигура)(?:\s*:\s*|\s+)([A-Za-z0-9][A-Za-z0-9_-]*)\s*\](?!\])/giu,
+      /\[\[(?:(?:figure|фигура)\s*:?\s*|fig\s*:\s*)([A-Za-z0-9][A-Za-z0-9_-]*)\s*\]\]|(?<!\[)\[(?:figure|фигура)(?:\s*:\s*|\s+)([A-Za-z0-9][A-Za-z0-9_-]*)\s*\](?!\])/giu,
       (m, a, b) => {
         const target = a || b;
         const fig = resolve(target);
-        return fig?.id === target ? image('', fig) : m;
+        if (fig?.id === target) return image('', fig);
+        if (!a) return m;
+        const id = legacyFigureIds.get(`${problem?.id}:${target}`);
+        if (!id) return m;
+        const alias = resolve(id);
+        return alias?.id === id ? image('', alias) : m;
       }
     );
 }
@@ -2326,26 +2347,33 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
       sourceText(t, problem, resolveStatement)
     )
   );
-  const answers = [
-    ...(problem.answer ? [{ label: '', answer: problem.answer }] : []),
-    ...(problem.parts ?? []).filter(p => p.answer),
-    ...(problem.sections ?? []).flatMap(section =>
-      (section.parts ?? [])
-        .filter(part => part.answer)
-        .map(part => ({
-          label:
-            displayPartLabel(part.label) === ''
-              ? section.title
-              : `${section.title}, ${part.label}`,
-          answer: part.answer,
-        }))
-    ),
-  ]
-    .map(p => ({
-      label: displayPartLabel(p.label),
-      shown: renderAnswer(p.answer, resourceNote?.answerNotes?.[problem.id]),
-    }))
-    .filter(p => p.shown);
+  const answers = [];
+  function addAnswer(part, label, section) {
+    const note = figureOpts.editorialNotes?.get(part);
+    if (!part.answer && !note) return;
+    const answer = part.answer
+      ? renderAnswer(part.answer, resourceNote?.answerNotes?.[problem.id])
+      : '';
+    // A separate paragraph in this list item, after any original notes.
+    const editorial = note
+      ? `<span lang="${paper.lang}">${mdText(note)}</span>`
+      : '';
+    const shown = [answer, editorial].filter(Boolean).join('\n\n  ');
+    if (!shown) return;
+    let title = displayPartLabel(label);
+    if (section) {
+      // Preserve existing labels. Note-only section headings end in a period.
+      const separator = !part.answer && /[.]$/.test(section.title) ? ' ' : ', ';
+      title = title === '' ? section.title : section.title + separator + title;
+    }
+    answers.push({ label: title, shown });
+  }
+  addAnswer(problem, '');
+  for (const part of problem.parts ?? []) addAnswer(part, part.label);
+  for (const section of problem.sections ?? []) {
+    for (const part of section.parts ?? [])
+      addAnswer(part, part.label, section);
+  }
   if (answers.length) {
     lines.push('## Отговори', '');
     lines.push('<Spoiler title="Покажи отговорите">', '');
@@ -2836,6 +2864,12 @@ function main() {
     stats: newFigureStats(),
     media: readProblemMedia(ROOT, records, ledger, { retiredProblemIds }),
     companions: readProblemCompanions(ROOT, records, ledger, routes),
+    editorialNotes: readEditorialNotes(
+      ROOT,
+      records,
+      ledger,
+      retiredProblemIds
+    ),
   };
 
   // Bootstrap ownership only from the exact generator signature. Never sweep
