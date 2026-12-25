@@ -5,7 +5,7 @@ title: 'Задача 4. Constellation of White Leopard'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/astronomy/IAO/2015/iao-2015-theory-beta.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-08T19:02:55.632Z'
+verifiedAt: '2026-12-25T14:42:32.883Z'
 verifier: 'mechanical'
 ---
 
@@ -46,9 +46,11 @@ According to an ancient legend of Middle Volga there was a constellation called 
 
 <Spoiler title="Покажи официалното решение">
 
-**Official sketches for solutions; for jury work only.** The given sketches are not full; team leaders have to give more detailed explanations to students. Correct solutions in students' papers (enough for 8 points) may be shorter.
+**Theoretical round. Sketches for solutions. For jury job ONLY**
 
-**Jury note.** Evaluate the solution in essence, not by formal existence of mentioned sentences or formulae. Their formal presence is not necessary to give the respective points. Give points if the following steps de facto use these positions.
+**Note.** The given sketches are not full; the team leaders have to give more detailed explanations to students. But the correct solutions in the students' papers (enough for 8 pts) may be shorter.
+
+**Note.** Jury members should evaluate the student's solutions in essence, and not by looking on formal existence the mentioned sentences or formulae. The formal presence of the mentioned positions in the text is not necessary to give the respective points. Points should be done if the following steps de facto using these positions.
 
 The first source page prints these notes twice, under both “Sketches for solutions” and “Basic criteria”. No item-by-item numerical grading breakdown appears in the archived five images. The running headers on images 2–4 print “XX IAO 2014”, while their footers and the cover identify 2015.
 
@@ -56,21 +58,23 @@ The first source page prints these notes twice, under both “Sketches for solut
 
 ### Solution
 
-There are 24 letters in the Greek alphabet, so take the 24 magnitudes from +0.10 to +2.40.
+There are 24 letters in Greek alphabet. So we have to take into account 24 magnitudes from $+0.10^{m}$ till $+2.40^{m}$.
 
-The source first jokes: $0.10+0.20+\cdots+2.40=12\cdot2.50=30$ magnitudes — “Sorry, a joke.”
+[ $0.10^{m}+0.20^{m}+0.30^{m}+\ldots+2.40^{m}=12\times2.50^{m}=30^{m}$. Sorry, a joke. ]
 
-Really we must add to the first star's flux the other 23 fluxes, decreasing exponentially with pitch
+Really, we have to add to the flux from the star with the magnitude $0.10^{m}$ fluxes from other 23 stars, the values of which decrease exponentially with a pitch
 
 $$
 10^{0.4\cdot0.10}\approx1.09648.
 $$
 
-The infinite sum can be found by a geometric progression. The source prints
+The total flux $\Phi(1\text{–}\infty)$ of infinite series of such values can be calculated as the sum of an infinite geometric progression, or from the equations
 
 $$
-\Phi(1\text{–}\infty)=\Phi(1)+\Phi(\infty)/1.09648,
+\Phi(1\text{–}\infty)=\Phi(1)+\Phi(\infty)/1.09648
 $$
+
+and
 
 $$
 \Phi(1\text{–}\infty)=\Phi(\infty)/1.04713=\Phi(1),
@@ -82,45 +86,53 @@ $$
 
 *Source discrepancies: the middle line is printed as an equality chain, and the subsequent denominator uses 1.04713 instead of the preceding pitch 1.09648. The printed multiplier 11.37 follows the latter pitch.*
 
-The magnitude of the infinite series would be
+The total magnitude $m(1\text{–}\infty)$ an infinite number of stars would be equal to:
 
 $$
-m(1\text{–}\infty)=0.10-2.5\log11.37\approx-2.54.
+m(1\text{–}\infty)=0.10^{m}-2.5^{m}\log11.37\approx-2{,}54^{m}
 $$
 
-There are only 24 stars. Subtract the flux of the analogous infinite series starting at the 25th star, magnitude 2.50. Every star in this second series is 2.40 magnitudes weaker; so is the series as a whole:
+However, there are not an infinite number of stars but only 24 in the constellation of the White Leopard. To obtain the result we have to subtract from the flux from the infinite series starting with $0.10^{m}$, the flux from the analogous infinite series but starting with the 25th star, i.e. $2.50^{m}$. As each star is the second series is $2.40^{m}$ weaker than in the first one, the result for the flux from the second series will also be on $2.40^{m}$ weaker.
 
 $$
-m(25\text{–}\infty)=2.50-2.5\log11.37\approx-0.14.
+m(25\text{–}\infty)=2.50^{m}-2.5^{m}\log11.37\approx-0.14^{m}.
 $$
 
-The source jokes again about subtracting magnitudes: $-2.54-(-0.14)=-2.40$ — “Sorry, a joke once again.” Fluxes must instead be subtracted. The second flux is $10^{0.4\cdot2.4}\approx9.12$ times weaker:
+Then we need to find the difference between $-2.54^{m}$ and $-0.14^{m}$.
+
+[ $-2.54^{m}-{-0.14^{m}}=-2.40^{m}$. Sorry, a joke once again. ]
+
+The flux $\Phi(25\text{–}\infty)$ is $10^{0.4\cdot2.4}\approx9.12$ times weaker than the flux $\Phi(1\text{–}\infty)$.
 
 $$
-\Phi(25\text{–}\infty)=\frac{\Phi(1\text{–}\infty)}{10^{0.96}}=\frac{\Phi(1)\cdot11.37}{9.12}\approx\Phi(1)\cdot1.246,
+\Phi(25\text{–}\infty)=\frac{\Phi(1\text{–}\infty)}{10^{0.96}}=\frac{\Phi(1)\cdot11.37}{9.12}\approx\Phi(1)\cdot1.246.
 $$
+
+Thus, the flux from 24 stars of the constellation will be equal to
 
 $$
 \Phi(1\text{–}24)=\Phi(1\text{–}\infty)-\Phi(25\text{–}\infty)=\Phi(1)(11.37-1.246)=\Phi(1)\cdot10.12.
 $$
 
-Hence
+The total magnitude $m(1\text{–}24)$ of all of these stars is:
 
 $$
-\boxed{m(1\text{–}24)=0.10-2.5\log10.12\approx-2.41.}
+\boxed{m(1\text{–}24)=0.10^{m}-2.5^{m}\log10.12\approx-2.41^{m}.}
 $$
 
-**Attention!** The second joke happens to give almost the right number, by pure coincidence. Not any solution giving the same numerical value is right; pay attention when checking.
+*Attention! Joking aside, here is our second joke* ($-2{,}54^{m}-{-0{,}14^{m}}=-2{,}40^{m}$) *gives almost the right numerical answer. It is pure coincidence, clearly shows that not any solution resulting in the same numerical value is right. Pay attention when checking!*
 
-**Other approaches.** Calculate each star's flux, add the fluxes, and recover the total apparent magnitude. A proper calculation gives exactly the same answer (easy to check in Excel), but is lengthy without a computer or programmable calculator.
+*Note. If the inability to follow properly such (or similar) logic, there can be found such options:*
 
-A very rough linear approximation uses the “average” magnitude $(0.10+2.40)/2=1.25$, giving
+*– To calculate head-on the flux of each star, sum the fluxes to get the total flux, and find from it the total apparent magnitude. With the proper calculation of the answer is exactly the same (one may easily check it in Excel). But it is too long to calculate it without a computer or a programmable calculator.*
+
+*– To estimate very rough, using a linear approximation of magnitude depending on the flux. The "Average" magnitude is* $(0.10^{m}+2.40^{m})/2=1.25^{m}$. *The total magnitude of these 24 stars is*
 
 $$
-1.25-2.5\log24\approx1.25-3.45=-2.20.
+1.25^{m}-2.5^{m}\log24\approx1.25^{m}-3.45^{m}=-2.20^{m}.
 $$
 
-The source says this is very rough and not suitable as a workable solution, but “a little better than nothing”.
+*(This is a very rough and not suitable as a workable solution, but it's a little better than nothing).*
 
 </ProblemSection>
 
@@ -166,7 +178,7 @@ For outer planets and Moon — in mean opposition. Blank cells are blank in the 
 | Planck constant h (J·s) | $6.626\cdot10^{-34}$ |
 | Charge of electron e (C) | $1.602\cdot10^{-19}$ |
 | Mass of electron mₑ (kg) | $9.109\cdot10^{-31}$ |
-| Proton-to-electron ratio | 1836.15 |
+| Proton-to-electron mass ratio | 1836.15 |
 | Faraday constant F (C/mol) | 96485 |
 | Magnetic constant μ₀ (H/m) | $1.257\cdot10^{-6}$ |
 | Universal gas constant R (J/mol/K) | 8.314 |
