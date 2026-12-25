@@ -227,7 +227,7 @@ const diagrams = {
           {arrow(290.4, 65.2, 324, 40, warm)}
           {arrow(133.6, 65.2, 89.6, 32.2, warm)}
           {text(75, 32, 'n')}
-          {text(321, 93, 'R sin θ₀', 'start')}
+          {text(249, 60, 'R sin θ₀', 'middle', 13)}
         </>
       );
     },
@@ -596,7 +596,7 @@ const diagrams = {
       const h = (2 * Math.PI) / 40;
       const node = (i: number): [number, number] => [
         228 + 64 * Math.pow(1 + h * h, i / 2) * Math.cos(i * Math.atan(h)),
-        117 - 64 * Math.pow(1 + h * h, i / 2) * Math.sin(i * Math.atan(h)),
+        117 + 64 * Math.pow(1 + h * h, i / 2) * Math.sin(i * Math.atan(h)),
       ];
       return (
         <>
@@ -613,12 +613,12 @@ const diagrams = {
           {dot(...node(0), blue, 5)}
           {text(210, 19, 'v/ω')}
           {text(385, 112, 'x')}
-          {text(347, 153, '40')}
+          {text(347, 92, '40')}
           {text(278, 142, '0')}
           {text(64, 43, 'точно')}
           {line(91, 48, 180, 69, blue)}
           {text(387, 48, 'Ойлер')}
-          {line(354, 52, 292, 64, warm)}
+          {line(354, 52, 308, 56, warm)}
         </>
       );
     },
@@ -659,8 +659,8 @@ const diagrams = {
         <>
           {[76, 230, 384].map((x, i) => {
             const t = (i * Math.PI) / 4,
-              dx = 43 * Math.sin(t),
-              dy = 43 * Math.cos(t);
+              dx = 43 * Math.cos(t),
+              dy = 43 * Math.sin(t);
             return (
               <g key={x}>
                 {ring(x, 109, 51, blue)}
@@ -787,7 +787,7 @@ const diagrams = {
         <>
           {arrow(57, 192, 438, 192)}
           {arrow(57, 192, 57, 13)}
-          {text(34, 19, 't, s')}
+          {text(34, 19, 'τ, s')}
           {text(437, 221, 'm, kg', 'end')}
           {line(57, 185, 393, 24, blue, false, 3)}
           {line(203, 115, 203, 191, ink, true)}
@@ -1417,7 +1417,10 @@ const diagrams = {
           {curve('M27 77H436V92H240V212H27Z', 'none', 'rgba(54,133,218,.15)')}
           {line(27, 77, 436, 77, ink, true)}
           {curve('M27 212H240V92H436')}
-          {plot(t => [27 + 213 * t, 77 - 5 * Math.cos((t - 1) * 3 * Math.PI)])}
+          {plot(t => [
+            27 + 213 * t,
+            77 - 7.5 * Math.cos((t - 1) * 3 * Math.PI),
+          ])}
           {plot(t => [
             240 + 196 * t,
             77 - 7.5 * Math.cos(((t * 196) / 142) * 6 * Math.PI),
@@ -1432,8 +1435,8 @@ const diagrams = {
           {text(66, 153, '9 m', 'start')}
           {line(280, 78, 280, 92)}
           {text(282, 116, '1 m')}
-          {text(148, 188, 'v₁ = √(gh₁)')}
-          {text(325, 172, 'v₂ = v₁/3')}
+          {text(148, 188, 'c₁ = √(gH₁)')}
+          {text(325, 172, 'c₂ = c₁/3')}
         </>
       );
     },
