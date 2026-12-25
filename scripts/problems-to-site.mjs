@@ -2698,6 +2698,10 @@ const plainScripts = t =>
               [...d].map(c => SUP[c] ?? c).join('')
             ) // mdText has escaped the braces
             .replace(
+              /(?<![\p{L}\d_])([MLR])_⊙(?![\p{L}\d_])/gu,
+              '$1<sub>⊙</sub>'
+            )
+            .replace(
               /(?<=[\p{L}\d)])_(?:\\?\{)?([\p{L}\d]{1,8})(?:\\?\})?(?![\p{L}\d])/gu,
               '<sub>$1</sub>'
             )
@@ -2715,7 +2719,7 @@ const showsValue = (latex, v) =>
         .replace(/0+$/, '')
         .slice(0, 2) || '0'
     );
-function renderAnswer(answer, correction) {
+export function renderAnswer(answer, correction) {
   const unit = answer.unit
     ? ' ' + plainScripts(mdText(String(answer.unit)))
     : '';
@@ -2735,7 +2739,14 @@ function renderAnswer(answer, correction) {
         ? '$' + texNumber(answer.value) + '$' + unit
         : mdText(String(answer.value)) + unit;
   } else if (answer.value != null) {
-    value = plainScripts(mdText(String(answer.value))) + unit;
+    // Text lists may already give the unit after the last measurement.
+    const text = String(answer.value);
+    const hasUnit =
+      answer.kind === 'text' &&
+      unit &&
+      text.endsWith(unit) &&
+      /\d$/.test(text.slice(0, -unit.length));
+    value = plainScripts(mdText(text)) + (hasUnit ? '' : unit);
   }
   // An integer choice index is zero-based only when the source explicitly
   // includes the choices array; otherwise preserve the printed identifier.

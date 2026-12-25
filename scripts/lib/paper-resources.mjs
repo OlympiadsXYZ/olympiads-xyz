@@ -1,6 +1,148 @@
 // Links to separate event materials for a published paper. These files are
 // available to readers; they did not form part of its transcription receipt.
 const resourcesByPaper = {
+  'igeo-2016-theory-written-response-test-question-and-answer-book': {
+    questionFile:
+      'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST QUESTION AND ANSWER BOOK _2016iGeo.pdf',
+    originalCaveat: undefined,
+    resources: [
+      {
+        problemId:
+          'igeo-2016-theory-written-response-test-question-and-answer-book-p1',
+        label: 'Resource booklet, p. 3 (Figure A1)',
+        archiveKey:
+          'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST RESOURCE BOOK_2016iGeo.pdf',
+      },
+      {
+        problemId:
+          'igeo-2016-theory-written-response-test-question-and-answer-book-p3',
+        label: 'Resource booklet, pp. 4–5 (Figures C1–C3)',
+        archiveKey:
+          'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST RESOURCE BOOK_2016iGeo.pdf',
+      },
+      {
+        problemId:
+          'igeo-2016-theory-written-response-test-question-and-answer-book-p4',
+        label: 'Resource booklet, pp. 6–8 (Figures D1–D3)',
+        archiveKey:
+          'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST RESOURCE BOOK_2016iGeo.pdf',
+      },
+      {
+        problemId:
+          'igeo-2016-theory-written-response-test-question-and-answer-book-p5',
+        label: 'Resource booklet, p. 9 (Tables E1 and E2)',
+        archiveKey:
+          'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST RESOURCE BOOK_2016iGeo.pdf',
+      },
+      {
+        problemId:
+          'igeo-2016-theory-written-response-test-question-and-answer-book-p6',
+        label: 'Resource booklet, pp. 10–11 (Figures F1 and F2)',
+        archiveKey:
+          'География/iGeo/2016/WRT/WRITTEN RESPONSE TEST RESOURCE BOOK_2016iGeo.pdf',
+      },
+    ],
+  },
+  'apao-2014-practical-pract': {
+    questionFile:
+      'Астрономия/Състезания/Други/Азиатска/2014/Практически/pract.pdf',
+    originalCaveat: undefined,
+    resources: [
+      {
+        problemId: 'apao-2014-practical-pract-p7',
+        label: 'Таблицы 1 и 2. Эфемериды Солнца и числа Вольфа',
+        archiveKey:
+          'Астрономия/Състезания/Други/Азиатска/2014/Практически/practdata1.pdf',
+      },
+      {
+        problemId: 'apao-2014-practical-pract-p8',
+        label: 'Эфемериды Солнца и график уравнения времени',
+        archiveKey:
+          'Астрономия/Състезания/Други/Азиатска/2014/Практически/practdata1.pdf',
+      },
+      {
+        problemId: 'apao-2014-practical-pract-p8',
+        label: 'Фотография горизонта для построения аналеммы',
+        archiveKey:
+          'Астрономия/Състезания/Други/Азиатска/2014/Практически/practdata2.pdf',
+      },
+    ],
+  },
+  'apao-2014-theory-alpha': {
+    questionFile:
+      'Астрономия/Състезания/Други/Азиатска/2014/Теоретичен/alphatheo.pdf',
+    originalCaveat: 'The archive has no official solutions for this paper.',
+    get remainingNote() {
+      return this.originalCaveat;
+    },
+    resources: [
+      {
+        label: 'Data sheet 1 (planetary data, observing sites and Orion chart)',
+        archiveKey: 'Астрономия/Състезания/Други/Азиатска/2014/Данни/data1.pdf',
+      },
+      {
+        label: 'Data sheet 2 (constants and formulae)',
+        archiveKey: 'Астрономия/Състезания/Други/Азиатска/2014/Данни/data2.pdf',
+      },
+    ],
+  },
+  'ioaa-2025-observational-nabl-maps': {
+    questionFile:
+      'Астрономия/Състезания/IOAA/2025/Observational/Sky Map/Observation-SkyMap-Questions.pdf',
+    originalCaveat: undefined,
+    resources: [
+      {
+        problemId: 'ioaa-2025-observational-nabl-maps-p1',
+        label: 'Map-OM01 (unmarked sky map)',
+        archiveKey:
+          'Астрономия/Състезания/IOAA/2025/Observational/Sky Map/Map-OM01.pdf',
+      },
+      {
+        problemId: 'ioaa-2025-observational-nabl-maps-p2',
+        label: 'Map-OM02 (reference grid)',
+        archiveKey:
+          'Астрономия/Състезания/IOAA/2025/Observational/Sky Map/Map-OM02.pdf',
+      },
+      {
+        problemId: 'ioaa-2025-observational-nabl-maps-p3',
+        label: 'Summary Answersheet, p. 5 (blank grid for OM03.2)',
+        archiveKey:
+          'Астрономия/Състезания/IOAA/2025/Observational/Sky Map/Observation-SkyMap-Summary-Answersheet.pdf',
+      },
+    ],
+  },
+  'ioaa-2025-team-group-questions': {
+    questionFile:
+      'Астрономия/Състезания/IOAA/2025/Team Competition/Group-Questions.pdf',
+    originalCaveat: undefined,
+    resources: [
+      {
+        problemId: 'ioaa-2025-team-group-questions-p1',
+        label: 'Group write-up (observing procedure and equations)',
+        archiveKey:
+          'Астрономия/Състезания/IOAA/2025/Team Competition/Group-Write-Up.pdf',
+      },
+      {
+        problemId: 'ioaa-2025-team-group-questions-p1',
+        label:
+          'Summary Answersheet (longitude table on p. 1 and mass graph on p. 4)',
+        archiveKey:
+          'Астрономия/Състезания/IOAA/2025/Team Competition/Group-Summary-Answersheet.pdf',
+      },
+    ],
+  },
+  'ipho-1999-theory-3': {
+    questionFile: 'Физика/Състезания/IPhO/1991_2000/1999/Theory/3.pdf',
+    originalCaveat: undefined,
+    resources: [
+      {
+        problemId: 'ipho-1999-theory-3-p3',
+        label: 'Physical constants and general data (Problem 1 booklet, p. 5)',
+        archiveKey: 'Физика/Състезания/IPhO/1991_2000/1999/Theory/1.pdf',
+      },
+    ],
+  },
+
   'igeo-2010-mmt-question': {
     questionFile: 'География/iGeo/2010/MMT/2010iGeo_MMT_question.pdf',
     originalCaveat:
