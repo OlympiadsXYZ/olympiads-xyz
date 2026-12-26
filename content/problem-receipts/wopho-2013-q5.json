@@ -1,7 +1,7 @@
 {
   "paperId": "wopho-2013-q5",
   "verdict": "pass",
-  "contentHash": "74783a32f35944d62d92604682005e2cbc9f89dc69e08da9039210c5e62b57b7",
+  "contentHash": "46bdd070837204d70b4ea929db0231f049f4e878462989780eb71e4e20d4c519",
   "sourceConversions": {},
   "sourceReadScopes": {},
   "sourceHashes": {
@@ -10,13 +10,13 @@
   },
   "renderDpi": 220,
   "reviewer": {
-    "provider": "mechanical",
-    "model": "single-pass-gates",
-    "requestId": "fcf0eec19e9044a8539e84ea919ce6b0f436ee3ae46eb64262db8011200252c6"
+    "provider": "openai",
+    "model": "gpt-6.3-astra",
+    "requestId": "full-check-2026-12/batch-1"
   },
-  "checkedAt": "2026-10-02T18:00:12.433Z",
-  "promptVersion": "v2",
-  "checkerMode": "single-pass",
+  "checkedAt": "2026-12-26T10:13:45.034Z",
+  "promptVersion": "full-check-2026-12",
+  "checkerMode": "full-page-reading",
   "reader": {
     "provider": "agent",
     "model": "gpt-6-astra",
@@ -24,19 +24,14 @@
     "at": "2026-09-25",
     "promptVersion": "v2"
   },
-  "adjudicator": {
-    "provider": "agent",
-    "model": "gpt-6.1-sol",
-    "requestId": "/root/duplicate_reconciliation_sol61"
-  },
+  "adjudicator": null,
   "independence": {
     "independent": false,
     "differentProvider": false,
-    "allowSameModel": true,
-    "separateChecker": false
+    "allowSameModel": true
   },
-  "checkerVerdict": null,
-  "summary": "Composed source repair: current original reader personally read all registered native pages once. figuresInspected is explicitly aggregate exact historical plus actual current crop coverage, not a claim the current reader freshly inspected historical crop bytes. Historical canonical/portable receipt components remain hash-bound; no separate model checker.",
+  "checkerVerdict": "pass",
+  "summary": "Full reading against the original pages (December 2026). 4 reported differences were confirmed on the page by a second reader and corrected by exact text replacement; no automated check claims more than that.",
   "readerEvidence": {
     "candidateSha256": "fcf0eec19e9044a8539e84ea919ce6b0f436ee3ae46eb64262db8011200252c6",
     "reader": {
@@ -379,8 +374,6 @@
   "defects": [],
   "blockers": [],
   "informational": 0,
-  "candidateSha256": "fcf0eec19e9044a8539e84ea919ce6b0f436ee3ae46eb64262db8011200252c6",
-  "checkerCandidateSha256": null,
   "composition": {
     "kind": "historical-producer-plus-current-original-source-repair",
     "historicalCanonical": {
@@ -607,5 +600,19 @@
   },
   "sourceGaps": [],
   "promotedAt": "2026-10-02T19:50:32.837Z",
-  "promotedFile": "content\\problems\\physics\\WoPhO\\2013\\wopho-2013-q5.json"
+  "promotedFile": "content\\problems\\physics\\WoPhO\\2013\\wopho-2013-q5.json",
+  "corrections": 4,
+  "openItems": {
+    "figureCrops": 0,
+    "manual": 0
+  },
+  "previousReview": {
+    "contentHash": "74783a32f35944d62d92604682005e2cbc9f89dc69e08da9039210c5e62b57b7",
+    "reviewer": {
+      "provider": "mechanical",
+      "model": "single-pass-gates",
+      "requestId": "fcf0eec19e9044a8539e84ea919ce6b0f436ee3ae46eb64262db8011200252c6"
+    },
+    "checkedAt": "2026-10-02T18:00:12.433Z"
+  }
 }

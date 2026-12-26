@@ -5,11 +5,11 @@ title: 'Задача 1. Uncovering Galactic dark matter using a radio telescope'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/astronomy/IOAA/2025/ioaa-2025-team-group-questions.json'
 verification: 'reviewed'
-verifiedAt: '2026-09-23T09:50:18.039Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T10:13:45.034Z'
+verifier: 'independent'
 ---
 
-*G: Solution and Marking Scheme · 150 т.*
+*18th IOAA — Team Competition · 150 т.*
 
 **Материал към задачата**
 
@@ -19,6 +19,102 @@ verifier: 'mechanical'
 ## Условие
 
 (G01) **Uncovering Galactic dark matter using a radio telescope** **[150 marks]**
+
+The Universe consists of a large amount of dark matter. You will discover the dark matter in our Galaxy by measuring the tangential rotation velocity of gas in the disk of our Galaxy. The gas in the disk of the Milky Way galaxy contains neutral atomic hydrogen (HI) that can be detected using its spin flip transition, corresponding to a rest frequency of $f_0 = 1420.40575\ \mathrm{MHz}$. The velocity of rotation of the gas in the Galaxy can be measured using the Doppler shift of this transition.
+
+Your task is to measure the spectra of radio emission between $1419.0\ \mathrm{MHz}$ and $1421.0\ \mathrm{MHz}$ emitted by gas in the Galactic disc at different longitudes in the Galactic plane using a radio telescope provided to you. You will analyze these data to measure the rotation curve for the Milky Way galaxy. Based on the measured rotation velocities, you will estimate the enclosed mass within different Galacto-centric distances, compare them to the known baryonic mass in the Galaxy within corresponding radii and attribute any difference to dark matter.
+
+**Theoretical background**
+
+Assume that all the gas in the Galaxy moves clockwise (as seen from the North Galactic Pole) in circular orbits at different distances from the Galactic Center as shown in the figure below. Consider gas moving with a rotation velocity ($v_0 = 220\ \mathrm{km\,s^{-1}}$) at the position of the Sun. The reference frame rotating at this speed is called the local standard of rest (LSR). Note that the Sun moves with respect to the LSR.
+
+When observing along the line-of-sight towards longitude $\ell$, the observer sees emission from gas at different distances from the Galactic Center. Assuming that the rotation velocity $v_{\mathrm{rot}}(R)$ of the gas does not increase significantly with increasing radius, the gas whose total velocity vector is along the observing direction will have a maximum net magnitude of the line-of-sight velocity, $v^{\mathrm{max}}_{\mathrm{LSR}}$. By geometry,
+
+$$
+v_{\mathrm{rot}}(R) = v^{\mathrm{max}}_{\mathrm{LSR}}(\ell) + v_0\sin(\ell),
+$$
+
+where $R = R_0\sin\ell$, $R_0$ is the distance of the Sun from the Galactic Center ($8.5\ \mathrm{kpc}$) and $v_{\mathrm{rot}}(R)$ is the tangential rotation velocity of gas at distance $R$ from the Galactic Center. We will infer $v^{\mathrm{max}}_{\mathrm{LSR}}(\ell)$ using the observed HI emission line data. For Galactic longitudes $20 < \ell < 90$ degrees, this corresponds to the maximum redshifted emission.
+
+Since both the Sun and Earth are not at rest with respect to the LSR, observed HI line velocities must be corrected for (a) Earth’s rotation, (b) its revolution around the Sun, and (c) the Sun’s motion relative to the LSR. These motions combine into a line-of-sight correction velocity ($v_{\mathrm{corr}}$), which depends on the observer’s location, viewing direction, and date and time of observation. You will be provided tools to compute ($v_{\mathrm{corr}}$), so that measured velocities ($v^{\mathrm{obs}}_{\mathrm{Earth}}$) can be converted to velocities with respect to LSR, $v_{\mathrm{LSR}}$, such that
+
+$$
+v_{\mathrm{LSR}} = v^{\mathrm{obs}}_{\mathrm{Earth}} + v_{\mathrm{corr}}.
+$$
+
+The quantity $v^{\mathrm{obs}}_{\mathrm{Earth}}$ can be determined using the observed frequency $f_{\mathrm{obs}}$ which is maximally redshifted from $f_0$, such that
+
+$$
+v^{\mathrm{obs}}_{\mathrm{Earth}} = c\left[\frac{f_0 - f_{\mathrm{obs}}}{f_0}\right].
+$$
+
+Thus observations of HI emission from the Galactic disk allow us to determine the Milky Way’s rotation curve, $v_{\mathrm{rot}}(R)$, which can be used to infer the enclosed mass at various distances ($R$) from the Galactic Center.
+
+**Calibration of telescope power output:**
+
+The received radio emission from a source is commonly expressed in terms of an equivalent temperature $T^{\mathrm{src}}$ (called the brightness temperature) of a (hypothetical) blackbody which would emit the same intensity at a given frequency over the solid angle of the source. In the Rayleigh-Jeans regime, $P = k_{\mathrm{B}}T^{\mathrm{src}}\Delta f$, where $P$ is the average power received from a source with temperature $T^{\mathrm{src}}$ in a frequency bin with width $\Delta f$. Power and temperature are used equivalently in radio-astronomy.
+
+The equivalent temperature of the radio power received by a telescope is an average of $T^{\mathrm{src}}$ over a solid angle called the beam area, which is related to the resolution of the telescope. This equivalent temperature is called the antenna temperature, $T_{\mathrm{ant}}$. In addition, the entire telescope system also adds some noise power, described by the so-called receiver temperature, $T_{\mathrm{recv}}$. Together, the antenna temperature and the receiver temperature add up to the system temperature,
+
+$$
+T_{\mathrm{sys}} = T_{\mathrm{ant}} + T_{\mathrm{recv}},
+$$
+
+which corresponds to the total power measured by the telescope. The telescope records power after it is amplified by a gain factor $G_{\mathrm{R}}$ such that in a simplified model we can express
+
+$$
+P_{\mathrm{out}} = k_{\mathrm{B}}G_{\mathrm{R}}\left[T_{\mathrm{ant}} + T_{\mathrm{recv}}\right]\Delta f,
+$$
+
+where $P_{\mathrm{out}}$, $G_{\mathrm{R}}$, $T_{\mathrm{ant}}$ and $T_{\mathrm{recv}}$ are all functions of frequency.
+
+Thus at each frequency, there are two unknowns to be determined, $G_{\mathrm{R}}$ and $T_{\mathrm{recv}}$, in order to determine $T_{\mathrm{ant}}$ from the measured $P_{\mathrm{out}}$. We will determine these two unknowns by pointing the telescope at two standard sources assuming that they completely fill the telescope’s view and have known antenna temperatures, and measuring the powers received.
+
+We will point the telescope to
+
+- the ‘ground’ which is assumed to have an antenna temperature $T_{\mathrm{ground}} = 300\ \mathrm{K}$, and
+- a cold part of the ‘sky’ away from the Galactic plane with an assumed antenna temperature $T_{\mathrm{sky}} = 5\ \mathrm{K}$.
+
+These calibration temperatures can be assumed to be independent of the frequency in the band of interest. Thus one needs to solve the following two equations at each frequency
+
+$$
+P^{\mathrm{ground}}_{\mathrm{out}} = k_{\mathrm{B}}G_{\mathrm{R}}\left[T_{\mathrm{ground}} + T_{\mathrm{recv}}\right]\Delta f
+$$
+
+$$
+P^{\mathrm{sky}}_{\mathrm{out}} = k_{\mathrm{B}}G_{\mathrm{R}}\left[T_{\mathrm{sky}} + T_{\mathrm{recv}}\right]\Delta f.
+$$
+
+You will be provided tools which will solve these equations and determine the frequency dependent $T_{\mathrm{recv}}$ and the $G_{\mathrm{R}}$ which can be used to obtain $T_{\mathrm{ant}}$ for further measurements. Note that making both the Ground and the Sky measurements is essential for obtaining a properly calibrated HI emission line spectrum.
+
+Because our telescope has low angular resolution, you may find it hard to point to a region of the sky completely free of HI gas from our Galaxy. Emission from gas outside the Galactic plane and other noise sources may affect the sky measurement. We will mask such spectral range during calibration.
+
+The HI emission line appears as an excess in radio intensity relative to the background at a given frequency and direction. Given a known $G_{\mathrm{R}}$ and $T_{\mathrm{recv}}$, the sensitivity expressed as the r.m.s. noise temperature, $\sigma_T$, of a radio telescope that observes a system temperature $T_{\mathrm{sys}}$, in a frequency bin $\Delta f$ (in Hz), is given by
+
+$$
+\sigma_T = \frac{T_{\mathrm{sys}}}{\sqrt{\Delta f \times t_{\mathrm{int}}}},
+$$
+
+where $t_{\mathrm{int}}$ is the integration time in seconds.
+
+**Tab 3: Data Acquisition**
+
+Tab 3 allows you to record the data. It has three buttons: (i) Record Data, (ii) Stop Recording, and (iii) Clear Plot.
+
+Clicking **Record Data** begins data acquisition for an integration time of 60 s in the direction the telescope is currently pointing. A dialog box will appear, prompting you to name and save the spectrum data to a file. If you wish to restart the measurement before any ongoing exposure completes, use the **Stop Recording** button. The **Clear Plot** button removes the displayed plot from the screen.
+
+**Precaution:** Do not point the telescope between azimuth $0^{\circ}$ and $40^{\circ}$ (or between $240^{\circ}$ and $360^{\circ}$) when the altitude is below $40^{\circ}$ to prevent interfering signals from a mobile tower antenna located near the venue.
+
+In order to measure the 21-cm HI emission from the Galactic disk at a given Galactic longitude, perform the following steps:
+
+1. First use Tab 2 to calculate and note down the altitude, azimuth and $v_{\mathrm{corr}}$ for the Galactic longitude you wish to observe.
+2. Then point the telescope to the desired location Galactic longitude “$\ell$” in the sky and record the spectrum.
+3. Save the spectrum with the file name **$\ell$.csv**.
+
+Next, perform the following steps sequentially to obtain calibration measurements.
+
+1. Point the telescope to the ‘ground’, record and save the spectrum with file name **ground.csv**.
+2. Point to the ‘sky’, away from the Galactic plane, record and save the spectrum with file name **sky.csv**.
 
 **(G01.1)** We estimate the resolution of our radio telescope and compare it with the angular accuracy of its pointing devices.
 
@@ -31,7 +127,17 @@ verifier: 'mechanical'
 - Use Tab 2 to enter a Galactic coordinate (longitude $\ell$, latitude $b = 0$) and note the time, corresponding altitude, azimuth and $v_{corr}$ in the Table in Summary Answersheet.
 - Point to this altitude and azimuth and use Tab 3 to record the data ‘ℓ.csv‘ (e.g. a file named ‘30.csv‘ could contain data corresponding to longitude $30^{\circ}$).
 
-Repeat this procedure for all the different longitudes from the table. **[25 т.]**
+Repeat this procedure for all the different longitudes from the table.
+
+| Galactic Longitude | Azimuth (°) | Altitude (°) | $V_{\mathrm{corr}}$ ($\mathrm{km\,s^{-1}}$) | Time |
+|---|---|---|---|---|
+| 30° | | | | |
+| 40° | | | | |
+| 50° | | | | |
+| 60° | | | | |
+| 70° | | | | |
+
+**[25 т.]**
 
 **(G01.3)** Use Tab 3 to record the calibration data ‘sky.csv’ and ‘ground.csv’ by pointing the telescope towards a region of the sky away from the Galactic plane, and then towards the ground, respectively. Add the altitude and azimuth you pointed to and the time when you carried out each of these measurements in the Summary Answersheet. **[14 т.]**
 

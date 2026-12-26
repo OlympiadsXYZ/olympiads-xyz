@@ -5,18 +5,11 @@ title: 'Задача 3. PN junctions in semiconductors'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/ISPhO/2026/ispho-2026-theory-t3.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-08T19:01:00.798Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T10:13:45.034Z'
+verifier: 'same-model'
 ---
 
 *ISPhO Theory Q3-1 — PN junctions in semiconductors · 10 т.*
-
-<details>
-<summary>Бележка</summary>
-
-You may use the following physical constants: $\varepsilon_0 = 8.85\cdot10^{-12}\ \mathrm{F/m}$ – electric constant; $q_e = 1.60\cdot10^{-19}\ \mathrm{C}$ – absolute value of electron charge; $k = 1.38\cdot10^{-23}\ \mathrm{J/K}$ – Boltzmann constant. For the silicon based diode, considered in this problem: $\varepsilon = 11.7$ – dielectric constant; $T = 300\ \mathrm{K}$ – temperature; $N_a = 1.0\cdot10^{23}\ \mathrm{m^{-3}}$; $N_d = 5.0\cdot10^{22}\ \mathrm{m^{-3}}$; $n_i = 1.0\cdot10^{16}\ \mathrm{m^{-3}}$ – concentration of electrons and holes in semiconductor without impurities.
-
-</details>
 
 ## Условие
 
@@ -62,6 +55,26 @@ For the silicon based diode, considered in this problem:
 
 In this part we consider electric field distribution in the junction without external voltage. From symmetry considerations, the electric field is parallel to the $x$ axis, the only non-zero component is $E_x$.
 
+**A.1** Total electric charge near the junction must be equal to zero. Using this fact, write an equation connecting widths of depletion layers $d_n$, $d_p$ and impurities concentrations $N_a$, $N_d$. **[0,5 т.]**
+
+**A.2** Show that the following equation holds for electric field
+
+$$
+\frac{dE_x}{dx} = \frac{\rho}{\varepsilon_0\varepsilon},
+$$
+
+where $\rho$ – volume charge density in the corresponding point. **[0,5 т.]**
+
+**A.3** Find the electric field $E_x(x)$ as a function of $x$. Assume that far from junction the field is equal to $0$. Express the answer in terms of $N_a$, $N_d$, $d_n$, $d_p$, $\varepsilon$, $\varepsilon_0$ and $q_e$. **[1 т.]**
+
+**A.4** Find the electrostatic potential $\varphi(x)$ as a function of $x$. Assume that $\varphi(0)=0$. Express the answer in terms of $N_a$, $N_d$, $d_n$, $d_p$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Determine the potential difference at large distance to the junction $\Delta\varphi = \varphi(x=+\infty) - \varphi(x=-\infty)$. **[1 т.]**
+
+**A.5** Draw a qualitative plot of the potential $\varphi(x)$ as function of $x$. **[0,5 т.]**
+
+**A.6** Actually, the potential difference is determined by the material properties and the temperature. Knowing the potential difference, one can calculate depletion layers widths. Express the widths $d_n$, $d_p$ in terms of $\Delta\varphi$, $N_a$, $N_d$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Calculate their numerical values for $\Delta\varphi = 0.8\ \mathrm{V}$. **[1 т.]**
+
+**A.7** Determine the maximum value of the electric field in the junction $E_{\max}$. Express the answer in terms of $\Delta\varphi$, $N_a$, $N_d$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Calculate its numerical value for $\Delta\varphi = 0.8\ \mathrm{V}$. **[0,5 т.]**
+
 **Part B. Junction with external voltage (5.0 points)**
 
 Now we apply voltage $V$ to the junction (Fig. 2). The voltage is positive if applied to the $p$-type semiconductor. The applied voltage changes energies of electrons and holes in the $p$-type semiconductor, while energies in $n$-type semiconductor are the same. Assume that electrons and holes concentrations $n(x)$ and $p(x)$ obey the Boltzmann distribution:
@@ -83,6 +96,8 @@ If applied voltage $V > 0$, holes move from $p$-type semiconductor to $n$-type, 
 <figcaption>Fig. 2. Voltage applied to pn junction</figcaption>
 </figure>
 
+**B.1** Let $n_{10}$ denote the concentration of electrons in $p$-type semiconductor without external voltage. Similarly let $p_{10}$ denote the concentration of holes in $n$-type semiconductor without external voltage. Determine electron concentration $n_1$ in $p$-type semiconductor and hole concentration $p_1$ in $n$-type semiconductor after the voltage $V$ is applied. Consider region outside of depletion layers, where electric field is zero. Express the answers in terms of $p_{10}$, $n_{10}$, $V$, $T$, $k$ and $q_e$. **[0,5 т.]**
+
 We obtained, that after the voltage is applied, the hole concentration in $n$-type semiconductor and electron concentration in $p$-type semiconductor are different from equilibrium ones. Electrons can move to the vacant places, corresponding to holes. In such process the electron and the hole disappear (recombine). Boltzmann distribution does not take recombination into account. Therefore without diffusion charge carries concentrations change to equilibrium values.
 
 To be specific, consider holes in $n$-type semiconductor outside of depletion layer. Denote the hole concentration by $p_1$, equilibrium concentration without diffusion by $p_{10}$. The rate of concentration change due to recombination can be expressed as
@@ -100,11 +115,19 @@ $$
 where $D_p$ is holes diffusion coefficient.
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '31.5%', '--fig-max': '202px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ispho-2026-theory-t3/p1-fig3.png" alt="Diagram showing two parallel vertical planes at coordinates x and x+Δx, with hole diffusion flux arrows J_p(x) entering the left plane and J_p(x+Δx) entering the right plane, both pointing rightward." width="631" height="548" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ispho-2026-theory-t3/p1-fig3.png" alt="Diagram showing two parallel vertical planes at coordinates x and x+Δx, with hole diffusion flux arrows J_p(x) entering the left plane and J_p(x+Δx) leaving the right plane, both pointing rightward." width="631" height="548" loading="lazy" decoding="async" />
 <figcaption>Fig. 3. Holes balance</figcaption>
 </figure>
 
+**B.2** Consider the volume between the planes with coordinates $x$ and $x+\Delta x$ (Fig. 3). Write down the condition that the holes concentration in this volume does not change. Take into account the holes flux through the two planes and holes recombination. In the limit $\Delta x \to 0$ obtain a differential equation for the concentration deviation from equilibrium value $\Delta p = p_1 - p_{10}$ as a function of $x$. The answer may also include $D_p$ and $\tau_p$. **[1 т.]**
+
+**B.3** Find the distance $L_p$, over which the deviation of holes concentration from equilibrium decreases by $e$ times. Express the answer in terms of $D_p$, $\tau_p$. Compute numerical value for $D_p = 1.0\cdot10^{-3}\ \mathrm{m^2/s}$, $\tau_p = 5.0\cdot10^{-7}\ \mathrm{s}$. **[0,6 т.]**
+
 The characteristic length, over which the hole concentration changes due to recombination, is much larger than the depletion layer width. Therefore we can neglect recombination in depletion layer. The current through the junction can be calculated as a sum of electron current and hole current, independent of each other. To calculate the hole current we can consider $n$-type semiconductor near the depletion layer boundary, where the current is determined by diffusion and hole concentration can be calculated from Boltzmann distribution. The electron current can be found in the same way.
+
+**B.4** Determine the hole concentration $p_1(x)$ in region $x > d_n$ as a function of coordinate (in $n$-type semiconductor outside of the depletion layer). Express the answer in terms of $p_{10}$, $V$, $T$, $L_p$, $d_n$, $k$ and $q_e$. **[0,8 т.]**
+
+**B.5** Determine the density of hole diffusion current $j_p$ at the boundary of depletion layer $x=d_n$. Express the answer in terms of $p_{10}$, $V$, $L_p$, $D_p$, $T$, $k$ and $q_e$. **[0,8 т.]**
 
 The expression for the electron current can be obtained by analogy, if we replace hole concentration by electron concentration $n_{10}$, diffusion coefficient, recombination time and characteristic length by corresponding values for electrons, $D_n$, $\tau_n$ and $L_n$. Equilibrium holes and electrons concentrations are given by
 
@@ -114,45 +137,15 @@ $$
 
 where $n_i$ is concentration of electrons or holes in semiconductor without impurities.
 
-The numerical values of the parameters are:
+**B.6** The junction cross section area is $A$. Derive the expression for the total current $I$ through the junction as a function of applied voltage $V$, semiconductor parameters $N_a$, $N_d$, $\tau_p$, $\tau_n$, $D_p$, $D_n$, $n_i$ and constants $k$, $q_e$. **[0,8 т.]**
+
+**B.7** Draw a qualitative plot of the relation $I(V)$, obtained in previous task. **[0,3 т.]**
+
+The numerical values of the parameters are
 
 - $\tau_n = \tau_p = 5.0\cdot10^{-7}\ \mathrm{s}$;
 - $D_n = 2.5\cdot10^{-3}\ \mathrm{m^2/s}$, $D_p = 1.0\cdot10^{-3}\ \mathrm{m^2/s}$;
 - $A = 1.0\cdot10^{-8}\ \mathrm{m^2}$.
-
-**A.1** Total electric charge near the junction must be equal to zero. Using this fact, write an equation connecting widths of depletion layers $d_n$, $d_p$ and impurities concentrations $N_a$, $N_d$. **[0,5 т.]**
-
-**A.2** Show that the following equation holds for electric field
-
-$$
-\frac{dE_x}{dx} = \frac{\rho}{\varepsilon_0\varepsilon},
-$$
-
-where $\rho$ – volume charge density in the corresponding point. **[0,5 т.]**
-
-**A.3** Find the electric field $E_x(x)$ as a function of $x$. Assume that far from junction the field is equal to $0$. Express the answer in terms of $N_a$, $N_d$, $d_n$, $d_p$, $\varepsilon$, $\varepsilon_0$ and $q_e$. **[1 т.]**
-
-**A.4** Find the electrostatic potential $\varphi(x)$ as a function of $x$. Assume that $\varphi(0)=0$. Express the answer in terms of $N_a$, $N_d$, $d_n$, $d_p$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Determine the potential difference at large distance to the junction $\Delta\varphi = \varphi(x=+\infty) - \varphi(x=-\infty)$. **[1 т.]**
-
-**A.5** Draw a qualitative plot of the potential $\varphi(x)$ as function of $x$. **[0,5 т.]**
-
-**A.6** Actually, the potential difference is determined by the material properties and the temperature. Knowing the potential difference, one can calculate depletion layers widths. Express the widths $d_n$, $d_p$ in terms of $\Delta\varphi$, $N_a$, $N_d$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Calculate their numerical values for $\Delta\varphi = 0.8\ \mathrm{V}$. **[1 т.]**
-
-**A.7** Determine the maximum value of the electric field in the junction $E_{\max}$. Express the answer in terms of $\Delta\varphi$, $N_a$, $N_d$, $\varepsilon$, $\varepsilon_0$ and $q_e$. Calculate its numerical value for $\Delta\varphi = 0.8\ \mathrm{V}$. **[0,5 т.]**
-
-**B.1** Let $n_{10}$ denote the concentration of electrons in $p$-type semiconductor without external voltage. Similarly let $p_{10}$ denote the concentration of holes in $n$-type semiconductor without external voltage. Determine electron concentration $n_1$ in $p$-type semiconductor and hole concentration $p_1$ in $n$-type semiconductor after the voltage $V$ is applied. Consider region outside of depletion layers, where electric field is zero. Express the answers in terms of $p_{10}$, $n_{10}$, $V$, $T$, $k$ and $q_e$. **[0,5 т.]**
-
-**B.2** Consider the volume between the planes with coordinates $x$ and $x+\Delta x$ (Fig. 3). Write down the condition that the holes concentration in this volume does not change. Take into account the holes flux through the two planes and holes recombination. In the limit $\Delta x \to 0$ obtain a differential equation for the concentration deviation from equilibrium value $\Delta p = p_1 - p_{10}$ as a function of $x$. The answer may also include $D_p$ and $\tau_p$. **[1 т.]**
-
-**B.3** Find the distance $L_p$, over which the deviation of holes concentration from equilibrium decreases by $e$ times. Express the answer in terms of $D_p$, $\tau_p$. Compute numerical value for $D_p = 1.0\cdot10^{-3}\ \mathrm{m^2/s}$, $\tau_p = 5.0\cdot10^{-7}\ \mathrm{s}$. **[0,6 т.]**
-
-**B.4** Determine the hole concentration $p_1(x)$ in region $x > d_n$ as a function of coordinate (in $n$-type semiconductor outside of the depletion layer). Express the answer in terms of $p_{10}$, $V$, $T$, $L_p$, $d_n$, $k$ and $q_e$. **[0,8 т.]**
-
-**B.5** Determine the density of hole diffusion current $j_p$ at the boundary of depletion layer $x=d_n$. Express the answer in terms of $p_{10}$, $V$, $L_p$, $D_p$, $T$, $k$ and $q_e$. **[0,8 т.]**
-
-**B.6** The junction cross section area is $A$. Derive the expression for the total current $I$ through the junction as a function of applied voltage $V$, semiconductor parameters $N_a$, $N_d$, $\tau_p$, $\tau_n$, $D_p$, $D_n$, $n_i$ and constants $k$, $q_e$. **[0,8 т.]**
-
-**B.7** Draw a qualitative plot of the relation $I(V)$, obtained in previous task. **[0,3 т.]**
 
 **B.8** Calculate the numerical values of the saturation current $I_\infty$ at large negative voltage, and the value of current $I_1$ for $V = 0.7\ \mathrm{V}$. **[0,2 т.]**
 

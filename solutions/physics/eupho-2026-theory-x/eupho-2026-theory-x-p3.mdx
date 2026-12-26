@@ -5,8 +5,8 @@ title: 'Задача 3. Dry ice hockey'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/EuPhO/2026/eupho-2026-theory-x.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-02T16:36:43.349Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T10:13:45.034Z'
+verifier: 'same-model'
 ---
 
 *Theoretical Problems · 10 т.*
@@ -29,11 +29,11 @@ A puck of radius $r = 10\ \mathrm{mm}$ consists of a disc of dry ice of thicknes
 
 The puck is placed on a horizontal metal plate which is held at a constant temperature $T = T_\mathrm{s} + \Delta T$, and given an initial horizontal velocity $v = 10\ \mathrm{mm/s}$. After a very long time, the horizontal displacement $L$ of the metal disc is measured.
 
-Treat the $\mathrm{CO_2}$ gas as ideal. Assume no tilting of the puck at any moment, all surfaces are perfectly smooth, and the thermal conductivities of the metal, dry ice, and gas satisfy $\kappa_\mathrm{metal} \gg \kappa_\mathrm{ice} \gg \kappa$.
-
 **a)** When $\Delta T$ is sufficiently small, $L$ is negligible and independent of $\Delta T$. However, when $\Delta T$ reaches a critical value $\Delta T_c$, the function $L(\Delta T)$ starts to grow. Estimate $\Delta T_c$. **[2 т.]**
 
 **b)** Estimate the maximal value $L_{\max}$ of the function $L(\Delta T)$. **[8 т.]**
+
+Treat the $\mathrm{CO_2}$ gas as ideal. Assume no tilting of the puck at any moment, all surfaces are perfectly smooth, and the thermal conductivities of the metal, dry ice, and gas satisfy $\kappa_\mathrm{metal} \gg \kappa_\mathrm{ice} \gg \kappa$.
 
 ## Решение
 
@@ -49,7 +49,6 @@ Treat the $\mathrm{CO_2}$ gas as ideal. Assume no tilting of the puck at any mom
 <img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/eupho-2026-theory-x/p3-sol-fig1.png" alt="Side view of the puck hovering above the plate: the metal disc M on top of the dry-ice disc, radius arrow r, gap of width d between the puck and the plate labelled T, pressure p_sat in the gap and p_0 outside, arrow g pointing down." width="943" height="310" loading="lazy" decoding="async" />
 </figure>
 
-![p3-sol-fig1]
 
 **Calculation:** Suppose $\Delta T$ is slightly larger than $\Delta T_c$, so that sublimation occurs but the resulting gap is extremely narrow. Such a narrow layer of $\mathrm{CO_2}$ gas provides negligible thermal insulation between the puck and the disc. Therefore, the temperature of the gas and the lower surface of the puck must be close to $T_s + \Delta T_c$, the temperature of the plate.
 
@@ -79,7 +78,7 @@ In this problem, we must assume there is no sublimation on the upper surface of 
 
 We can estimate $\Delta T_{\mathrm{ice}}$ using the fact that, if sublimation is occurring at the upper surface, then the gas layer there must be at a pressure below the pressure in the bottom layer by $\Delta p_{\mathrm{ice}} \approx \rho h g$, the pressure required to support the dry-ice disc. The temperature difference would then be $\Delta T_{\mathrm{ice}} \approx T_s(RT_s/\mu\lambda)(\Delta p_{\mathrm{ice}}/p_0)$ using (25). But this is only $\Delta T_{\mathrm{ice}} \approx 0.002\ \mathrm{K}$.
 
-### Part b
+#### Part b
 
 **Summary:** As $\Delta T$ increases above $\Delta T_c$, the rate of sublimation increases. More $\mathrm{CO_2}$ gas is created and the gap between the puck and the plate widens. The gas needs to flow out of the gap, and calculating the resulting flow (treating the $\mathrm{CO_2}$ gas as a fluid) will allow us to determine the gap width $d$ as a function of $\Delta T$. When the puck slides, the flow beneath it has a non-zero shear. The viscous force due to this shear is what slows the puck down. If $\Delta T$ is not too large, the viscous friction is large and the puck will come to a stop well before the dry ice has fully sublimated. We will refer to this regime as the 'low-temperature regime', $L \approx L_1(\Delta T)$.
 
@@ -87,7 +86,10 @@ When $\Delta T$ increases, $d$ increases and the viscous friction decreases, whi
 
 We will find that the distance $L(\Delta T)$ is maximised approximately at the value $\Delta T_m$ where the two regimes meet: $L_{\max} \approx L_1(\Delta T_m) = L_2(\Delta T_m)$.
 
-![p3-sol-fig2]
+<figure className="problem-figure problem-figure--sized" style={{'--fig-w': '51.1%', '--fig-max': '327px'}}>
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/eupho-2026-theory-x/p3-sol-fig2-v3.png" alt="Log-log plot of L, m (10^-1 to 10^1) against ΔT, K (10^-1 to above 10^2): red dashed line L1 ~ ΔT^(1/4), blue dashed line L2 ~ ΔT^(-3/4), and a black solid curve with a maximum near ΔT = 10 K lying below both lines." width="1023" height="643" loading="lazy" decoding="async" />
+</figure>
+
 
 **Calculation:** First we estimate $L_2(\Delta T)$ in the high-temperature regime. For this, we need to know the rate of dry-ice sublimation for a given $\Delta T$. Sublimation requires energy; this energy is supplied by a flow of heat from the hotter plate to the cooler dry ice. The heat is conducted through the $\mathrm{CO_2}$ gas in the gap.
 
@@ -114,10 +116,6 @@ Note that this estimate assumes the puck speed does not fall significantly below
 Next we consider the low-temperature regime $0 < \Delta T \ll \Delta T_m$. This regime is easiest to understand if we first discuss what happens when the disc is not given any horizontal velocity.
 
 Without any horizontal velocity, the system is symmetric under rotations about the axis of the puck (axisymmetric). The flow of the $\mathrm{CO_2}$ out from underneath the puck is then radial and axisymmetric. If the dry ice sublimates slowly ($\dot{m}/\rho r^2 h \ll u/r$), the flow will be close to a steady flow at all times (the process is quasi-stationary). It will be useful to estimate the typical speed $u$ of the flow. At steady state, all the $\mathrm{CO_2}$ gas sourced beneath the puck must flow out at the rate that it is created. The rate at which mass flows out through the outer radial edge of the gap (which is a cylindrical surface of surface area $\sim rd$) is $\sim \rho_{\mathrm{CO_2}} u r d$, where $\rho_{\mathrm{CO_2}}$ is the mass density of the $\mathrm{CO_2}$ gas. This must equal $\dot{m}$, so $u \sim \dot{m}/\rho_{\mathrm{CO_2}} r d \sim (\kappa/\rho_{\mathrm{CO_2}}\lambda)(r/d^2)\,\Delta T$ using (28). The density is given by the ideal-gas law $\rho_{\mathrm{CO_2}} \sim \mu p_0/RT_s$, which means
-
-<figure className="problem-figure problem-figure--sized" style={{'--fig-w': '51.1%', '--fig-max': '327px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/eupho-2026-theory-x/p3-sol-fig2-v3.png" alt="Log-log plot of L, m (10^-1 to 10^1) against ΔT, K (10^-1 to above 10^2): red dashed line L1 ~ ΔT^(1/4), blue dashed line L2 ~ ΔT^(-3/4), and a black solid curve with a maximum near ΔT = 10 K lying below both lines." width="1023" height="643" loading="lazy" decoding="async" />
-</figure>
 
 $$
 u \sim \frac{\kappa}{\mu\lambda}\,\frac{RT_s}{p_0}\,\frac{r}{d^2}\,\Delta T. \qquad (31)
@@ -219,7 +217,7 @@ Since $L_1(\Delta T) \sim \Delta T^{1/4}$, there is no elementary analytical for
 - If students obtain an estimate in the mark scheme in a rearranged form (e.g. they write down $\Delta T$ in terms of $d$ instead of $d$ in terms of $\Delta T$), they obtain full credit.
 - For part a) item F and part b) item Q, students who obtain a correct formula but make a mistake when substituting numbers into it receive 0.4 points.
 
-### Marking scheme T3
+#### Marking scheme T3
 
 | **Problem T3 a) 2pts** | | **Pts:** |
 |---|---|---|

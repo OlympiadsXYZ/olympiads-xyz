@@ -5,8 +5,8 @@ title: 'Задача 1. Heat Conduction in a Copper Rod'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/IPhO/2024/ipho-2024-experiment-q4.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-03T04:19:50.034Z'
-verifier: 'single-pass'
+verifiedAt: '2026-12-26T10:13:45.034Z'
+verifier: 'independent'
 ---
 
 *Heat Conduction in a Copper Rod (10 points) · 10 т.*
@@ -25,7 +25,7 @@ In this experiment a 57.0 cm long copper rod with a diameter of 1.20 cm has been
 As shown in Figure 2, 7.0 cm from eachside of the two ends of the rod is insulated by styrofoam. Seven holes have been drilled in the rod at equal distances of 7.0 cm; each hole has a depth of 0.6 cm and a temperature sensor (a thermistor) has been placed inside each drilled hole. These sensors have been numbered 1 through 7, from left to right. A similar sensor, numbered 8, has been placed within the box to monitor the ambient temperature of the box ($\theta_{\mathrm{b}}$).
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '100%', '--fig-max': '657px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-fig2.png" alt="Schematic of the 57.0 cm rod with seven sensor positions spaced 7.0 cm apart, styrofoam insulation blocks of 7.5 cm at both ends containing Heater 2 (left) and Heater 3 (right)." width="2054" height="678" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-fig2.png" alt="Schematic of the 57.0 cm rod with seven sensor positions spaced 7.0 cm apart, end sensors 7.5 cm from the rod ends, styrofoam insulation blocks of 7.0 cm at both ends containing Heater 2 (left) and Heater 3 (right)." width="2054" height="678" loading="lazy" decoding="async" />
 <figcaption>Figure 2: The copper rod and the drilled holes</figcaption>
 </figure>
 
@@ -84,7 +84,7 @@ Where $R_0'$ is a constant, $k_{\mathrm{B}} = 8.61733 \times 10^{-5}\ \mathrm{eV
 3. The digital device AVA was designed by Iranian engineers specifically for this experiment. AVA measures the instantaneous resistances of Thermistors 1 through 7, PT100, and $\theta_{\mathrm{b}}$ or $R_9$. every two seconds. Then, based on the formula 2, reports the temperature of these sensors. However, for Sensor no. 9, only the value of the resistance is displayed. On the left of AVA's monitor, the temperatures of sensors 1 through 7 are displayed in a column. The last row, however, only shows at each instance, either the temperature of sensor 8, or the resistance of Sensor 9 ($R_9$). You can toggle between these two values by pressing the $\theta_{\mathrm{b}} - R_9$ button shown in Figure 5.
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '100%', '--fig-max': '657px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-fig5-native-boundary-20261003-332352cd4516.png" alt="Photo of the AVA-T403 control panel: FAN switch, three HEATER switches, LCD monitor showing sensor temperatures 01–08, PT100 resistance, timer, and status of Fan and Heaters; buttons NEXT, PREV, START STOP, LAP RESET EXIT, and the theta_b–R9 toggle." width="2054" height="1497" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-fig5-native-boundary-20261003-332352cd4516.png" alt="Photo of the AVA-T403 control panel: FAN switch, three HEATER switches, LCD monitor showing sensor temperatures θ1–θ7 and θb, PT100 resistance, timer, and status of Fan and Heaters; buttons NEXT, PREV, START STOP, LAP RESET EXIT, and the theta_b–R9 toggle." width="2054" height="1497" loading="lazy" decoding="async" />
 <figcaption>Figure 5: Start/Stop and Lap buttons. (Further details of keys' functions come as point 3, on the page 4.)</figcaption>
 </figure>
 
@@ -92,7 +92,7 @@ AVA also has a timer, which works very much like any commercial timer: by pressi
 
 The saved data can be seen by repeatedly pressing the Next/Prev button: pressing Prev shows older data, pressing Next shows newer data. All saved data will be erased in case the device is switched off and on. The device will not turn off automatically.
 
-4. As shown in Figure 5, there is one switch for turning the fans on and off ( $\approx$ ) and there are also three switches for turning on the heater ( $\,\wr\,$ $\,\wr\!\wr\,$ $\,\wr\!\wr\!\wr\,$ ). The icon for each switch is stamped below it. The first heater is a 1.95 W heater, the power of second heater is written on the device as shown in Figure 6, and the power of third heater is unknown.
+4. As shown in Figure 5, there is one switch for turning the fans on and off (fan icon) and there are also three switches for turning on the heater ( $\,\wr\,$ $\,\wr\!\wr\,$ $\,\wr\!\wr\!\wr\,$ ). The icon for each switch is stamped below it. The first heater is a 1.95 W heater, the power of second heater is written on the device as shown in Figure 6, and the power of third heater is unknown.
 
 ### Theory
 
@@ -224,6 +224,12 @@ $$
 
 <Spoiler title="Покажи официалното решение">
 
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+
+**Part A: The short copper rod (3.9 points)**
+
 **A.1 (0.2 pt)**
 
 $R_{en} = 110.11 \pm 0.01\ \Omega$ $\theta_{en} = \dfrac{R - R_0}{R_0\alpha}$
@@ -281,7 +287,7 @@ $\theta_{en} = 25.87 \pm 0.03\ {}^\circ\mathrm{C}$
 **A.5 (0.7 pt)**
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '67.4%', '--fig-max': '432px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-sol-fig2.png" alt="Semilog plot of R−Ren (ohm) versus t (s), decaying exponentially from about 9.4 at t=40 s to 3.5 at t=1400 s; fit $y = 10.163473e^{-0.000710x}$, $R^2 = 0.999847$." width="1350" height="1199" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-2024-experiment-q4/p1-sol-fig2.png" alt="Semilog plot of R−Ren (ohm) versus t (s), decaying exponentially from 9.82 at t=40 s to 3.75 at t=1400 s; fit $y = 10.163473e^{-0.000710x}$, $R^2 = 0.999847$." width="1350" height="1199" loading="lazy" decoding="async" />
 <figcaption>A.5 — (R−Ren) vs t with exponential decay fit</figcaption>
 </figure>
 
@@ -319,8 +325,9 @@ $E_g = 0.698 \pm 0.007\ eV$
 
 $\theta_b = 24.41^\circ\mathrm{C}$
 
-| $n$ | $x\,(cm)$ | $\theta_x\,(^\circ\mathrm{C})$ | $(\theta_x - \theta_b)\,(^\circ\mathrm{C})$ | $B^{(1)}e^{\lambda^{(0)}x}\,(^\circ\mathrm{C})$ | $\theta'_x - \theta_b\,(^\circ\mathrm{C})$ |
+| **B.1 (0.4pt)** | | | | **B.5 (0.4pt)** | |
 |-----|-----------|-------------------------------|---------------------------------------------|--------------------------------------------------|---------------------------------------------|
+| $n$ | $x\,(cm)$ | $\theta_x\,(^\circ\mathrm{C})$ | $\theta_x - \theta_b\,(^\circ\mathrm{C})$ | $B^{(1)}e^{\lambda^{(0)}x}\,(^\circ\mathrm{C})$ | $\theta'_x - \theta_b\,(^\circ\mathrm{C})$ |
 | 1 | 0 | 44.61 | 17.23 | 0.27 | 16.96 |
 | 2 | 7 | 39.37 | 11.99 | 0.37 | 11.62 |
 | 3 | 14 | 35.92 | 8.54 | 0.51 | 8.03 |
@@ -337,11 +344,17 @@ $\theta_b = 24.41^\circ\mathrm{C}$
 </figure>
 
 
-**B.3 (0.6 pt)**  **B.4 (0.4 pt)**
+**B.3 (0.6 pt)**
 
-$A^{(0)} = 16.87\ {}^\circ\mathrm{C}$ $B = Ae^{-2\lambda d}$
+$A^{(0)} = 16.87\ {}^\circ\mathrm{C}$
 
-$\lambda^{(0)} = 0.047 \pm 0.005\left(\dfrac{1}{cm}\right)$ $B^{(1)} = 0.266\ {}^\circ\mathrm{C}$
+$\lambda^{(0)} = 0.047 \pm 0.005\left(\dfrac{1}{cm}\right)$
+
+**B.4 (0.4 pt)**
+
+$B = Ae^{-2\lambda d}$
+
+$B^{(1)} = 0.266\ {}^\circ\mathrm{C}$
 
 **B.6 (1.0 pt)**
 

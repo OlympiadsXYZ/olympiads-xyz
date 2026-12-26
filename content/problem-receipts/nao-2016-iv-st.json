@@ -1,7 +1,7 @@
 {
   "paperId": "nao-2016-iv-st",
   "verdict": "pass",
-  "contentHash": "b02b802b841fe1ecbdacdeb4775fbc9eeab505cc1799b99731f55becb22ac0bd",
+  "contentHash": "5553908e5ce3f3af59666a340610a5f37cc2e4a879cd88cbf8506143dd612af7",
   "sourceConversions": {},
   "sourceReadScopes": {},
   "sourceHashes": {
@@ -10,13 +10,13 @@
   },
   "renderDpi": 160,
   "reviewer": {
-    "provider": "mechanical",
-    "model": "single-pass-gates",
-    "requestId": "97414a54ad51a6fab94a01c9946a2835044e56cd9d17d766524ae1392758224a"
+    "provider": "openai",
+    "model": "gpt-6.3-astra",
+    "requestId": "full-check-2026-12/batch-1"
   },
-  "checkedAt": "2026-10-02T22:07:54.926Z",
-  "promptVersion": "v2",
-  "checkerMode": "single-pass",
+  "checkedAt": "2026-12-26T10:13:45.034Z",
+  "promptVersion": "full-check-2026-12",
+  "checkerMode": "full-page-reading",
   "reader": {
     "provider": "agent",
     "model": "gpt-6-astra",
@@ -24,19 +24,14 @@
     "at": "2026-09-30",
     "promptVersion": "v2"
   },
-  "adjudicator": {
-    "provider": "agent",
-    "model": "gpt-6.1-sol",
-    "requestId": "/root/duplicate_reconciliation_sol61"
-  },
+  "adjudicator": null,
   "independence": {
     "independent": false,
     "differentProvider": false,
-    "allowSameModel": true,
-    "separateChecker": false
+    "allowSameModel": true
   },
-  "checkerVerdict": null,
-  "summary": "Same authorized original reader personally read all 14 native NAO2016 question/key pages and all seven unchanged actual final crop bytes. Restore only the literal K8 omitted p4 passage. Historical Astra reader is retained as producer; current Sol reader is the source adjudicator. No independent model checker or lexical-zero claim.",
+  "checkerVerdict": "pass",
+  "summary": "Full reading against the original pages (December 2026). 6 reported differences were confirmed on the page by a second reader and corrected by exact text replacement; no automated check claims more than that.",
   "readerEvidence": {
     "candidateSha256": "97414a54ad51a6fab94a01c9946a2835044e56cd9d17d766524ae1392758224a",
     "reader": {
@@ -336,8 +331,6 @@
   "defects": [],
   "blockers": [],
   "informational": 1,
-  "candidateSha256": "97414a54ad51a6fab94a01c9946a2835044e56cd9d17d766524ae1392758224a",
-  "checkerCandidateSha256": null,
   "composition": {
     "kind": "historical-producer-plus-current-original-source-repair",
     "historicalCanonical": {
@@ -483,5 +476,19 @@
     "qualification": "No new lexical cleanliness claim; actual ordinary schema, math, source, coverage and crop gates run unchanged."
   },
   "promotedAt": "2026-10-03T01:14:21.029Z",
-  "promotedFile": "content\\problems\\astronomy\\NAO\\2016\\nao-2016-iv-st.json"
+  "promotedFile": "content\\problems\\astronomy\\NAO\\2016\\nao-2016-iv-st.json",
+  "corrections": 6,
+  "openItems": {
+    "figureCrops": 0,
+    "manual": 0
+  },
+  "previousReview": {
+    "contentHash": "b02b802b841fe1ecbdacdeb4775fbc9eeab505cc1799b99731f55becb22ac0bd",
+    "reviewer": {
+      "provider": "mechanical",
+      "model": "single-pass-gates",
+      "requestId": "97414a54ad51a6fab94a01c9946a2835044e56cd9d17d766524ae1392758224a"
+    },
+    "checkedAt": "2026-10-02T22:07:54.926Z"
+  }
 }

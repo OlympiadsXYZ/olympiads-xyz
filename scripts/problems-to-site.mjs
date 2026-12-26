@@ -1002,6 +1002,53 @@ export function linkLyrics(text, paper = lyricsPaper) {
   });
 }
 
+// These printed products and equation labels pair as Markdown emphasis, even
+// across answer choices. Limit the escapes to the reviewed prose fields.
+// Preserve every digit, including baseline exponents and literal carets.
+const PRODUCT_CHOICES = new Set(['4', '5', '6', '17', '18', '19']);
+const PRODUCT_SOLUTIONS = new Set([
+  'mosa-2006-2015-p25',
+  'mosa-2006-2015-p30',
+  'mosa-2006-2015-p32',
+  'mosa-2006-2015-p106',
+]);
+export function printedAsterisks(text, id, field) {
+  const choices =
+    id === 'usaaao-2016-i-frst-round-exam-p1' && PRODUCT_CHOICES.has(field);
+  const products = field === 'solution' && PRODUCT_SOLUTIONS.has(id);
+  const references =
+    field === 'solution' && id === 'vserusiyska-2023-iv-ru23-t-p6';
+  if (!(choices || products || references) || !text) return text;
+
+  return outsideFencedCode(text, prose =>
+    prose
+      .split(/(`+[^`]*`+|\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/)
+      .map((s, i, parts) => {
+        if (i % 2) return s;
+        if (choices) {
+          return s.replace(
+            /(^|\s)(\d+\.\d+)\*(?=10\^?\d+(?:\s|[.,]|$))/g,
+            '$1$2\\*'
+          );
+        }
+        if (references) {
+          return s.replace(
+            /((?:из первого|Из второго) уравнения в )\(\*\)(?= находим,| получим )/g,
+            '$1$(*)$'
+          );
+        }
+        // The power in MOSA is a separate math span. In p32 only the
+        // Hubble unit and the following angle lose their literal stars.
+        const angle = id === 'mosa-2006-2015-p32';
+        if (angle) s = s.replace('65 км/с*Мпк', '65 км/с\\*Мпк');
+        if (!/^\$\^\{-?\d+\}\$$/.test(parts[i + 1])) return s;
+        if (angle && !s.endsWith('2.9*10')) return s;
+        return s.replace(/(^|\s)(\d+(?:\.\d+)?)\*(?=10$)/, '$1$2\\*');
+      })
+      .join('')
+  );
+}
+
 function sourceText(text, problem, resolve = () => null) {
   const placed = placeInlineFigures(
     newestInlineCrops(
@@ -2300,7 +2347,11 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
       const shownLabel = displayPartLabel(part.label);
       const label = shownLabel && shownLabel !== '*' ? `**${shownLabel}**` : '';
       const renderPart = (value, prefix, suffix) => {
-        const body = sourceText(value, problem, resolveStatement);
+        const body = sourceText(
+          printedAsterisks(value, problem.id, part.label),
+          problem,
+          resolveStatement
+        );
         return labelledPartText(body, prefix, suffix);
       };
       const placed = plan.slots.get(`parts/${k}/statement`);
@@ -2431,7 +2482,11 @@ export function problemMdx(paper, problem, state, sourceFile, figureOpts = {}) {
     if (sol?.statement || solutionFigures.length) {
       lines.push(
         ...fieldLines('solution/statement', sol?.statement, t =>
-          sourceText(t, problem, resolveSolution)
+          sourceText(
+            printedAsterisks(t, problem.id, 'solution'),
+            problem,
+            resolveSolution
+          )
         )
       );
     }

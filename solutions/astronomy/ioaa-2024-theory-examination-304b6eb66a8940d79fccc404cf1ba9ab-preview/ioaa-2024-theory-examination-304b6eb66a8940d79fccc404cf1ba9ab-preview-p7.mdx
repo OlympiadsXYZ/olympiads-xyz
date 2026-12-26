@@ -5,8 +5,8 @@ title: 'Задача 7. T7. Castaway'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/astronomy/IOAA/2024/ioaa-2024-theory-examination-304b6eb66a8940d79fccc404cf1ba9ab-preview.json'
 verification: 'reviewed'
-verifiedAt: '2026-09-30T07:06:58.411Z'
-verifier: 'single-pass'
+verifiedAt: '2026-12-26T10:13:45.034Z'
+verifier: 'same-model'
 ---
 
 *IOAA 2024 — Theory Examination, English (Official) · 20 т.*
@@ -72,16 +72,16 @@ Common solar-system table: The native solar-system table labels the semi-major-a
 | 1 Jansky | $1\ \mathrm{Jy}=10^{-26}\ \mathrm{W\,m^{-2}\,Hz^{-1}}$ |
 | Hubble constant | $H_0=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$ |
 | Solar luminosity | $L_\odot=3.826\times10^{26}\ \mathrm W$ |
-| Angular diameter of the Sun (from Earth) | $32'$ |
-| Effective temperature of the Sun | $T_{\mathrm{eff}}=5778\ \mathrm K$ |
-| Obliquity of the ecliptic | $23.5^\circ$ |
-| Inclination of the Moon's orbit (to ecliptic) | $5^\circ08'43''$ |
-| Magnitude of full Moon | $-12.74$ |
-| Coordinates of North Ecliptic Pole | $(18^{\mathrm h}00^{\mathrm m}00^{\mathrm s},+66^\circ33'39'')$ |
-| Coordinates of North Galactic Pole | $(12^{\mathrm h}51^{\mathrm m}26^{\mathrm s},+27^\circ07'42'')$ |
-| Sidereal day | $23^{\mathrm h}56^{\mathrm m}04^{\mathrm s}$ |
-| Tropical year | $365.2422$ solar days |
-| Sidereal year | $365.2564$ solar days |
+| Apparent angular diameter of Sun | $\theta_\odot=32'$ |
+| Effective temperature of Sun | $T_{\mathrm{eff},\odot}=5778\ \mathrm K$ |
+| Obliquity of the Ecliptic (Earth) | $\varepsilon=23.5^\circ$ |
+| Inclination of the lunar orbit w.r.t. Ecliptic | $05^\circ08'43''$ |
+| Apparent visual magnitude of full moon | $-12.74$ |
+| North Ecliptic Pole (J2000.0) | $(\alpha_E,\delta_E)=(18^{\mathrm h}00^{\mathrm m}00^{\mathrm s},+66^\circ33'39'')$ |
+| North Galactic Pole (J2000.0) | $(\alpha_G,\delta_G)=(12^{\mathrm h}51^{\mathrm m}26^{\mathrm s},+27^\circ07'42'')$ |
+| 1 sidereal day | $23^{\mathrm h}56^{\mathrm m}04^{\mathrm s}$ |
+| 1 tropical year | $365.2422$ solar days |
+| 1 sidereal year | $365.2564$ solar days |
 
 **Solar Magnitudes**
 
@@ -94,11 +94,11 @@ Common solar-system table: The native solar-system table labels the semi-major-a
 <details>
 <summary>Solar System, Spherical Trigonometry and Calculus</summary>
 
-**Solar System Data**
+**Solar System**
 
-| Object | Radius (km) | Mass (kg) | Semi-major axis (AU) | Orbital eccentricity | Albedo |
+| Object | Mean radius (km) | Mass (kg) | Semi-major axis (AU) | Eccentricity | Albedo |
 |---|---|---|---|---|---|
-| Sun | 695500 | $1.988\times10^{30}$ | n/a | n/a | n/a |
+| Sun | 695500 | $1.988\times10^{30}$ | --- | --- | --- |
 | Mercury | 2440 | $3.301\times10^{23}$ | 0.387 | 0.206 | 0.088 |
 | Venus | 6052 | $4.867\times10^{24}$ | 0.723 | 0.007 | 0.76 |
 | Earth | 6378 | $5.972\times10^{24}$ | 1.000 | 0.016710 | 0.31 |
@@ -109,15 +109,15 @@ Common solar-system table: The native solar-system table labels the semi-major-a
 | Uranus | 25362 | $8.681\times10^{25}$ | 19.189 | 0.047 | 0.30 |
 | Neptune | 24622 | $1.024\times10^{26}$ | 30.070 | 0.009 | 0.29 |
 
-**Spherical Trigonometry**
+**Spherical trigonometry**
 
-Cosine formula:
+Spherical Cosine theorem:
 
 $$
 \cos a=\cos b\cos c+\sin b\sin c\cos A
 $$
 
-Sine formula:
+Spherical Sine theorem:
 
 $$
 \frac{\sin a}{\sin A}=\frac{\sin b}{\sin B}=\frac{\sin c}{\sin C}
@@ -133,24 +133,28 @@ $$
 
 **Calculus**
 
-Chain Rule:
+Chain rule for derivatives:
 
 $$
 \frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}
 $$
 
-Product Rule:
+Product rule for derivatives:
 
 $$
 \frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}
 $$
 
-$$
-\int x^r\,dx=\frac{x^{r+1}}{r+1}+C\qquad(r\ne-1)
-$$
+Power rule for integrals:
 
 $$
-\frac{d}{dx}\ln(x)=\frac1x,\qquad\frac{d}{dx}\tan(x)=\sec^2(x)
+\int x^r\,dx=\frac{x^{r+1}}{r+1}+C\qquad(\text{where }r\ne-1)
+$$
+
+Useful derivatives:
+
+$$
+\frac{d}{dx}\ln(x)=\frac1x\ \text{and}\ \frac{d}{dx}\tan(x)=\sec^2(x)
 $$
 
 </details>
@@ -214,7 +218,7 @@ $$
 $$
 **[3.0]**
 
-**(b)** The angle between positions of the sunrise and the sunset kept increasing daily. After 40 days, this angle was equal to $163^{\circ}$. Estimate the latitude of the island. (13 points)
+**(b)** The angle between positions of the sunrise and the sunset kept increasing daily. After 40 days, this angle was equal to $163^{\circ}$. Estimate the latitude of the island. You may neglect the eccentricity of the Earth's orbit. (13 points)
 
 **Solution:**
 

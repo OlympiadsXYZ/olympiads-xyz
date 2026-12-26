@@ -166,7 +166,7 @@ const resourcesByPaper = {
   'igeo-2016-mmtest': {
     questionFile: 'География/iGeo/2016/MMT/2016MMtest.pdf',
     originalCaveat:
-      'Native red highlights supply the answer letters, without worked explanations. Four movie-dependent questions retain full original slides/posters/icons; movie sequences and soundtracks are absent from the obtained archive packet and have not been read. Q38 choices C/D and red C are recovered from exact original PDF objects beneath its source-authored map overlap; the complete unmodified page is preserved.',
+      'Native red highlights supply the answer letters, without worked explanations. Four movie-dependent questions retain original video posters; movie sequences and soundtracks are absent from the obtained archive packet and have not been read. Q38 choices C/D are recovered from exact original PDF objects beneath its source-authored map overlap; the complete unmodified page is preserved.',
     problemIds: ['igeo-2016-mmtest-p9'],
     remainingNote:
       'Native red highlights supply the answer letters, without worked explanations. Four movie-dependent questions retain full original slides/posters/icons; movie sequences and soundtracks are absent from the obtained archive packet and have not been read. Q38 choices C/D and red C are recovered from exact original PDF objects beneath its source-authored map overlap; the complete unmodified page is preserved. The linked footage matches the archived still. The exact competition edit and audio remain unavailable.',
@@ -195,7 +195,7 @@ const resourcesByPaper = {
   'igeo-2006-mmtquestions-doc': {
     questionFile: 'География/iGeo/2006/MMT/2006MMTquestions.doc',
     originalCaveat:
-      'Most questions refer to photographs, maps, tables and a movie shown on PowerPoint slides during the test; the slides are not in the archive. Only the Google Earth image of question 11 and the three climate graphs of question 28 are printed in the question paper.',
+      'The archive includes the slides in 2006MMTpictures.pdf. The slide for question 30 shows a still image, but the movie is missing. Only the Google Earth image of question 11 and the three climate graphs of question 28 are printed in the question paper.',
     remainingNote:
       'The slide PDF includes the photographs, maps, and tables for the multimedia test. For question 30 it shows a still image. The 20-second movie is unavailable.',
     resources: [
@@ -208,7 +208,7 @@ const resourcesByPaper = {
   'igeo-2006-theory-questions-doc': {
     questionFile: 'География/iGeo/2006/WRT/2006IGEOQuestions.doc',
     originalCaveat:
-      'The Sources booklet and the worksheets (1–4) referred to in the questions and in the marking scheme are not part of this archive file.',
+      'The Sources booklet and worksheets 1–4 are separate documents in the archive. The archive lacks the worked examples for Sections 1 and 3 cited in the marking scheme.',
     resources: [
       {
         label: 'Sources booklet',

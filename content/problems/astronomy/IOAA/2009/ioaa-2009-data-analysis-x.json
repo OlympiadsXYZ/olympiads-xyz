@@ -57,7 +57,7 @@
     {
      "id": "p1-fig1",
      "caption": "Figure 1.1",
-     "alt": "A 50 × 50 pixel CCD image in grey levels on a black background showing five stars as white pixel blobs of different sizes; the star numbers are not visible on the image.",
+     "alt": "A 50 × 50 pixel CCD image in grey levels on a black background showing five stars as white pixel blobs of different sizes; star (1) is at the upper left, (2) at the upper right, (3) near the centre, (4) at the bottom and (5) at the right.",
      "url": "https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ioaa-2009-data-analysis-x/p1-fig1.png",
      "width": 710,
      "height": 716,
@@ -113,10 +113,10 @@
    "difficulty": "Normal",
    "importance": 2,
    "solution": {
-    "statement": "",
+    "statement": "**Solution 1: CCD Image Processing**\n\na) To measure instrumental magnitude we should choose an aperture. Careful investigation of the image, shows that a $5 \\times 5$ pixel aperture is enough to measure $m_I$ for all stars. $m_I$ can be calculated using:\n\n$$m_I = -2.5\\log\\left(\\frac{\\sum_{i=1}^{\\mathrm{N}} \\mathrm{I}_{\\mathrm{i(star)}} - \\mathrm{N}\\bar{\\mathrm{I}}_{\\mathrm{Sky}}}{\\mathrm{Exp}}\\right)$$\n\nwhere $\\mathrm{I}_{\\mathrm{i(star)}}$ is the pixel value for each pixel inside the aperture, N is number of pixels inside the aperture, $\\bar{\\mathrm{I}}_{\\mathrm{Sky}}$ is the average of sky value per pixel taken from dark part of image and Exp is the exposure time. Table (1.4) lists values for $m_I$ and $Zmag$ calculated for all three identified stars.\n\n$$\\bar{\\mathrm{I}}_{\\mathrm{Sky}} = 4.42$$\n\n$$N = 25$$\n\n$$Exp = 450$$\n\nTable (1.4)\n\n| Star | $m_I$ | $m_t$ | $Zmag$ |\n|---|---|---|---|\n| 1 | -3.02 | 9.03 | 12.38 |\n| 3 | -5.85 | 6.22 | 12.40 |\n| 4 | -4.04 | 8.02 | 12.39 |\n\nb) Average $Zmag$ = 12.4\n\nc) Following part (a) for stars 2 and 5, we can calculate true magnitudes ($m_t$) for these stars\n\nTable (1.5)\n\n| Star | $m_I$ | $m_t$ |\n|---|---|---|\n| 2 | -2.13 | 9.93 |\n| 5 | -0.66 | 11.4 |\n\nd) Pixel scale for this CCD is calculated as\n\n$$p = \\frac{pixel\\ size}{focal\\ length} \\times \\frac{180 \\times 3600}{\\pi}$$\n\n$$= 4.30''$$\n\ne) Average sky brightness:\n\n$$m_{sky} = -2.5\\log\\frac{\\bar{\\mathrm{I}}_{\\mathrm{Sky}}}{(Exp)(p)^2} + Zmag$$\n\n$$= 20.6$$\n\nf) To estimate astronomical seeing, first we plot pixel values in x or y direction for one of the bright stars in the image. As plot (1) shows, the FWHM of pixel values which is plotted for star 3, is 1 pixel, hence astronomical seeing is equal to\n\n$$seeing \\cong 4''$$\n\n**CCD Image Problem Marking Scheme**\n\n| Part | Tot. Pts. | Details | Max. | Explanation |\n|---|---|---|---|---|\n| a | 10 | Relation | 2 | Each value: +2 |\n| | | $m_I$ | 6 | $\\bar{I}_{sky}$ (within calculation): +2 |\n| | | $\\bar{I}_{sky}$ | 2 | $m_I$ relation (in calculation) +2 |\n| b | 10 | $Z_{mag}$ | 10 | $3Z_{mag}$ and average, for each less: -2 |\n| c | 10 | $m_t$ | 10 | For each one: +5, for each numerical mistake: -2 |\n| d | 10 | P (pixel Scale) | 10 | |\n| e | 10 | Relation of $m_{sky}$ | 5 | |\n| | | Value of $m_{sky}$ | 5 | |\n| f | 10 | Seeing | 10 | Seeing: +4, Gaussian profile: +3, FWHM: +3 |",
     "figures": [],
     "incomplete": true,
-    "incompleteReason": "The archive has no official solutions file for this paper."
+    "incompleteReason": ""
    },
    "sourceSpans": [
     {
@@ -199,10 +199,10 @@
    "difficulty": "Normal",
    "importance": 2,
    "solution": {
-    "statement": "",
+    "statement": "**Solution 2: Venus**\n\na) The $\\angle SVE$ angle should be calculated from the phase of Venus. Figure 2.1 shows that projected area of Venus disk which is illuminated by the Sun is\n\n$$\\frac{\\pi r^2}{2} + \\frac{\\pi r r'}{2}$$\n\nwhere\n\n$$r' = r\\cos(\\angle SVE)$$\n\nThen,\n\n$$Phase = \\left(\\frac{\\frac{\\pi r^2}{2} + \\frac{\\pi r^2\\cos(\\angle SVE)}{2}}{\\pi r^2}\\right) \\times 100 = \\frac{100}{2}(1 + \\cos(\\angle SVE)) = 100\\cos^2\\left(\\frac{\\angle SVE}{2}\\right)$$\n\nThe angle $\\angle SVE$ is calculated and written in table 2.2, column 2.\n\nb) As in figure 2.1, in $SEV$ triangle we have,\n\n$$\\frac{r_e}{\\sin(\\angle SVE)} = \\frac{r_v}{\\sin(\\angle SEV)}$$\n\n$$r_v = r_e\\frac{\\sin(\\angle SEV)}{\\sin(\\angle SVE)}$$\n\nwhere $r_e$ and $\\angle SEV$ (elongation) is given in table 2.1 then, $r_v$ for all observing dates is calculated and written in table 2.2 column 3.\n\nc)\n\nd) According to the obtained values written in table 2.2 column 3,\n\n$$r_v^{max} = 0.728\\ AU$$\n\n$$r_v^{min} = 0.718\\ AU$$\n\ne) Semi-major axis is\n\n$$a = \\frac{(r_v^{max} + r_v^{min})}{2} = 0.723\\ AU$$\n\nf) Eccentricity could be calculated from both of aphelion and perihelion distances as\n\n$$e = \\frac{r_v^{max} - r_v^{min}}{2a} = 6.92 \\times 10^{-3}$$\n\nTable 2.2\n\n| Column 1: Date | Column 2: SVE (°) | Column 3: Sun - Venus Distance (AU) |\n|---|---|---|\n| 2008-Sep-20 | 39.83 | 0.726 |\n| 2008-Oct-10 | 47.16 | 0.728 |\n| 2008-Oct-20 | 50.80 | 0.728 |\n| 2008-Oct-30 | 54.55 | 0.728 |\n| 2008-Nov-09 | 58.26 | 0.728 |\n| 2008-Nov-19 | 62.10 | 0.728 |\n| 2008-Nov-29 | 66.17 | 0.727 |\n| 2008-Dec-19 | 74.81 | 0.725 |\n| 2008-Dec-29 | 79.63 | 0.723 |\n| 2009-Jan-18 | 90.57 | 0.721 |\n| 2009-Feb-07 | 104.83 | 0.719 |\n| 2009-Feb-17 | 114.08 | 0.718 |\n| 2009-Feb-27 | 125.59 | 0.719 |\n| 2009-Mar-19 | 157.52 | 0.721 |\n\n**Venus Problem Marking Scheme**\n\n| part | Tot. Pts | Details | Max |\n|---|---|---|---|\n| a | 16 | Angle derivation | 6 |\n| | | Calculation of $\\angle SVE$ | 10 |\n| b | 14 | Relation | 4 |\n| | | Sun-Venus distance | 10 |\n| c | 6 | Plotting Sun-Venus distance | 6 |\n| d | 8 | Perihelion | 4 |\n| | | Aphelion | 4 |\n| e | 8 | a (relation) | 4 |\n| | | a (value) | 4 |\n| f | 8 | e (relation) | 4 |\n| | | e (value) | 4 |\n\n**Note:** reported numbers in table 2 are not acceptable if they are out of 0.75 and 1.25 times of designer answer.",
     "figures": [],
     "incomplete": true,
-    "incompleteReason": "The archive has no official solutions file for this paper."
+    "incompleteReason": ""
    },
    "sourceSpans": [
     {
