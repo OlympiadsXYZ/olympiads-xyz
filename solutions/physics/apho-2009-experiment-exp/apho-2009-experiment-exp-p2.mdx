@@ -5,8 +5,8 @@ title: 'Задача 2. Oscillation of Water-Filled Vessel'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/APhO/2009/apho-2009-experiment-exp.json'
 verification: 'reviewed'
-verifiedAt: '2026-09-26T06:08:32.719Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T13:16:14.793Z'
+verifier: 'same-model'
 ---
 
 *Experimental competition, 28 April 2009*
@@ -156,12 +156,169 @@ $$
 
 </ProblemSection>
 
+## Отговори
+
+<Spoiler title="Покажи отговорите">
+
+- Section I: $m_1 = \rho\pi\left(2Rt-t^2\right)L$, $m_2 = \rho\pi\left(0.6\,\mathrm{cm}\right)R^2$, $m_3 = \pi\left(R-t\right)^2L$, $M = m_1+2m_2+m_3$, $I_{\mathrm{y}} = \frac{1}{2}m_1\left[R^2+\left(R-t\right)^2\right]+2\left[\frac{1}{2}m_2R^2\right]$. Section II: a) $t = 0.62\ \mathrm{cm} \pm 0.02\ \mathrm{cm}$, $m_1 = 184\pm5\ \mathrm{g}$, $m_2 = 31.8\pm0.2\ \mathrm{g}$, $m_3 = 89\pm2\ \mathrm{g}$, $M = 337\pm6\ \mathrm{g}$; b) $I_{\mathrm{x}}^{\mathrm{Exp}} = 3036\ \mathrm{g\,cm^2} \pm 94\ \mathrm{g\,cm^2}$, $I_{\mathrm{x}}^{\mathrm{Theo}} = 3261\ \mathrm{g\,cm^2} \pm 68\ \mathrm{g\,cm^2}$; c) $\Delta I_{\mathrm{x}} = 225\ \mathrm{g\,cm^2}$, the difference is probably significant; the percentage of the water that takes part in the oscillation is $\approx 28.5\%$.
+
+</Spoiler>
+
 ## Решение
 
-<Warning title="Непълно решение">
-В архива няма официално решение на тази задача.
-</Warning>
+<Spoiler title="Покажи официалното решение">
+
+**Section I**
+
+i)
+
+$$
+m_1 = \rho\pi\left[R^2-\left(R-t\right)^2\right]L = \rho\pi\left(2Rt-t^2\right)L \qquad (i)
+$$
+
+ii)
+
+$$
+m_2 = \rho\pi\left(0.6\,\mathrm{cm}\right)R^2 \qquad (ii)
+$$
+
+iii)
+
+$$
+m_3 = \pi\left(R-t\right)^2 L \qquad (iii)
+$$
+
+iv)
+
+$$
+M = m_1+2m_2+m_3 \qquad (iv)
+$$
+
+v) Water, as an **ideal** fluid, does not take part in the oscillatory motion of the water-filled vessel. We therefore shall not include contribution of water in the expressions for the moments of inertia.
+
+$$
+I_{\mathrm{y}} = \frac{1}{2}m_1\left[R^2+\left(R-t\right)^2\right]+2\left[\frac{1}{2}m_2R^2\right] \qquad (v)
+$$
+
+$\ell = 35.6\ \mathrm{cm}$, $g = 978\ \mathrm{cm\,s^{-2}}$, $a = R = 2.5\ \mathrm{cm}$, $\rho = 2.70\ \mathrm{g\,cm^{-3}}$, $h = 9.2\ \mathrm{cm}$, $L = 9.2-1.2 = 8.0\ \mathrm{cm}$
+
+$$
+m_1 = 339.3t-67.86t^2\ \ \mathrm{g},
+$$
+
+$$
+m_2 = 31.8\ \ \mathrm{g},
+$$
+
+$$
+m_3 = 157.1-125.7t+25.13t^2\ \ \mathrm{g},
+$$
+
+$$
+M = 220.7+213.6t-42.73t^2\ \ \mathrm{g}
+$$
+
+$$
+I_{\mathrm{y}} = 198.8+2121t-1273t^2+339.3t^3-33.93t^4
+$$
+
+**Section II**
+
+**a)**
+
+$$
+T_{\mathrm{y}} = 2\pi\sqrt{\frac{\ell}{g}\cdot\frac{I_{\mathrm{y}}}{Ma^2}} \qquad (vi)
+$$
+
+Time for 50 oscillations is 43.3 s, hence
+
+$$
+T_{\mathrm{y}} = 0.866\ \mathrm{s} \pm 0.004\ \mathrm{s}
+$$
+
+Substituting these values into equation (vi), we get
+
+$$
+t^4-10t^3+33.42t^2-41.97t+15.36 = 0 \qquad (vii)
+$$
+
+The solution of (vii), by numerical iteration, is $t = 0.62\ \mathrm{cm} \pm 0.02\ \mathrm{cm}$
+
+(The error can be estimated from a repeat of the procedure or a differential equation for $dT$ and $dt$)
+
+Hence, we get
+
+$$
+m_1 = 184\pm5\ \ \mathrm{g},
+$$
+
+$$
+m_2 = 31.8\pm0.2\ \ \mathrm{g},
+$$
+
+$$
+m_3 = 89\pm2\ \ \mathrm{g},
+$$
+
+$$
+M = 337\pm6\ \ \mathrm{g}.
+$$
+
+**b)**
+
+$$
+T_{\mathrm{x}} = 2\pi\sqrt{\frac{\ell}{g}\cdot\frac{I_{\mathrm{x}}}{Ma^2}} \qquad (viii)
+$$
+
+$\ell = 33.6\ \mathrm{cm}$, $a = \dfrac{h}{2} = \dfrac{9.2}{2} = 4.6\ \mathrm{cm}$
+
+Time for 50 oscillations is 38.0 s $\pm$ 0.2 s, hence
+
+$$
+T_{\mathrm{x}} = 0.760\ \mathrm{s} \pm 0.004\ \mathrm{s}
+$$
+
+And from $T_{\mathrm{x}} = 2\pi\sqrt{\dfrac{\ell}{g}\cdot\dfrac{I_{\mathrm{x}}}{Ma^2}}$ where $\ell = 33.6\ \mathrm{cm}$, $a = \dfrac{h}{2} = \dfrac{9.2}{2} = 4.6\ \mathrm{cm}$, $g = 978\ \mathrm{cm\,s^{-2}}$, $M = 337\ \mathrm{g}$, we get
+
+$$
+I_{\mathrm{x}}^{\mathrm{Exp}} = 3036\ \mathrm{g\,cm^2} \pm 94\ \mathrm{g\,cm^2}
+$$
+
+Also
+
+$$
+I_{\mathrm{x}}^{\mathrm{Theo}} = 3261\ \mathrm{g\,cm^2} \pm 68\ \mathrm{g\,cm^2}
+$$
+
+**c)**
+
+$$
+\Delta I_{\mathrm{x}} = I_{\mathrm{x}}^{\mathrm{Theo}} - I_{\mathrm{x}}^{\mathrm{Exp}} = 225\ \ \mathrm{g\,cm^2}
+$$
+
+The experimental value $I_{\mathrm{x}}^{\mathrm{Exp}}$ is smaller than $I_{\mathrm{x}}^{\mathrm{Theo}}$ by 225 g cm$^2$.
+
+This difference is probably significant and it is due to low viscosity of water. The mass of water in the middle section does not take part in the oscillatory motion of the vessel.
+
+$\Delta I_x$ can be estimated to be due to a stationary cylindrical portion of water in the middle.
+
+$$
+\Delta I_x = \pi(R-t)^2 L_{\mathit{water}}\left(\frac{{L_{\mathit{water}}}^2}{12}+\frac{(R-t)^2}{4}\right)
+$$
+
+$$
+L_{\mathit{water}} \approx 5.7\ \mathrm{cm}
+$$
+
+This corresponds to the water mass of $\approx 63.8\ \mathrm{g}$
+
+The percentage of the water that takes part in the oscillation is $\approx 28.5\%$
+
+
+</Spoiler>
 
 ---
 
 Оригинал в Архива: [exp.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp.pdf#page=5)
+· официални решения: [exp1_sol.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp1_sol.pdf)
+· допълнителни данни: [exp2_sol.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp2_sol.pdf)

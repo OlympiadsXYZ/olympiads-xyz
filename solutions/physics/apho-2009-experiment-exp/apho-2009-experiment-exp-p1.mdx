@@ -5,8 +5,8 @@ title: 'Задача 1. The Earth’s Horizontal Magnetic Field'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/APhO/2009/apho-2009-experiment-exp.json'
 verification: 'reviewed'
-verifiedAt: '2026-09-26T06:08:32.719Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T13:16:14.793Z'
+verifier: 'same-model'
 ---
 
 *Experimental competition, 28 April 2009*
@@ -127,12 +127,142 @@ By reversing the connection **at the power supply**, find the equilibrium positi
 
 </ProblemSection>
 
+## Отговори
+
+<Spoiler title="Покажи отговорите">
+
+- Section II: the period is constant for length of string $\geq$ 10 cm. Section III: distance between magnet and platform $14.0\pm0.5\ \mathrm{cm}$; a) $B_{\mathrm{H}} = 0.39\pm0.04\ \mathrm{G}$, $m = 1.68\pm0.09\ \mathrm{A\,m^2}$; b) $B_{\mathrm{H}} = 0.30\pm0.01\ \mathrm{G}$; c) $x_0 = 31.0\pm0.2\ \mathrm{cm}$, $B_{\mathrm{H}} = 0.31\pm0.01\ \mathrm{G}$
+
+</Spoiler>
+
 ## Решение
 
-<Warning title="Непълно решение">
-В архива няма официално решение на тази задача.
-</Warning>
+<Spoiler title="Покажи официалното решение">
+
+**Section I**
+
+<figure className="problem-figure problem-figure--sized" style={{'--fig-w': '86.7%', '--fig-max': '555px'}}>
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/apho-2009-experiment-exp/p1-sol-fig1.png" alt="Sketch of a square coil of side a carrying current i, with the X axis from its centre O to point P at distance x. A line of length d joins the midpoint of the top side, a/2 above O, to P; the angle φ is marked between this line and the vertical and, at P, between an arrow and the X axis." width="1735" height="614" loading="lazy" decoding="async" />
+</figure>
+
+
+At O, the centre of coil, the magnetic field for a single turn is
+
+$$
+B_{\mathrm{O}} = 4\times\frac{\mu_0 i}{2\pi\left(\dfrac{a}{2}\right)}\,\frac{\left(a/2\right)}{\sqrt{\left(\dfrac{a}{2}\right)^2+\left(\dfrac{a}{2}\right)^2}} = \frac{2\sqrt{2}\mu_0 i}{\pi a}.
+$$
+
+At P, the horizontal magnetic field is
+
+$$
+B_{\mathrm{PX}} = 4\,\frac{\mu_0 i}{2\pi d}\,\frac{\left(a/2\right)}{\sqrt{d^2+\left(\dfrac{a}{2}\right)^2}}\cos\phi\,.
+$$
+
+[0.3 point]
+
+From Fig. 1 we have $d = \sqrt{x^2+\left(\dfrac{a}{2}\right)^2}$ and $\cos\phi = \dfrac{\left(a/2\right)}{\sqrt{x^2+\left(\dfrac{a}{2}\right)^2}}$. [0.2 point]
+
+Then, for a square coil of $N$ turns [0.2 point]
+
+$$
+B_{px} = \left(\frac{2\mu_0 iN}{\pi}\right)\cdot\frac{a/2}{\sqrt{x^2+2\left(\dfrac{a}{2}\right)^2}}\cdot\frac{a/2}{\left(x^2+\left(\dfrac{a}{2}\right)^2\right)}
+$$
+
+or
+
+$$
+B_{px} = \left(\frac{\mu_0 a^2 iN}{2\pi}\right)\left[\frac{1}{\left(x^2+\left(\dfrac{a}{2}\right)^2\right)\sqrt{x^2+2\left(\dfrac{a}{2}\right)^2}}\right]
+$$
+
+[0.3 point]
+
+which becomes $B_{\mathrm{O}} = \dfrac{2\sqrt{2}\mu_0 iN}{\pi a}$ as $x=0$.
+
+**Section II**
+
+Measurements to justify that we can ignore the torsion of the string.
+
+| length of string (cm) | time for 10 oscillations (sec) |
+|:---:|:---:|
+| 2 | 9.38 |
+| 4 | 9.69 |
+| 6 | 9.90 |
+| 8 | 10.13 |
+| 10 | 10.13 |
+| 12 | 10.22 |
+| 14 | 10.12 |
+| 25 | 10.12 |
+
+(Note that this data is from a different magnet used in Section III.)
+
+We can see that the period is constant for length of string $\geq$ 10 cm.
+
+**Section III**
+
+The distance between the center of the magnet and the top surface of the platform for Part a), b) and c) is $14.0\pm0.5\ \mathrm{cm}$.
+
+**a) Coil’s magnetic field and Earth’s horizontal magnetic field are in the same direction**
+
+Since the coil’s magnetic field $\left(B\right)$ and Earth’s magnetic field $\left(B_{\mathrm{H}}\right)$ are in the same direction, from $T = 2\pi\sqrt{\dfrac{I}{mB}}$ we have $\dfrac{1}{T^2} = \beta B+\beta B_{\mathrm{H}}$ where $\beta = \dfrac{m}{4\pi^2 I}$ By plotting linear graph of $\dfrac{1}{T^2}$ and $B$ we can find $B_{\mathrm{H}}$ from its slope and intercept.
+
+Measurement of 20 oscillations at different distances from coil, we get the result as in table.
+
+| $x$ (cm) | time for 20 oscillation (sec) |  | period $T$ (sec) | $B\left(\times10^{-4}\,\mathrm{T}\right)$ | $1/T^2$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 10 | 7.44 | 7.35 | 0.370 | 2.878 | 7.305 |
+| 12 | 8.19 | 8.13 | 0.408 | 2.259 | 5.998 |
+| 14 | 8.87 | 8.91 | 0.443 | 1.773 | 5.088 |
+| 15 | 9.5 | 9.62 | 0.478 | 1.573 | 4.377 |
+| 17 | 9.91 | 9.97 | 0.497 | 1.245 | 4.048 |
+| 18 | 10.43 | 10.35 | 0.518 | 1.111 | 3.734 |
+| 19 | 11.47 | 11.31 | 0.569 | 0.994 | 3.085 |
+| 20 | 11.78 | 11.81 | 0.591 | 0.891 | 2.866 |
+| 21 | 12.41 | 12.34 | 0.619 | 0.801 | 2.613 |
+| 23 | 13.41 | 13.4 | 0.671 | 0.652 | 2.222 |
+| 25 | 14.22 | 14.28 | 0.714 | 0.535 | 1.964 |
+
+<figure className="problem-figure problem-figure--sized" style={{'--fig-w': '100%', '--fig-max': '645px'}}>
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/apho-2009-experiment-exp/p1-sol-fig2.png" alt="Graph of 1/T² (in s⁻²) against B (in units of 10⁻⁴ T) with eleven data points and a fitted straight line labelled y = 2.281x + 0.8856." width="2015" height="1007" loading="lazy" decoding="async" />
+</figure>
+
+
+From graph we have:
+
+slope $\beta = (2.281\pm0.063)\times10^{4}\quad \mathrm{s^{-2}/T}$
+
+intercept $\beta B_{\mathrm{H}} = 0.886\pm0.076\quad \mathrm{s^{-2}}$
+
+The value of Earth’s magnetic field is
+
+$$
+B_{\mathrm{H}} = \frac{0.8856}{2.281\times10^{4}} = 0.39\times10^{-4}\ \mathrm{T} = 0.39\pm0.04\ \mathrm{G}
+$$
+
+The magnetic moment of magnet is $m = \beta^2 4\pi^2 M\left(\dfrac{L^2}{12}+\dfrac{r^2}{4}\right) = 1.68\pm0.09\ \mathrm{A\,m^2}$
+
+**b) Earth’s magnetic field only**
+
+Time for 30 oscillations: 36.28, 36.25, 36.24 s.
+
+Averaged period $T_E = 1.209\pm0.001\ \mathrm{s}$
+
+$$
+B_{\mathrm{H}} = \frac{1}{{T_E}^2\beta} = \frac{1}{1.21^2\times2.281\times10^{-4}} = 0.30\pm0.01\,\mathrm{G}
+$$
+
+**c) Coil’s magnetic field and Earth’s horizontal magnetic field are in opposite directions**
+
+The equilibrium (neutral) position $x_0 = 31.0\pm0.2\ \mathrm{cm}$.
+
+$$
+B_{\mathrm{H}} = \left(\frac{\mu_0 a^2 iN}{2\pi}\right)\left[\frac{1}{\left({x_0}^2+\left(\dfrac{a}{2}\right)^2\right)\sqrt{{x_0}^2+2\left(\dfrac{a}{2}\right)^2}}\right] = 0.31\pm0.01\,\mathrm{G}
+$$
+
+
+</Spoiler>
 
 ---
 
 Оригинал в Архива: [exp.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp.pdf#page=1)
+· официални решения: [exp1_sol.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp1_sol.pdf#page=1)
+· допълнителни данни: [exp2_sol.pdf](https://www.olympiads.xyz/archive/physics/%D0%A1%D1%8A%D1%81%D1%82%D0%B5%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F/APhO/2009/Experiment/exp2_sol.pdf)
