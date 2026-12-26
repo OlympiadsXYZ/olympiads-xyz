@@ -30,6 +30,7 @@ transcribed them from the page images and a second one checked them.
 | 3     | 91a87a517d | 607    |
 | 4     | 67a1fc6f82 | 28     |
 | 5     | 4125f53619 | 10     |
+| 6     | this one   | 67     |
 
 ## How the repairs were checked
 
@@ -37,14 +38,31 @@ transcribed them from the page images and a second one checked them.
   was looked at by hand.
 - Every new picture was looked at next to its page before upload. Old picture
   files stay in the store.
-- The changed passages of batches 1 and 3 were read again against the pages.
-  Batch 1 had one wrong sign and some wrong "incomplete solution" warnings; both
-  were corrected in batch 3. Batch 3 had nine small wording slips, corrected
-  before publishing. Batch 2 was spot-checked.
+- Batch 3 was read again against the pages before it was pushed: nine small
+  wording slips, corrected before publishing. Batches 1 and 2 were pushed after
+  a check of samples only. The sample of batch 1 showed one wrong sign and some
+  wrong "incomplete solution" warnings, corrected in batch 3.
+- Because of that, all remaining changed texts of batches 1 and 2 (4,713) were
+  read again against the pages after publishing. Two of them were wrong: five
+  printed capital Deltas had been removed in icho-1992-theory (6.2) and
+  icho-1998-theory-volume2-tasks-1-3 (3.13). About 110 small remarks came up as
+  well. Batch 6 corrects them.
 - Before each push: schema, source coverage, navigation, language editions,
   generator, unit and page tests.
 - After each push: workflows, deploy commit, Vercel, and a sample of changed
   pages compared with the live site.
+
+## Page images without capital Deltas
+
+`pdftoppm` on the Mac draws the letter Delta of the font Symbol as a blank, and
+bold and italic as plain text, when a PDF does not contain its fonts. That is
+how the five Deltas were lost. For such PDFs use another renderer (MuPDF) or
+check the text layer. All 739 Deltas that such pages print in 48 papers (IChO
+and BelPhO 2012-2013) were then compared with the published text by two readers
+each: apart from the five, the signs were there. Three terms missing in formulas
+and two notation slips were found on the way and are corrected in batch 6. Of 20
+places where bold or italic had been removed, one was wrong (icho-1999-theory,
+"Cya").
 
 ## Still open
 
