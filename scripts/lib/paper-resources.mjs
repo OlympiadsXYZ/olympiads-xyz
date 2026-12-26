@@ -318,7 +318,7 @@ const resourcesByPaper = {
   'igeo-2017-experiment-fieldwork-2': {
     questionFile: 'География/iGeo/2017/FWE/2/FIELDWORK 2.pdf',
     originalCaveat:
-      'The tasks refer to Table 1 and Maps 4, 5 and 6 of a separate Resource Booklet, which is not part of this document.',
+      'Table 1, the maps and the texts in the notes come from the separate Resource Booklet of this exercise.',
     resources: [
       {
         label: 'Fieldwork Exercise 2 resource booklet (Maps 4–6 and Table 1)',

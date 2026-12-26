@@ -5,8 +5,8 @@ title: 'Задача 1. Reflection and refraction of light'
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/RMPh/2017/rmph-2017-theory-q1eng.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-02T18:00:18.526Z'
-verifier: 'single-pass'
+verifiedAt: '2026-12-26T12:44:00.738Z'
+verifier: 'independent'
 ---
 
 *Romanian Master of Physics 2017*
@@ -204,7 +204,7 @@ We will demonstrate later (see Note below) that $dr'=-dr$.
 Now, let us determine the angle between the two emergent rays of light, namely $\varepsilon\equiv di'$, obtaining
 
 $$
-\varepsilon=\frac{\sin r}{\cos i}\,dn+n\frac{\cos r}{\cos i}(-dr),\qquad dr=-\tan r\frac{dn}{n}.
+\varepsilon=\frac{\sin r}{\cos i}\,dn+n\frac{\cos r}{\cos i}(-dr)\quad\text{with}\quad dr=-\operatorname{tg}r\frac{dn}{n}.
 $$
 
 The final result is
@@ -226,7 +226,7 @@ Numerically: $\varepsilon=5.1\cdot10^{-4}\ \mathrm{rad}$ (or $1.7'$). **(0.25 p)
 ### A3
 
 $$
-y=f_{ob}\tan\varepsilon\approx\varepsilon f_{ob}=2\left(\frac{dn}{n}\right)f_{ob}\sqrt{\frac{3n+1}{n-1}}.
+y=f_{ob}\operatorname{tg}\varepsilon\approx\varepsilon f_{ob}=2\left(\frac{dn}{n}\right)f_{ob}\sqrt{\frac{3n+1}{n-1}}.
 $$
 
 Numerically: $y=0.20\ \mathrm{mm}$. **(0.50 p)**
@@ -249,7 +249,7 @@ $$
 
 Electromagnetic optics proves that, besides being totally reflected, the incident light beam also penetrates the less refringent medium as an *evanescent wave*.
 
-The characteristics of the reflected and the refracted light beams depend on the angle of incidence, as well as on the orientation of the electric field of the light wave (called *polarization*). For simplicity, let us consider that the electric field intensity is perpendicular on the incidence plane, as represented in Fig. 2. The indices $i$, $r$, and $t$ refer to the incident, reflected and transmitted properties of light waves while $\vec{k}$ is the wave vector, giving the light propagation orientation. Moreover, $\hat{x}$, $\hat{y}$ and $\hat{z}$ are the unit vectors of the chosen Cartesian reference frame.
+The characteristics of the reflected and the refracted light beams depend on the angle of incidence, as well as on the orientation of the electric field of light wave (called polarization). For simplicity, let us consider that the electric field intensity is perpendicular on the incidence plane, as represented in Fig. 2. The indices $i$, $r$, and $t$ refer to the incident, reflected and transmitted properties of light wave, while $\vec{k}$ is the wave vector, giving the light propagation orientation. Moreover, $\hat{x}$, $\hat{y}$ and $\hat{z}$ are the unit vectors of the chosen Cartesian reference frame.
 
 **Physical note:** The perturbation produced by a plane, monochromatic wave in a point in space at a certain moment of time can be written as $\vec{E}(\vec{r},t) = \vec{E}_0 \cos(\omega t - \vec{k}\cdot\vec{r})$, or, to simplify calculations, in the complex form $\vec{e}(\vec{r},t) = \vec{E}_0 e^{i(\omega t - \vec{k}\cdot\vec{r})}$, where $i = \sqrt{-1}$, and then taking only the real part of the result.
 
@@ -286,11 +286,15 @@ $$
 n_1\sin\theta_1=n_2\sin\theta_2,
 $$
 
+then
+
 $$
 \cos\theta_2=\pm\sqrt{1-\sin^2\theta_2}=\pm\sqrt{1-\frac{n_1^2}{n_2^2}\sin^2\theta_1}=\pm i\sqrt{\frac{n_1^2}{n_2^2}\sin^2\theta_1-1},
 $$
 
-because $\theta_1>l$, under these conditions the electric field of the transmitted wave can be written as
+because $\theta_1>l$.
+
+Under these conditions the electric field of the transmitted wave can be written as
 
 $$
 \vec e_t(\vec r,t)=\vec E_{0t}e^{\pm k_tz\sqrt{(n_1^2/n_2^2)\sin^2\theta_1-1}}e^{i(\omega t-k_ty(n_1/n_2)\sin\theta_1)}.
@@ -324,7 +328,13 @@ $$
 
 ### B2.3. The phase speed of the evanescent wave
 
-Considering the phase of the evanescent wave, its phase speed is
+Considering the phase of the evanescent wave,
+
+$$
+\varphi=\omega t-k_ty\frac{n_1}{n_2}\sin\theta_1
+$$
+
+its phase speed is
 
 $$
 v_e=\frac{\omega}{k_t(n_1/n_2)\sin\theta_1}=\frac{\omega}{k_i\sin\theta_1}=\frac{v_1}{\sin\theta_1},
@@ -353,7 +363,13 @@ $$
 For any complex number of the same form we can write
 
 $$
-\frac{a+ib}{a-ib}=\frac{\sqrt{a^2+b^2}\,e^{i\varphi_0}}{\sqrt{a^2+b^2}\,e^{-i\varphi_0}}=e^{2i\varphi_0},\qquad \tan\varphi_0=\frac ba.
+\frac{a+ib}{a-ib}=\frac{\sqrt{a^2+b^2}\,e^{i\varphi_0}}{\sqrt{a^2+b^2}\,e^{-i\varphi_0}}=e^{2i\varphi_0},
+$$
+
+where
+
+$$
+\tan\varphi_0=\frac ba.
 $$
 
 In conclusion $E_{0r}=e^{2i\varphi_0}E_{0i}$, where
