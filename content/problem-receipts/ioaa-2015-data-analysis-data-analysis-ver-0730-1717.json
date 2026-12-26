@@ -1,7 +1,7 @@
 {
   "paperId": "ioaa-2015-data-analysis-data-analysis-ver-0730-1717",
   "verdict": "pass",
-  "contentHash": "a0ab1eedeb938418eaa8021fb03db82e90570a26d3211110d5a7b652427b2aa4",
+  "contentHash": "ccea3358abc19c194a10524e30b1cbffb68078d8461729dfcb03fffdc6d5c39a",
   "sourceConversions": {},
   "sourceReadScopes": {},
   "sourceHashes": {
@@ -10,13 +10,13 @@
   },
   "renderDpi": 220,
   "reviewer": {
-    "provider": "mechanical",
-    "model": "single-pass-gates",
-    "requestId": "c1ba4f6bd2fcd47f9ea0c366698adfc3e516471f31da0c8bf2505ac2eea3d713"
+    "provider": "anthropic",
+    "model": "claude-opus-5-6",
+    "requestId": "full-check-2026-12/batch-8"
   },
-  "checkedAt": "2026-10-02T18:00:15.252Z",
-  "promptVersion": "v1",
-  "checkerMode": "single-pass",
+  "checkedAt": "2026-12-26T19:37:13.391Z",
+  "promptVersion": "full-check-2026-12",
+  "checkerMode": "full-page-reading",
   "reader": {
     "provider": "zai",
     "model": "glm-5.3-flash",
@@ -24,19 +24,14 @@
     "at": "2026-09-13",
     "promptVersion": "v1"
   },
-  "adjudicator": {
-    "provider": "agent",
-    "model": "gpt-6.1-sol",
-    "requestId": "/root/duplicate_reconciliation_sol61"
-  },
+  "adjudicator": null,
   "independence": {
-    "independent": false,
-    "differentProvider": false,
-    "allowSameModel": true,
-    "separateChecker": false
+    "independent": true,
+    "differentProvider": true,
+    "allowSameModel": false
   },
-  "checkerVerdict": null,
-  "summary": "Composed source repair: current original reader personally read all registered native pages once. figuresInspected is explicitly aggregate exact historical plus actual current crop coverage, not a claim the current reader freshly inspected historical crop bytes. Historical canonical/portable receipt components remain hash-bound; no separate model checker.",
+  "checkerVerdict": "pass",
+  "summary": "Full reading against the original pages (December 2026). 18 reported differences were confirmed on the page by a second reader and corrected by exact text replacement; no automated check claims more than that.",
   "readerEvidence": {
     "candidateSha256": "c1ba4f6bd2fcd47f9ea0c366698adfc3e516471f31da0c8bf2505ac2eea3d713",
     "reader": {
@@ -631,8 +626,6 @@
   "defects": [],
   "blockers": [],
   "informational": 0,
-  "candidateSha256": "c1ba4f6bd2fcd47f9ea0c366698adfc3e516471f31da0c8bf2505ac2eea3d713",
-  "checkerCandidateSha256": null,
   "composition": {
     "kind": "historical-producer-plus-current-original-source-repair",
     "historicalCanonical": {
@@ -1008,5 +1001,19 @@
   },
   "sourceGaps": [],
   "promotedAt": "2026-10-02T19:50:48.068Z",
-  "promotedFile": "content\\problems\\astronomy\\IOAA\\2015\\ioaa-2015-data-analysis-data-analysis-ver-0730-1717.json"
+  "promotedFile": "content\\problems\\astronomy\\IOAA\\2015\\ioaa-2015-data-analysis-data-analysis-ver-0730-1717.json",
+  "corrections": 18,
+  "openItems": {
+    "figureCrops": 0,
+    "manual": 0
+  },
+  "previousReview": {
+    "contentHash": "a0ab1eedeb938418eaa8021fb03db82e90570a26d3211110d5a7b652427b2aa4",
+    "reviewer": {
+      "provider": "mechanical",
+      "model": "single-pass-gates",
+      "requestId": "c1ba4f6bd2fcd47f9ea0c366698adfc3e516471f31da0c8bf2505ac2eea3d713"
+    },
+    "checkedAt": "2026-10-02T18:00:15.252Z"
+  }
 }

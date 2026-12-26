@@ -13,7 +13,7 @@ import { problemMdx } from '../problems-to-site.mjs';
 
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),require=createRequire(import.meta.url);
 const json=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-// These bytes are the exact frozen reader H2 final and genuine single-pass receipt, not a publication waiver.
+// These bytes are the exact published paper and its genuine receipt (refreshed 26 December 2026 with the page-checked corrections), not a publication waiver.
 const finalFile=path.join(repo,'scripts/tests/fixtures/problem-media/igeo-2014-mmtest.json'),bytes=fs.readFileSync(finalFile),data=JSON.parse(bytes.toString('utf8'));
 const receipt=json(path.join(repo,'scripts/tests/fixtures/problem-media/igeo-2014-mmtest.receipt.json'));
 const record={data,contentHash:sha256(bytes)},records=[record],ledger={papers:{[data.paper.id]:{kind:'reviewed',contentHash:record.contentHash,review:receipt}}};
