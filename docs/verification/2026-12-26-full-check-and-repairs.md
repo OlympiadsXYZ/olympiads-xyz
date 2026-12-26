@@ -30,7 +30,8 @@ transcribed them from the page images and a second one checked them.
 | 3     | 91a87a517d | 607    |
 | 4     | 67a1fc6f82 | 28     |
 | 5     | 4125f53619 | 10     |
-| 6     | this one   | 67     |
+| 6     | 1869a6b467 | 67     |
+| 7     | this one   | 6      |
 
 ## How the repairs were checked
 
@@ -57,12 +58,16 @@ transcribed them from the page images and a second one checked them.
 `pdftoppm` on the Mac draws the letter Delta of the font Symbol as a blank, and
 bold and italic as plain text, when a PDF does not contain its fonts. That is
 how the five Deltas were lost. For such PDFs use another renderer (MuPDF) or
-check the text layer. All 739 Deltas that such pages print in 48 papers (IChO
-and BelPhO 2012-2013) were then compared with the published text by two readers
-each: apart from the five, the signs were there. Three terms missing in formulas
-and two notation slips were found on the way and are corrected in batch 6. Of 20
-places where bold or italic had been removed, one was wrong (icho-1999-theory,
-"Cya").
+check the text layer.
+
+All 4,416 source PDFs were then tested page by page: Delta is the only symbol
+that goes missing. 73 papers have such pages (IChO, BelPhO and a few others).
+Two readers each compared all 1,745 places with the published text: apart from
+the five, the signs were there. Three terms missing in formulas and two notation
+slips were found on the way and are corrected in batch 6. Batch 7 removes or
+corrects six remarks of the site about these signs, four of which readers could
+see. Of 20 places where bold or italic had been removed, one was wrong
+(icho-1999-theory, "Cya").
 
 ## Still open
 
