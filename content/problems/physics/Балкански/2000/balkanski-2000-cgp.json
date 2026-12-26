@@ -295,7 +295,8 @@
      "statement": "Trouver explicitement la vitesse $v_n$ en fonction de $Q$, $g$, $M$, $R$, $\\epsilon_0$, $v_0^2$ et $n$, puis sa limite $v_{max}$ quand $n\\to\\infty$. Ces résultats sont valables même pour des champs gravitationnels non homogènes comme celui de la Terre à grandes distances. Pouvez-vous expliquer pourquoi?",
      "answer": {
       "kind": "expression",
-      "latex": "v_n^2=\\frac{Q^2}{12\\pi\\epsilon_0MR}\\left(1-\\left(\\frac14\\right)^n\\right)+v_0^2"
+      "latex": "v_n^2=\\frac{Q^2}{12\\pi\\epsilon_0MR}\\left(1-\\left(\\frac14\\right)^n\\right)+v_0^2,\\quad v_{max}^2=\\frac{12Q^2}{\\pi\\epsilon_0MR}",
+      "note": "La limite est reproduite telle qu’elle figure dans le corrigé officiel. Elle contredit la formule précédente, où le facteur $12$ est au dénominateur et où le terme $v_0^2$ subsiste."
      }
     },
     {
@@ -306,7 +307,7 @@
       "kind": "numeric",
       "value": 0.00086,
       "unit": "C",
-      "tolerance": 0.000005
+      "tolerance": 5e-06
      }
     },
     {
@@ -315,7 +316,7 @@
      "statement": "Quels inconvénients importants comporte, selon vous, cette méthode de satellisation des corps autour de la Terre?(+0.5 pts de bonus pour chaque raison citée et physiquement acceptable).",
      "answer": {
       "kind": "text",
-      "value": "Voir les raisons physiques citées dans le corrigé officiel."
+      "value": "Par exemple, les charges électriques nécessaires sont trop grandes, on ne peut pas placer l’électrode de décharge à n’importe quelle hauteur, les chocs ne sont jamais parfaitement élastiques et le temps de propulsion est déraisonnablement long puisque la trajectoire effectivement parcourue est très longue."
      }
     }
    ],
@@ -455,7 +456,7 @@
    "number": 2,
    "points": 15,
    "problemType": "theory",
-   "statement": "On considère un wagon de longueur $L$ divisé en deux compartiments par un piston de masse $m$, mobile sans frottements et isolant thermique parfait (fig.2.1). Chaque compartiment est rempli d’un mole du même gaz parfait. Dans le compartiment de droite se trouve un radiateur de masse négligeable. Les parois du wagon sont aussi des isolants thermiques parfaits. La masse du wagon (sans le piston) est notée $M$. On négligera dans toute la suite la masse du gaz.\n\nLe wagon peut se déplacer sur des rails horizontaux sans frottements.\nDans tout l’exercice on considérera un repère $ROxy$ attaché au wagon, comme indiqué sur la figure. On rappelle la formule : $$x_G=\\frac{mx_{G1}+Mx_{G2}}{m+M},$$ qui donne l’abscisse $x_G$ du centre de gravité d’un système composé des deux masses $m$ et $M$ en fonction des abscisses $x_{G1}$ et $x_{G2}$ de leurs centres de gravité.\n\n2.1.Initialement les gaz dans les deux compartiments se trouvent à la même température $T_0$.",
+   "statement": "On considère un wagon de longueur $L$ divisé en deux compartiments par un piston de masse $m$, mobile sans frottements et isolant thermique parfait (fig.2.1). Chaque compartiment est rempli d’un mole du même gaz parfait. Dans le compartiment de droite se trouve un radiateur de masse négligeable. Les parois du wagon sont aussi des isolants thermiques parfaits. La masse du wagon (sans le piston) est notée $M$. On négligera dans toute la suite la masse du gaz.\n\nLe wagon peut se déplacer sur des rails horizontaux sans frottements.\nDans tout l’exercice on considérera un repère $R_{Oxy}$ attaché au wagon, comme indiqué sur la figure. On rappelle la formule : $$x_G=\\frac{mx_{G1}+Mx_{G2}}{m+M},$$ qui donne l’abscisse $x_G$ du centre de gravité d’un système composé des deux masses $m$ et $M$ en fonction des abscisses $x_{G1}$ et $x_{G2}$ de leurs centres de gravité.\n\n2.1.Initialement les gaz dans les deux compartiments se trouvent à la même température $T_0$.",
    "figures": [
     {
      "id": "p2-fig1",
@@ -528,12 +529,12 @@
       "kind": "expression",
       "latex": "F=S(p_1-p_2),\\quad p_1=p_2,\\quad V_1=V_2=V_0"
      },
-     "statementAfter": "2.2.On branche le radiateur jusqu’à ce que la température du deuxième compartiment augmente de $T_0$ à $T$ de façon quasistatique. On notera $V_1\\prime,V_2\\prime,p_1\\prime,p_2\\prime$ les nouvelles valeurs des volumes et des pressions."
+     "statementAfter": "2.2.On branche le radiateur jusqu’à ce que la température du deuxième compartiment augmente de $T_0$ à $T$ de façon quasistatique. On notera $V_1^{\\prime},V_2^{\\prime},p_1^{\\prime},p_2^{\\prime}$ les nouvelles valeurs des volumes et des pressions."
     },
     {
      "label": "2.2.a.",
      "points": 0.5,
-     "statement": "Le gaz dans le premier compartiment subit une transformation adiabatique, on rappelle que dans ce cas la pression et le volume sont reliés par: $$pV^{\\gamma}=const,$$ où $\\gamma$ est une constante caractéristique pour le gaz étudié. Donner une relation entre $p_1\\prime,V_1\\prime$ et $p_1,V_0$.",
+     "statement": "Le gaz dans le premier compartiment subit une transformation adiabatique, on rappelle que dans ce cas la pression et le volume sont reliés par: $$pV^{\\gamma}=const,$$ où $\\gamma$ est une constante caractéristique pour le gaz étudié. Donner une relation entre $p_1^{\\prime},V_1^{\\prime}$ et $p_1,V_0$.",
      "answer": {
       "kind": "expression",
       "latex": "p_1^{\\prime}V_1^{\\prime\\gamma}=p_0V_0^{\\gamma}"
@@ -542,7 +543,7 @@
     {
      "label": "2.2.b.",
      "points": 0.5,
-     "statement": "Donner la relation entre $p_2\\prime,V_2\\prime,p_2,V_0,T$ et $T_0$.",
+     "statement": "Donner la relation entre $p_2^{\\prime},V_2^{\\prime},p_2,V_0,T$ et $T_0$.",
      "answer": {
       "kind": "expression",
       "latex": "p_2^{\\prime}V_2^{\\prime}=\\frac{T}{T_0}p_0V_0"
@@ -551,7 +552,7 @@
     {
      "label": "2.2.c.",
      "points": 1.5,
-     "statement": "Soit $\\Delta x$ le déplacement du piston (fig.2.2). Donner $V_1\\prime$ et $V_2\\prime$ en fonction de $\\Delta x,S,V_0$. Pour la suite on considérera que $S|\\Delta x|\\ll V_0$ (soit $|\\Delta|x\\ll L/2$). Exprimer alors $p_1\\prime$ en fonction de $p_1$ et le rapport $\\frac{S\\Delta x}{V_0}$. On rappelle la formule aprochée : $$(1+\\epsilon)^{\\alpha}\\approx1+\\alpha\\epsilon,$$ valable $\\forall\\alpha\\in\\mathbb R$ et pour $\\epsilon\\ll1$.",
+     "statement": "Soit $\\Delta x$ le déplacement du piston (fig.2.2). Donner $V_1^{\\prime}$ et $V_2^{\\prime}$ en fonction de $\\Delta x,S,V_0$. Pour la suite on considérera que $S|\\Delta x|\\ll V_0$ (soit $|\\Delta|x\\ll L/2$). Exprimer alors $p_1^{\\prime}$ en fonction de $p_1$ et le rapport $\\frac{S\\Delta x}{V_0}$. On rappelle la formule aprochée : $$(1+\\epsilon)^{\\alpha}\\approx1+\\alpha\\epsilon,$$ valable $\\forall\\alpha\\in\\mathbb R$ et pour $\\epsilon\\ll1$.",
      "answer": {
       "kind": "expression",
       "latex": "p_1^{\\prime}=p_0\\left(1-\\gamma\\frac{S\\Delta x}{V_0}\\right)"
@@ -560,7 +561,7 @@
     {
      "label": "2.2.d.",
      "points": 2.5,
-     "statement": "Donner également l’expression approchée de $p_2\\prime$ en fonction de $p_2$ et $\\frac{S\\Delta x}{V_0}$. Avec la condition d’équilibre du piston montrer que $\\Delta x$ s’exprime: $$\\Delta x=\\frac L2\\frac{T_0-T}{T_0\\gamma+T}.$$",
+     "statement": "Donner également l’expression approchée de $p_2^{\\prime}$ en fonction de $p_2$ et $\\frac{S\\Delta x}{V_0}$. Avec la condition d’équilibre du piston montrer que $\\Delta x$ s’exprime: $$\\Delta x=\\frac L2\\frac{T_0-T}{T_0\\gamma+T}.$$",
      "answer": {
       "kind": "expression",
       "latex": "\\Delta x=\\frac L2\\frac{T_0-T}{T_0\\gamma+T}"
@@ -589,7 +590,7 @@
     {
      "label": "2.2.g.",
      "points": 2.5,
-     "statement": "On note par $G$ le centre de gravité du système [piston+wagon]. Quel est le déplacement algébrique $\\Delta x_{G|R}$ de $G$ dans le repère $ROxy$? Donner alors le déplacement algébrique $\\Delta x_{G|sol}$ du wagon par rapport au sol en vous justifiant le plus complètement possible. On donne $M=1ton$ et $m=200kg$. Donner la valeur numérique de $\\Delta x_{G|sol}$.",
+     "statement": "On note par $G$ le centre de gravité du système [piston+wagon]. Quel est le déplacement algébrique $\\Delta x_{G|R}$ de $G$ dans le repère $R_{Oxy}$? Donner alors le déplacement algébrique $\\Delta x_{G|sol}$ du wagon par rapport au sol en vous justifiant le plus complètement possible. On donne $M=1ton$ et $m=200kg$. Donner la valeur numérique de $\\Delta x_{G|sol}$.",
      "answer": {
       "kind": "numeric",
       "value": 5.8,

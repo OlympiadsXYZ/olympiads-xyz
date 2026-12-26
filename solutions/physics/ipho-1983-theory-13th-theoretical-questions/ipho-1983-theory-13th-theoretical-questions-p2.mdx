@@ -5,8 +5,8 @@ title: 'Задача 2. Electricity – Problem II: Different kind of oscillatio
 author: 'Olympiads XYZ · транскрипция на официалните материали'
 canonicalSource: 'content/problems/physics/IPhO/1983/ipho-1983-theory-13th-theoretical-questions.json'
 verification: 'reviewed'
-verifiedAt: '2026-10-08T19:02:55.061Z'
-verifier: 'mechanical'
+verifiedAt: '2026-12-26T10:27:55.510Z'
+verifier: 'independent'
 ---
 
 *IPhO 1983 Theoretical Questions · 8 т.*
@@ -14,13 +14,13 @@ verifier: 'mechanical'
 ## Условие
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '22.6%', '--fig-max': '145px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-1983-theory-13th-theoretical-questions/p2-fig1-v4.png" alt="Circuit with the switch K closed: from top to bottom, coil L1, capacitor C1, capacitor C2 and coil L2 connected in parallel branches between a left and a right vertical wire; points A (between C1 and C2 on the right) and B (between C2 and L2 on the right), point 1 at the switch K; below, resistor R and an alternating-current source (~)." width="452" height="1050" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-1983-theory-13th-theoretical-questions/p2-fig1-v4.png" alt="Circuit with the switch K closed: from top to bottom, coil L1, capacitor C1, capacitor C2 and coil L2 connected in parallel branches between a left and a right vertical wire; points A (right end of the C1 branch) and B (right end of the C2 branch), point 1 at the switch K; below, resistor R and an alternating-current source (~)." width="452" height="1050" loading="lazy" decoding="async" />
 </figure>
 
 Let’s consider the electric circuit in the figure, for which $L_1 = 10\ \mathrm{mH}$ , $L_2 = 20\ \mathrm{mH}$ , $C_1 = 10\ \mathrm{nF}$ , $C_2 = 5\ \mathrm{nF}$ and $R = 100\ \mathrm{k\Omega}$ . The switch $K$ being closed the circuit is coupled with a source of alternating current. The current furnished by the source has constant intensity while the frequency of the current may be varied.
 
 <figure className="problem-figure problem-figure--sized" style={{'--fig-w': '27.3%', '--fig-max': '175px'}}>
-<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-1983-theory-13th-theoretical-questions/p2-fig2-v4.png" alt="Circuit after the switch is opened: coil L1, capacitor C1, capacitor C2 and coil L2 from top to bottom; point C on the left between C1 and C2, point A on the right between C1 and C2 with current i10 marked downward, point B on the right between C2 and L2 with current i20 marked upward; below the drawing: u_AC(t0) = u0." width="547" height="1049" loading="lazy" decoding="async" />
+<img src="https://pub-43290baaaff14857b5dd59610ea438c7.r2.dev/problems/ipho-1983-theory-13th-theoretical-questions/p2-fig2-v4.png" alt="Circuit after the switch is opened: coil L1, capacitor C1, capacitor C2 and coil L2 from top to bottom; point C at the left end of the C1 branch, point A at the right end of the C1 branch, point B at the right end of the C2 branch; on the right wire current i10 is marked downward between L1 and A and current i20 upward between L2 and B; below the drawing: u_AC(t0) = u0." width="547" height="1049" loading="lazy" decoding="async" />
 </figure>
 
 **a.** Find the ratio of frequency $f_m$ for which the active power in circuit has the maximum value $P_m$ and the frequency difference $\Delta f = f_+ - f_-$ of the frequencies $f_+$ and $f_-$ for which the active power in the circuit is half of the maximum power $P_m$ .
@@ -201,7 +201,19 @@ $$
 \frac{f_m}{\Delta f}=\frac{RC}{\sqrt{LC}}=R\sqrt{\frac CL}=R\sqrt{\frac{(C_1+C_2)(L_1+L_2)}{L_1L_2}}.\qquad (2.26)
 $$
 
-With $C=15\,\mathrm{nF}$, $L=\frac{20}3\,\mathrm{mH}$ and $\omega_m=10^5\,\mathrm{rad/s}$,
+Because
+
+$$
+\begin{cases}C=15\,\mathrm{nF}\\L=\dfrac{20}3\,\mathrm{mH}\end{cases}
+$$
+
+it results that
+
+$$
+\omega_m=10^5\,\mathrm{rad\cdot s^{-1}}
+$$
+
+and
 
 $$
 \frac{f_m}{\Delta f}=R\sqrt{\frac CL}=100\times10^3\sqrt{\frac{3\cdot15\times10^{-9}}{20\times10^{-3}}}=150.\qquad (2.27)
@@ -551,7 +563,7 @@ representing the answer at the question **d**.
 | $P=\frac12P_m$ | 0.1 |
 | $Z^2I^2/R=\frac12RI^2$ | 0.1 |
 | $\omega^2\pm\omega/(RC)-1/(LC)=0$ | 0.2 |
-| The pulsation of the current ensuring an active power at the half of the maximum power: $f_\pm=\frac1{2\pi}(\frac12\sqrt{(1/(RC))^2+4/(LC)}\pm\frac1{2RC})$ | 0.2 |
+| The pulsation of the current ensuring an active power at half of the maximum power: $f_\pm=\frac1{2\pi}(\frac12\sqrt{(1/(RC))^2+4/(LC)}\pm\frac1{2RC})$ | 0.2 |
 | The bandwidth of the circuit $\Delta f=f_+-f_-=1/(2\pi RC)$ | 0.1 |
 | $f_m/\Delta f=R\sqrt{C/L}=R\sqrt{(C_1+C_2)(L_1+L_2)/(L_1L_2)}$ | 0.2 |
 | Final result: $f_m/\Delta f=150$ | 0.1 |
@@ -598,11 +610,7 @@ representing the answer at the question **d**.
 | --- | --- |
 | $u(0)=A\sin\delta=u_0$; $\sin\delta=u_0/A$ | 0.1 |
 | $i_{01}=A\cos\delta/(L_1\omega)+M$; $i_{02}=A\cos\delta/(L_2\omega)+N$ | 0.2 |
-| $i_1-i_3=i_4-i_2$ and the expanded equation below | 0.2 |
-
-$$
-\frac A{L_1\omega}\cos(\omega t+\delta)+M+C_1A\omega\cos(\omega t+\delta)=-C_2A\omega\cos(\omega t+\delta)-\frac A{L_2\omega}\cos(\omega t+\delta)-N.
-$$
+| $i_1-i_3=i_4-i_2$; $\frac A{L_1\omega}\cos(\omega t+\delta)+M+C_1A\omega\cos(\omega t+\delta)=-C_2A\omega\cos(\omega t+\delta)-\frac A{L_2\omega}\cos(\omega t+\delta)-N$ | 0.2 |
 
 *Observation: an identity as $A\cos\alpha+B\equiv C\cos\alpha+D$ is valuable for any value of the argument $\alpha$ only if $A=C$ and $B=D$.*
 

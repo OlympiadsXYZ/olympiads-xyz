@@ -6,7 +6,7 @@ import { publicationState, readJson, sha256 } from './problem-data.mjs';
 // Pins all 21 reviewed paragraphs and their exact destinations, including
 // repeated bullet labels. Only change this digest after reviewing the diff.
 const APPROVED =
-  '7830fc80efe2d9de26d3823b7ab359c94b26a04436e9f3f26934cc56766bc4ef';
+  'e850b70e2a376fb35589712569effe2027b8e20c433db2143929c604ed9b9657';
 const FILE = 'content/problem-editorial-notes.json';
 
 export function readEditorialNotes(root, records, ledger, retiredProblemIds) {
